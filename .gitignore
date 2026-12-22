@@ -249,3 +249,8 @@ src/orbibot_webgui/frontend/package-lock.json
 # Node and editor folders
 node_modules/
 .obsidian/
+
+# V2 and V3 are design archives: the build rules above (build/, parts/, lib/) are not meant for them
+!/v2/**
+!/v3/**
+/v3/**/__pycache__/

@@ -1,0 +1,131 @@
+THE CABLE AND THE ROUTE
+------------------------------------------------------------------------
+  the motor's cable is 600 +- 50 mm on its drawing, page 1:
+  vendor/zltech/motor-zllg65asm250-4096-v2.0/drawing.pdf
+  It is a leader on the jacket, with no dimension's ends, so where
+  it is measured from and to is not stated. Held here: each plug's
+  mating face 600 mm from the shaft's end, where the jacket
+  leaves it.
+  the route, params.motor_lead_route(): out of the shaft's end at
+  X -180, Y +-106, Z 86.5, inboard to Y +-70, climbing at 30 deg
+  to a lane at Z 118 just under the spine, held by 3 P-clips a
+  side at X -110, -55, +0 (ASSUMED, on M3 taps in the
+  spine), forward to X 11.2, out at 15 deg past a slack loop room
+  under deck 1, and up through a 26 mm hole in deck 1 at X 81.9,
+  Y +-90, to the split at Z 184.3 beside the driver's end. The
+  build reserves a 10 mm room round it, ASSUMED. Its corners
+  square:
+    the left's  to the power terminal block 394.8 mm,
+                to the encoder header 418.5 mm
+    the right's to the power terminal block 394.8 mm,
+                to the encoder header 418.5 mm
+
+THE CORNERS, AT AN ASSUMED 30 mm BEND ON THE JACKET
+------------------------------------------------------------------------
+  params.LEAD_BEND_R, 5.0 x the 6 mm jacket the motor's STEP
+  draws; the vendor gives no radius. The build draws the jacket's
+  room round each corner bent at it, inside the corner: laid on
+  those bends the lead is 26.2 mm shorter than its square route.
+  How it is dressed is not designed, so the long side is taken:
+  each corner ridden round its outside, the arc keeping the
+  corner's point inside it and replacing its own chord. The left
+  lead's corners; the right's mirror them:
+    corner                                    turns    the bend adds
+    the shaft's leg into the climb            90.0 deg    4.70 mm
+    the climb into the lane                   30.0 deg    0.18 mm
+    the lane into the jog                     15.0 deg    0.02 mm
+    the jog into the rise                     90.0 deg    4.70 mm
+    at the split, in to the power terminal    90.0 deg    4.70 mm
+    at the split, up the driver's end          8.3 deg    0.00 mm
+    in to the encoder header                  90.0 deg    4.70 mm
+  the power lead takes the first 5 corners; the signal lead the
+  first 4 and the last 2. Past the split the branches bend
+  tighter than the jacket, so there this is the long side.
+
+  where a leg of the jacket is too short to hold the bend at each
+  of its ends, the cable cannot follow the route and leaves its
+  room, by an amount and to a place nothing checks:
+    none; the least spare is 6.0 mm, straight out of the shaft, inboard
+
+WHAT EACH LEAD NEEDS, AND WHAT THE CABLE LEAVES
+------------------------------------------------------------------------
+  both sides alike, mm                     power terminal  encoder header
+    the route, corners square                   394.8           418.5
+    + bends at 30 mm, ASSUMED                    14.3            14.3
+    + the axle's slot, +-5 mm, at its worst       0.3             0.3
+    + service slack, enough to unplug only       50.0            50.0
+    + tied along the faces, ASSUMED              49.8            49.8
+    needs                                       509.2           533.0
+    left at 550 mm, the drawing's low end       +40.8           +17.0
+    left at 600 mm, nominal                     +90.8           +67.0
+  the slot: the axle's setting in its slot moves the shaft's end
+  and not the lane it turns into, so the first leg slopes.
+  the faces: 2 of the jacket's legs cross open space on a
+  diagonal. Tied along the faces instead, each runs along the axes
+  it crosses, with a corner bent as above at each turn between
+  them: the long end of how it can be dressed, and conservative,
+  since the clips hold the lane and nothing makes the climb or
+  the jog follow a face.
+
+  -> at 550 mm, with every allowance at its long end, the signal lead
+     has 17.0 mm to spare: it reaches.
+     Tied along the route's own diagonals, it has +66.8 mm; laid
+     on the room's own 30 mm bends as well, +107.3 mm.
+
+THE SLACK AND ITS LOOP ROOM
+------------------------------------------------------------------------
+  the build reserves a loop room under deck 1 round the foot of
+  each rise, 70 mm across and 14 mm deep (ASSUMED): 2 turns of
+  the 6 mm jacket at the 30 mm bend, 188.5 mm a turn, 377.0 mm in all.
+  what it holds is the service slack and whatever the cable leaves
+  past the signal lead's needs, which the power lead's are under
+  by 23.8 mm, kept past the split:
+    cable            to store    laid on the bends
+    550 mm            67.0 mm             157.3 mm
+    600 mm           117.0 mm             207.3 mm
+    650 mm           167.0 mm             257.3 mm
+  -> at most 257.3 mm, 1.36 turns, inside the room's 2.
+
+WHAT MOVES IT
+------------------------------------------------------------------------
+  if the 600 mm is measured from the motor's inboard face, the
+  shaft's 43 mm (params.AXLE_LEN) is inside it: every margin
+  above falls by 43. At 550 the power lead keeps -2.2 mm and the
+  signal lead -26.0 mm; laid on the room's own bends, +64.3.
+  at a 60 mm bend, 10 x the jacket, the bends and the faces
+  take 23.7 / 23.7 mm more: at 550 the power lead keeps +17.1 mm
+  and the signal lead -6.7 mm. But the build's room is bent at
+  30, and 2 of the jacket's legs are too short to hold 60:
+    straight out of the shaft, inboard needs  60.0 mm, has  36.0
+    climbing at 30 deg to the lane needs  76.1 mm, has  63.0
+  there the cable leaves the route, so at 60 these margins are
+  not a bound.
+  if each 600 mm runs to where a plug's leads enter its back, not
+  to its mating face, the plug's own body adds reach.
+
+WHAT IS NOT KNOWN
+------------------------------------------------------------------------
+  - where the 600 mm is measured from and to, and whether both
+    branches are that long or it ends at the split;
+  - where the jacket splits into its phase and signal branches;
+  - the jacket's diameter: the STEP draws 6 mm, and the room
+    round it is 10 mm, ASSUMED;
+  - its bend radius, which the vendor does not give;
+  - whether it is shielded, which asks a larger bend and decides
+    whether the signal branch may run beside the phase leads.
+  This study asks no supplier; the owner sends the questions
+  (ADR-0033).
+
+  to measure on one delivered motor, before deck 1 is cut: each
+  branch's length from the shaft's end to its plug's mating face,
+  where the jacket splits, the jacket's diameter and each
+  branch's, each plug's body, and the tightest bend the jacket
+  takes laid once; the strain-relief boot's length where the
+  jacket leaves the shaft, since the first leg holds its 30 mm
+  bend with only 6.0 mm to spare; and whether the motor's 3-way
+  U/V/W phase plug mates the driver's motor terminal, or must be
+  cut back to a pigtail. This study is then rerun on them, and
+  the lead holes and the room are set from it.
+  the harness it asks for, none designed: a clamp near the
+  dropout so the shaft's exit takes no pull, and a grommet in each
+  deck hole.

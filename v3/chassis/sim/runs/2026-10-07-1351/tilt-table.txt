@@ -1,0 +1,13 @@
+Tilt table, brakes on: the steepest table the robot stands on
+  tips           casters                paper     sim    sim - paper
+  forward        trailing back          33.03°   32.68°   -0.35°
+  forward-left   trailing back          42.60°   42.06°   -0.54°
+  left           trailing back          37.43°   39.70°   +2.27°
+  back-left      trailing back          38.96°   39.45°   +0.49°
+  backward       trailing back          43.87°   43.62°   -0.26°
+  back-right     trailing back          39.14°   39.63°   +0.49°
+  right          trailing back          37.61°   39.89°   +2.27°
+  forward-right  trailing back          42.60°   42.20°   -0.40°
+  backward       rear pair swung in     32.70°   32.21°   -0.49°
+  base-envelope.py's bound, backward with the rear pair swung in: 32.37°
+  ASSUMED: rigid robot, brakes holding, the table's grip mu 1.5

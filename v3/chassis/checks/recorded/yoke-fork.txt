@@ -1,0 +1,235 @@
+
+========================================================================
+  THE FORK, WORKED THROUGH
+========================================================================
+  ADR-0008 put the tilt axis on the column centreline (X 0.0),
+  made the drive BACK-DRIVABLE and gave the column top a
+  6061 top plug, spigot inside the tube.
+  A pivot over the column means the yoke has to reach past the
+  head on both sides: a FORK.
+
+------------------------------------------------------------------------
+  1. AND THE HEAD ALREADY SWEEPS INTO THE COLUMN TOP
+------------------------------------------------------------------------
+  centred on the axis, the head's bottom corners swing on a
+  108.54 mm radius. Through -20 to +10 degrees:
+
+  head bottom, upright              Z 1095.00
+  lowest it reaches, at -14.7 deg    Z 1091.46
+  column top today                  Z 1071.50
+
+  -> 19.96 mm, which is ADR-0008's 20 less 0.04 of rounding:
+     COL_TOP_GAP is held to the half-millimetre. It was
+     1.46 mm until the migration ran on 2026-09-22.
+
+  !! BUT THAT SPACE IS THE JOINT NOW. The 6061 plug and the
+     fork's plate fill it, and the layout build measures the
+     head shell's sweep against the fork at 3.00 mm, at
+     -20.0 deg. That is the running clearance - the tightest
+     on the robot - not the 19.96 mm above.
+     It is the arms' side gap, the same at every angle;
+     the plate itself clears by 3.90 mm at -10.5 deg.
+     The build refuses to run below 1.90 mm, the gap the
+     8 mm plug flange left.
+
+------------------------------------------------------------------------
+  2. SO THE COLUMN TOP HAS TO COME DOWN, AND THE D435 SAYS HOW FAR
+------------------------------------------------------------------------
+  COL_TOP_GAP is 128.5. Lowering it buys space under the sweep,
+  until the column stops short of the depth camera at Z 1062.5:
+
+  clear space     COL_TOP_GAP     column top vs the D435
+           10 mm       118.5       1081.5    clear
+           20 mm       128.5       1071.5    clear
+           25 mm       133.5       1066.5    clear
+           30 mm       138.5       1061.5    CUTS IT
+           40 mm       148.5       1051.5    CUTS IT
+
+  -> the window is narrow: 10 to 25 mm of clear space,
+     COL_TOP_GAP 118.5 to 133.5. decisions.py takes 128.5.
+     params.py is NOT changed. That is geometry, so it belongs to
+     the deliberate CAD migration and not to a study.
+
+------------------------------------------------------------------------
+  3. AND IT COSTS MOMENT
+------------------------------------------------------------------------
+  the shove reaches the base down a longer arm:
+
+                                arm    at the base
+  as built                 128.5 mm        66.2 N.m
+  wanted                   128.5 mm        66.2 N.m
+
+  -> THE SAME, because the migration ran on 2026-09-22. The
+     arm this study asked for is the arm the model has, and
+     the +17 % it cost is already in every figure below.
+
+------------------------------------------------------------------------
+  4. THE ARMS
+------------------------------------------------------------------------
+  two arms share 515 N of shove, so each carries 33.1 N.m at its
+  base. They bend about Y, so the DEPTH IN X carries it and the
+  thickness in Y only sets how wide the fork gets:
+
+  t in Y         d in X       stress    vs PETG   fork width
+         8 mm       30 mm     27.6 MPa      1.6x       217 mm
+         8 mm       40 mm     15.5 MPa      2.9x       217 mm
+         8 mm       50 mm      9.9 MPa      4.5x       217 mm
+        10 mm       30 mm     22.1 MPa      2.0x       221 mm
+        10 mm       40 mm     12.4 MPa      3.6x       221 mm
+        10 mm       50 mm      7.9 MPa      5.7x       221 mm
+
+  -> 3 of 6 reach 3x. The fork is 217 to 221 mm across
+     against a 195 mm head, and nothing else is at that
+     height - the mast cover ends 128.5 mm lower at 52 wide.
+     !! A PRINTED ARM IS WEAKEST ACROSS ITS LAYERS and these are
+        bending stresses. An arm printed standing up has its
+        layers square to the bending and is the worst case; the
+        45 MPa assumed here is the in-plane figure.
+
+------------------------------------------------------------------------
+  5. THE JOINT AT THE BASE IS A FLANGE, NOT A SOCKET
+------------------------------------------------------------------------
+  a face joint takes the moment as a couple ACROSS the flange, so
+  the arm is its width and no depth is needed at all. That is the
+  column's base plug upside down, whose flange carries 171.3 N.m
+  the same way.
+
+  flange         bolt spacing      2 per row    3 per row
+          110 mm        80 mm         414 N        276 N
+          130 mm       100 mm         331 N        221 N
+
+  an M4 at a FULL preload is 3565 N - ADR-0007's sleeve puts that
+  tension in metal: washer on the sleeve, sleeve on the plug, the
+  PETG plate beside the clamp. Every arrangement above is inside it
+  by a wide margin,
+  and 110 mm matched ColumnShroud's own width, which the mast
+  cover replaced on 2026-09-23.
+
+------------------------------------------------------------------------
+  6. AND THE METAL GOES DOWN INSIDE THE TUBE
+------------------------------------------------------------------------
+  tilt-yoke.py said every socket clashed with ColumnShroud. That
+  is true of a socket on the OUTSIDE of the tube. The shroud is a
+  shell AROUND the column, and the tube's bore is 36 mm square
+  - a spigot inside it never meets the shroud. The clash was with
+  the wrong surface.
+
+  spigot                 couple   M4 in the wall     margin
+           40 mm        1654 N          2208 N      1.33x
+           60 mm        1103 N          2208 N      2.00x
+           80 mm         827 N          2208 N      2.67x
+
+  -> 60 mm reaches 2x and there is nothing below to stop it
+     going deeper. Section 9 uses real bolt spacing instead.
+
+------------------------------------------------------------------------
+  7. THE PLATE BETWEEN THE ARMS AND THE PLUG
+------------------------------------------------------------------------
+  Each arm carries 257.5 N, 55.5 mm beyond the plug edge.
+  Normal-load bending: M = F*span; Z = arm depth*t^2/6.
+  A forward shove gives torsion AND in-plane plate bending;
+  its equivalent stress uses the full 110 mm plate width.
+  Separate load cases; use the worse. No load-spreading credit
+  in normal bending. Plug contact is assumed fixed at its edge.
+  PETG 45 MPa assumed; target 3x, as for the arms.
+
+  plate t   normal MPa   forward MPa    margin    verdict
+      8 mm      33.50         25.61      1.34x    FAIL
+     10 mm      21.44         16.60      2.10x    FAIL
+     12 mm      14.89         11.67      3.02x    PASS
+     14 mm      10.94          8.68      4.11x    PASS
+     16 mm       8.37          6.74      5.37x    PASS, HITS THE HEAD
+  -> 12 mm is the first candidate that passes; CAD uses 12.
+  !! AND IT IS BOUNDED FROM ABOVE. The head sweeps 3.90 mm
+     over the 12 mm plate, so anything past 15.9 mm reaches
+     it. The window is 12 to 15.9 mm, and CAD sits in it.
+  Full-width torsion and fixed support need contact/plate FEA;
+  this does not certify interlayer strength or lateral shoves.
+
+------------------------------------------------------------------------
+  8. THE ARM ROOT MUST HAVE A RADIUS
+------------------------------------------------------------------------
+  The actual plate top leaves 110.5 mm to the pivot; nominal
+  root stress is 10.67 MPa. Roark table 6-1, III.1b gives an
+  elastic shoulder-fillet ESTIMATE, not a printed-part test.
+  D = 110, d = 40 mm; h = (D-d)/2. A sharp corner is singular.
+  radius      Kt     peak MPa    margin    target
+      3 mm   2.137       22.80      1.97x    FAIL
+      6 mm   1.728       18.44      2.44x    FAIL
+     10 mm   1.488       15.88      2.83x    FAIL
+     14 mm   1.356       14.47      3.11x    PASS
+     16 mm   1.308       13.96      3.22x    PASS
+  -> propose 14 mm on both X-side roots of each arm.
+  No radius towards the head: its side gap is left intact.
+  The chart assumes a long shoulder; this plate is shallow.
+  Its finite support and printed layers still need FEA/testing.
+
+  GROWN PLATE: comparison at the drawn thickness and root radius
+  Strip unchanged: 14.89 MPa, 3.02x; square is conservative.
+  Forward: square 11.67, grown 9.16 MPa; conservative bar screen.
+  Root: square Kt 1.356; mirrored actual shoulder estimates:
+   rear h 58.0 mm: Kt 1.368, 14.60 MPa, 3.08x
+  front h 40.0 mm: Kt 1.361, 14.52 MPa, 3.10x
+  Square root Kt is NOT conservative for both grown shoulders.
+  Mirroring is a screening proxy, not an asymmetric Roark chart.
+  Finite-plate FEA and printed-root tests still govern acceptance.
+
+------------------------------------------------------------------------
+  9. PLUG JOINT AND WEIGHT OPTIONS
+------------------------------------------------------------------------
+  Old depth-only couple is not the bolt-centre spacing.
+  8 M4: four faces, two levels, 8.0 mm inset at each end.
+  Z 1063.50 and 1019.50; pitch 44.0 mm.
+  Face centres: X or Y = +/-20.0 mm, other coordinate zero.
+  Per bolt 880.8 N incl. direct shear; wall bearing 2.51x.
+  Wall 7.80; full thread 6.00; drill envelope 7.30 mm.
+  An M4 x 8 fills 5.80, 1.45xD; cable ligament 0.50 mm.
+  Thread shear screen 5804 N, 1.63x full M4 preload.
+  Assemble with the mast cover removed; no through cable-way bolts.
+  Blind bottoming tap: six full mm; the screw's tip 1.5 mm
+  short of the drill's end. Confirm the process before manufacture.
+  Baseline plug 0.407619 kg (old clearance-hole representation).
+  option                  kg     saved g  tap/D  gap gain mm
+  joint only              0.4069      0.7   2.00        0.0
+  four 30x20x2 pockets    0.3939     13.7   2.00        0.0
+  100 square              0.3615     46.1   2.00        0.0
+  bore 24                 0.3815     26.1   2.00        0.0
+  flange 6                0.3434     64.2   1.50        2.0
+  100 square, flange 6    0.3094     98.2   1.50        2.0
+  Pockets: underside mid-edges; leave bolt pads and rim.
+  Bore 24 REJECT: wall 5.80 < drill 7.30 mm.
+  Largest bore with that drill is 21.00 mm, zero ligament.
+  100 square support: span 55.5, PETG 14.89 MPa, 3.02x.
+  6 mm flange strip: 108.21 MPa, yield margin 2.55x.
+  WINNER: 100 square x 6, no pockets, cable bore unchanged.
+  Greatest priced saving that retains all threads and support.
+  8 -> 6 trades 2.00xD for 1.50xD, lowers plate by 2 mm.
+  Expected gap gain is 2 mm; CAD must measure the real sweep.
+  No pocket credit without a new plate/contact stiffness check.
+
+------------------------------------------------------------------------
+  WHAT THIS DOES NOT DO
+------------------------------------------------------------------------
+  - IT DRAWS NOTHING. It asked for COL_TOP_GAP and got it: the
+    migration ran on 2026-09-22 and params.py holds 128.5, which
+    is what decisions.py wanted. The layout build draws the fork;
+    this study only sizes it.
+  - THE END STOPS ARE NOT DESIGNED, and ADR-0008 made them
+    load-bearing: a back-drivable head turns under a shove until
+    something stops it, and 54.1 N.m arrives at whatever that is.
+  - every joint here is sized for a head that TURNS, so the
+    shove reaches the fork through the pivot. A head held on its
+    stop takes the shove's whole lever instead, and the cross
+    bolts and - with the stop on the arms - the arm roots fall
+    well short. tilt-stops.py sizes that case.
+  - no bearing is sized and no drive is selected. The root
+    estimate above still needs finite-plate and layer validation.
+  - the plate is screened as its 110 mm square. It runs to X -78
+    and +60 for the tilt stops (tilt-stops.py section 9); the
+    comparison above re-checks the nominal screens and root proxy.
+  - the head is taken as a BOX. Its corners are the fillet radius
+    rounder than that in the model, so the real sweep is slightly
+    smaller and the clearance slightly better than 19.96 mm.
+  - arm clearance of 3 mm beside the head is ASSUMED, and it
+    has to hold through the whole sweep, not just upright.
+========================================================================

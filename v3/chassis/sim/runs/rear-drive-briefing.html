@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OrbiBot Rear-Drive Decision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one memo column for reading; figures and tables run a little wider; side views sit to scale in their own scroll boxes. */
+:root {
+  --paper: #f3f5f4;
+  --panel: #e7ebea;
+  --ink: #17212b;
+  --ink-2: #44525e;
+  --ink-3: #8a979f;
+  --rule: #c9d1d0;
+  --link: #1d5a9e;
+  --bad: #b5361c;
+  --good: #1d7a43;
+  --step: #e9b923;
+  --body: #d6dedd;
+  --caster: #b9c4c4;
+  --tyre: #2b3640;
+  --hub: #6c7b85;
+  --on-step: #17212b;
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --text: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11171b; --panel: #1a2227; --ink: #e4e9ec; --ink-2: #a9b5bc; --ink-3: #66747c;
+    --rule: #2c373d; --link: #7fb2ec; --bad: #f08a6c; --good: #6cc896; --step: #c99d1c;
+    --body: #2a353b; --caster: #46535a; --tyre: #0b0f12; --hub: #7f8e97;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11171b; --panel: #1a2227; --ink: #e4e9ec; --ink-2: #a9b5bc; --ink-3: #66747c;
+  --rule: #2c373d; --link: #7fb2ec; --bad: #f08a6c; --good: #6cc896; --step: #c99d1c;
+  --body: #2a353b; --caster: #46535a; --tyre: #0b0f12; --hub: #7f8e97;
+  color-scheme: dark;
+}
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--text); }
+[hidden] { display: none !important; }
+img, video { max-width: 100%; }
+.page { max-width: 940px; margin: 0 auto; padding-inline: 20px; padding-block: 40px 72px; display: grid; gap: 56px; }
+.prose { max-width: 66ch; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.08; text-wrap: balance; margin: 0; letter-spacing: 0.005em; }
+h1 { font-size: clamp(2.1rem, 5.4vw, 3.3rem); max-width: 22ch; }
+h2 { font-size: clamp(1.55rem, 3.4vw, 2rem); }
+h3 { font-size: 1.25rem; }
+p { margin: 0; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, video:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+code, .mono { font-family: var(--mono); font-size: 0.86em; }
+.eyebrow { font: 500 0.78rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+section { display: grid; gap: 18px; }
+section > header { display: grid; gap: 6px; }
+.stack { display: grid; gap: 14px; }
+
+/* opening */
+.top { display: grid; gap: 20px; border-bottom: 2px solid var(--ink); padding-bottom: 32px; }
+.lede { font-size: 1.16rem; line-height: 1.55; max-width: 62ch; }
+.status { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 500 0.78rem/1 var(--mono); padding: 7px 10px; border: 1px solid var(--rule); border-radius: 3px; color: var(--ink-2); background: var(--panel); }
+.chip b { color: var(--ink); font-weight: 600; }
+
+/* tables */
+.table-wrap { overflow-x: auto; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.95rem; }
+th, td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+thead th { font: 600 0.74rem/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+td.num, th.num { font-family: var(--mono); font-size: 0.86rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.held { color: var(--bad); font-weight: 600; }
+.over { color: var(--good); font-weight: 600; }
+.small { font-size: 0.86rem; color: var(--ink-2); }
+
+/* side views */
+.views { display: grid; gap: 28px; }
+.view { display: grid; gap: 10px; margin: 0; }
+.view .scroll { overflow-x: auto; background: var(--panel); border-radius: 4px; padding-block: 14px 6px; padding-inline: 10px; }
+.view svg { display: block; width: 100%; min-width: 600px; height: auto; }
+.view figcaption { font-size: 0.92rem; color: var(--ink-2); max-width: 66ch; }
+.view figcaption b { color: var(--ink); font-family: var(--display); font-weight: 600; font-size: 1.1rem; letter-spacing: 0.01em; margin-right: 4px; }
+.d-floor { stroke: var(--ink); stroke-width: 2; }
+.d-hatch { stroke: var(--ink-3); stroke-width: 1; }
+.d-step { fill: var(--step); stroke: var(--ink); stroke-width: 1.5; }
+.d-body { fill: var(--body); stroke: var(--ink-2); stroke-width: 1.5; stroke-linejoin: round; }
+.d-seam { stroke: var(--ink-3); stroke-width: 1; }
+.d-fork { fill: none; stroke: var(--ink-2); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.d-caster { fill: var(--caster); stroke: var(--ink); stroke-width: 1.5; }
+.d-tyre { fill: var(--tyre); stroke: var(--ink); stroke-width: 1.5; }
+.d-hub { fill: var(--hub); stroke: var(--ink-2); stroke-width: 1; }
+.d-pivot { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
+.d-gap { stroke: var(--bad); stroke-width: 2.5; }
+.d-lens { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.d-lens-bg { fill: var(--paper); }
+.d-leader { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+.d-note { fill: var(--ink-2); font: 500 13px var(--mono); }
+.d-bad-text { fill: var(--bad); font: 600 14px var(--mono); }
+.d-good-text { fill: var(--good); font: 600 14px var(--mono); }
+.d-step-text { fill: var(--on-step); font: 600 12px var(--mono); }
+
+/* options */
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; border-top: 1.5px solid var(--ink); }
+.option { display: grid; gap: 8px; align-content: start; padding-block: 16px 18px; padding-inline: 0 18px; border-bottom: 1px solid var(--rule); min-width: 0; }
+.option .verdict { font: 600 0.74rem/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.option.chosen .verdict { color: var(--good); }
+.option.out .verdict { color: var(--ink-2); }
+.option p { font-size: 0.95rem; }
+
+/* lists */
+ul.points { margin: 0; padding-left: 1.1em; display: grid; gap: 10px; }
+ul.points li::marker { color: var(--ink-3); }
+ul.points b { font-weight: 600; }
+
+/* review */
+.review { display: grid; gap: 14px; background: var(--panel); border-radius: 4px; padding-block: 22px 24px; padding-inline: 22px; }
+
+/* videos */
+.clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px 22px; }
+.clip { margin: 0; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.clip video { width: 100%; aspect-ratio: 16 / 9; max-width: 100%; background: var(--tyre); border-radius: 3px; }
+.clip-missing { aspect-ratio: 16 / 9; max-width: 100%; display: grid; place-content: center; gap: 6px; text-align: center; padding-inline: 16px; background: var(--panel); border: 1px dashed var(--ink-3); border-radius: 3px; font-size: 0.86rem; color: var(--ink-2); }
+.clip-missing code { overflow-wrap: anywhere; }
+.clip figcaption { font-size: 0.92rem; }
+.clip figcaption b { font-weight: 600; }
+
+footer.end { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.86rem; color: var(--ink-2); display: grid; gap: 6px; }
+@media (max-width: 560px) { body { font-size: 16px; } .page { gap: 44px; padding-inline: 16px; } .options { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="top">
+    <p class="eyebrow">OrbiBot v3 · chassis decision · 7 October 2026</p>
+    <h1>Why the six-wheel base gets stuck, and what rear drive changes</h1>
+    <p class="lede">OrbiBot's current base (v2) cannot drive over a 20 mm cable protector: its own wheel layout lifts the drive tyres off the floor. Moving the two motors to the rear and keeping two casters in front fixes that in simulation, at a small cost in braking and a wider turning circle. The owner chose this layout, called B, on 7 October 2026. It is not yet drawn in CAD or built.</p>
+    <div class="status">
+      <span class="chip"><b>Evidence:</b> MuJoCo simulation and calculation</span>
+      <span class="chip"><b>Built:</b> no</span>
+      <span class="chip"><b>Tested on a robot:</b> no</span>
+      <span class="chip"><b>Decision record:</b> ADR-0030</span>
+    </div>
+  </header>
+
+  <section>
+    <header>
+      <p class="eyebrow">The problem</p>
+      <h2>In simulation, v2 stops at every step it meets</h2>
+    </header>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>From rest on carpet</th><th>v2, six wheels</th><th>B, rear drive</th></tr></thead>
+        <tbody>
+          <tr><td>20 mm square step, 0.2 m/s</td><td class="held">held at the front casters</td><td><span class="over">over</span>, nose up 3°</td></tr>
+          <tr><td>20 mm square step, 0.8 m/s</td><td class="held">held at the front casters</td><td><span class="over">over</span>, nose up 8°</td></tr>
+          <tr><td>20 mm cable protector, 0.2 m/s</td><td class="held">held at the front casters</td><td><span class="over">over</span>, nose up 3°</td></tr>
+          <tr><td>20 mm cable protector, 0.8 m/s</td><td class="held">held at the front casters</td><td><span class="over">over</span>, nose up 11°</td></tr>
+          <tr><td>Either of them in reverse</td><td class="held">held at the rear casters</td><td><span class="over">over</span>, nose within 3°</td></tr>
+          <tr><td>Square steps of 5, 10 and 15 mm</td><td class="held">held at the front casters</td><td class="small">not run; 20 mm is the design obstacle</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose stack">
+      <p>The motors are not the limit. Lifting one drive wheel over 20 mm takes 3.1 to 7.8 N·m, and each motor gives 18 N·m at peak. The tyres simply lose the floor. B still crossed every case with each motor held to 10.55 N·m, less than the driver's decided current limit allows.</p>
+      <p>The bevelled cable protector is the obstacle the robot actually meets, and B crosses it with margin. Its slow crossings of a square 20 mm edge rest on the tyre grip the simulator assumes (0.8), which nobody has measured yet.</p>
+    </div>
+  </section>
+
+  <section>
+    <header>
+      <p class="eyebrow">Why it happens</p>
+      <h2>Six rigid wheels can only stand on a flat floor</h2>
+    </header>
+    <div class="prose stack">
+      <p>v2 stands on six rigid wheels: two drive wheels mid-way between a front and a rear pair of swivel casters. When the front casters climb, the robot pivots on the rear casters, and everything between the two pairs rises: the drive axle lifts 56 % of the step's height, 11.1 mm at a 20 mm step. With no weight on them, the drive tyres spin. On a flat floor a 5 mm bump under one rear caster does the same, which also makes v2's weight on its drive tyres unpredictable.</p>
+      <p>The six wheels were there for stability: with only one caster ahead of the drive wheels and one behind, the robot tipped on a 22–24° tilt table, short of the 27° target.</p>
+      <p>In layout B nothing stands behind the drive wheels. The robot pivots on the drive tyres themselves, so they stay on the floor and keep pushing while the casters climb. In reverse the drive wheels meet the step first and pull the casters up after them.</p>
+    </div>
+    <div class="views">
+      <figure class="view">
+        <div class="scroll"><svg viewBox="0 0 720 484" role="img" aria-label="v2 at a 20 mm step: the robot pivots on its rear casters and lifts its drive tyres 11.1 mm off the floor" xmlns="http://www.w3.org/2000/svg">
+<line class="d-floor" x1="0.0" y1="440.0" x2="720.0" y2="440.0"/>
+<line class="d-hatch" x1="6.0" y1="440.0" x2="-4.0" y2="450.0"/>
+<line class="d-hatch" x1="20.0" y1="440.0" x2="10.0" y2="450.0"/>
+<line class="d-hatch" x1="34.0" y1="440.0" x2="24.0" y2="450.0"/>
+<line class="d-hatch" x1="48.0" y1="440.0" x2="38.0" y2="450.0"/>
+<line class="d-hatch" x1="62.0" y1="440.0" x2="52.0" y2="450.0"/>
+<line class="d-hatch" x1="76.0" y1="440.0" x2="66.0" y2="450.0"/>
+<line class="d-hatch" x1="90.0" y1="440.0" x2="80.0" y2="450.0"/>
+<line class="d-hatch" x1="104.0" y1="440.0" x2="94.0" y2="450.0"/>
+<line class="d-hatch" x1="118.0" y1="440.0" x2="108.0" y2="450.0"/>
+<line class="d-hatch" x1="132.0" y1="440.0" x2="122.0" y2="450.0"/>
+<line class="d-hatch" x1="146.0" y1="440.0" x2="136.0" y2="450.0"/>
+<line class="d-hatch" x1="160.0" y1="440.0" x2="150.0" y2="450.0"/>
+<line class="d-hatch" x1="174.0" y1="440.0" x2="164.0" y2="450.0"/>
+<line class="d-hatch" x1="188.0" y1="440.0" x2="178.0" y2="450.0"/>
+<line class="d-hatch" x1="202.0" y1="440.0" x2="192.0" y2="450.0"/>
+<line class="d-hatch" x1="216.0" y1="440.0" x2="206.0" y2="450.0"/>
+<line class="d-hatch" x1="230.0" y1="440.0" x2="220.0" y2="450.0"/>
+<line class="d-hatch" x1="244.0" y1="440.0" x2="234.0" y2="450.0"/>
+<line class="d-hatch" x1="258.0" y1="440.0" x2="248.0" y2="450.0"/>
+<line class="d-hatch" x1="272.0" y1="440.0" x2="262.0" y2="450.0"/>
+<line class="d-hatch" x1="286.0" y1="440.0" x2="276.0" y2="450.0"/>
+<line class="d-hatch" x1="300.0" y1="440.0" x2="290.0" y2="450.0"/>
+<line class="d-hatch" x1="314.0" y1="440.0" x2="304.0" y2="450.0"/>
+<line class="d-hatch" x1="328.0" y1="440.0" x2="318.0" y2="450.0"/>
+<line class="d-hatch" x1="342.0" y1="440.0" x2="332.0" y2="450.0"/>
+<line class="d-hatch" x1="356.0" y1="440.0" x2="346.0" y2="450.0"/>
+<line class="d-hatch" x1="370.0" y1="440.0" x2="360.0" y2="450.0"/>
+<line class="d-hatch" x1="384.0" y1="440.0" x2="374.0" y2="450.0"/>
+<line class="d-hatch" x1="398.0" y1="440.0" x2="388.0" y2="450.0"/>
+<line class="d-hatch" x1="412.0" y1="440.0" x2="402.0" y2="450.0"/>
+<line class="d-hatch" x1="426.0" y1="440.0" x2="416.0" y2="450.0"/>
+<line class="d-hatch" x1="440.0" y1="440.0" x2="430.0" y2="450.0"/>
+<line class="d-hatch" x1="454.0" y1="440.0" x2="444.0" y2="450.0"/>
+<line class="d-hatch" x1="468.0" y1="440.0" x2="458.0" y2="450.0"/>
+<line class="d-hatch" x1="482.0" y1="440.0" x2="472.0" y2="450.0"/>
+<line class="d-hatch" x1="496.0" y1="440.0" x2="486.0" y2="450.0"/>
+<line class="d-hatch" x1="510.0" y1="440.0" x2="500.0" y2="450.0"/>
+<line class="d-hatch" x1="524.0" y1="440.0" x2="514.0" y2="450.0"/>
+<line class="d-hatch" x1="538.0" y1="440.0" x2="528.0" y2="450.0"/>
+<line class="d-hatch" x1="552.0" y1="440.0" x2="542.0" y2="450.0"/>
+<line class="d-hatch" x1="566.0" y1="440.0" x2="556.0" y2="450.0"/>
+<line class="d-hatch" x1="580.0" y1="440.0" x2="570.0" y2="450.0"/>
+<line class="d-hatch" x1="594.0" y1="440.0" x2="584.0" y2="450.0"/>
+<line class="d-hatch" x1="608.0" y1="440.0" x2="598.0" y2="450.0"/>
+<line class="d-hatch" x1="622.0" y1="440.0" x2="612.0" y2="450.0"/>
+<line class="d-hatch" x1="636.0" y1="440.0" x2="626.0" y2="450.0"/>
+<line class="d-hatch" x1="650.0" y1="440.0" x2="640.0" y2="450.0"/>
+<line class="d-hatch" x1="664.0" y1="440.0" x2="654.0" y2="450.0"/>
+<line class="d-hatch" x1="678.0" y1="440.0" x2="668.0" y2="450.0"/>
+<line class="d-hatch" x1="692.0" y1="440.0" x2="682.0" y2="450.0"/>
+<line class="d-hatch" x1="706.0" y1="440.0" x2="696.0" y2="450.0"/>
+<polygon class="d-step" points="479.5,440.0 479.5,420.0 720.0,420.0 720.0,440.0"/>
+<polygon class="d-body" points="86.0,311.1 625.3,283.8 619.1,160.9 79.7,188.3"/>
+<line class="d-seam" x1="85.7" y1="305.1" x2="625.0" y2="277.8"/>
+<polygon class="d-body" points="299.5,177.1 339.4,175.1 332.1,31.3 319.7,23.9 306.3,34.6 292.0,29.3"/>
+<polyline class="d-fork" points="540.4,288.1 541.5,310.0 504.5,370.0"/>
+<circle class="d-caster" cx="504.5" cy="370.0" r="50.0"/>
+<circle class="d-hub" cx="504.5" cy="370.0" r="6"/>
+<polyline class="d-fork" points="145.9,308.1 147.0,330.0 110.0,390.0"/>
+<circle class="d-caster" cx="110.0" cy="390.0" r="50.0"/>
+<circle class="d-hub" cx="110.0" cy="390.0" r="6"/>
+<circle class="d-tyre" cx="327.9" cy="342.4" r="86.5"/>
+<circle class="d-hub" cx="327.9" cy="342.4" r="34"/>
+<circle class="d-pivot" cx="110.0" cy="440.0" r="7"/>
+<text class="d-note" x="110.0" y="468.0" text-anchor="middle">rear casters: it pivots here</text>
+<defs><clipPath id="v2-lens"><circle cx="125.0" cy="90.0" r="72.0"/></clipPath></defs>
+<line class="d-leader" x1="164.6" y1="150.5" x2="321.9" y2="424.9"/>
+<circle class="d-lens-bg" cx="125.0" cy="90.0" r="72.0"/>
+<g clip-path="url(#v2-lens)">
+<line class="d-floor" x1="-35.0" y1="112.2" x2="285.0" y2="112.2"/>
+<line class="d-hatch" x1="-35.0" y1="112.2" x2="-45.0" y2="122.2"/>
+<line class="d-hatch" x1="-21.0" y1="112.2" x2="-31.0" y2="122.2"/>
+<line class="d-hatch" x1="-7.0" y1="112.2" x2="-17.0" y2="122.2"/>
+<line class="d-hatch" x1="7.0" y1="112.2" x2="-3.0" y2="122.2"/>
+<line class="d-hatch" x1="21.0" y1="112.2" x2="11.0" y2="122.2"/>
+<line class="d-hatch" x1="35.0" y1="112.2" x2="25.0" y2="122.2"/>
+<line class="d-hatch" x1="49.0" y1="112.2" x2="39.0" y2="122.2"/>
+<line class="d-hatch" x1="63.0" y1="112.2" x2="53.0" y2="122.2"/>
+<line class="d-hatch" x1="77.0" y1="112.2" x2="67.0" y2="122.2"/>
+<line class="d-hatch" x1="91.0" y1="112.2" x2="81.0" y2="122.2"/>
+<line class="d-hatch" x1="105.0" y1="112.2" x2="95.0" y2="122.2"/>
+<line class="d-hatch" x1="119.0" y1="112.2" x2="109.0" y2="122.2"/>
+<line class="d-hatch" x1="133.0" y1="112.2" x2="123.0" y2="122.2"/>
+<line class="d-hatch" x1="147.0" y1="112.2" x2="137.0" y2="122.2"/>
+<line class="d-hatch" x1="161.0" y1="112.2" x2="151.0" y2="122.2"/>
+<line class="d-hatch" x1="175.0" y1="112.2" x2="165.0" y2="122.2"/>
+<line class="d-hatch" x1="189.0" y1="112.2" x2="179.0" y2="122.2"/>
+<line class="d-hatch" x1="203.0" y1="112.2" x2="193.0" y2="122.2"/>
+<line class="d-hatch" x1="217.0" y1="112.2" x2="207.0" y2="122.2"/>
+<line class="d-hatch" x1="231.0" y1="112.2" x2="221.0" y2="122.2"/>
+<line class="d-hatch" x1="245.0" y1="112.2" x2="235.0" y2="122.2"/>
+<line class="d-hatch" x1="259.0" y1="112.2" x2="249.0" y2="122.2"/>
+<line class="d-hatch" x1="273.0" y1="112.2" x2="263.0" y2="122.2"/>
+<circle class="d-tyre" cx="125.0" cy="-278.2" r="346.0"/>
+<line class="d-gap" x1="105.0" y1="67.8" x2="105.0" y2="112.2"/>
+<line class="d-gap" x1="98.0" y1="67.8" x2="112.0" y2="67.8"/>
+<line class="d-gap" x1="98.0" y1="112.2" x2="112.0" y2="112.2"/>
+<text class="d-bad-text" x="117.0" y="96.0">11.1 mm</text>
+</g>
+<circle class="d-lens" cx="125.0" cy="90.0" r="72.0"/>
+<text class="d-note" x="125.0" y="10.0" text-anchor="middle">under the drive tyre, x4</text>
+<text class="d-bad-text" x="290.0" y="468.0">drive tyres off the floor: they spin</text>
+<text class="d-step-text" x="714.0" y="435.0" text-anchor="end">front casters up 20 mm</text>
+</svg></div>
+        <figcaption><b>v2.</b> Front casters on a 20 mm step. Drawn to scale from the CAD geometry; the circle magnifies the gap under the drive tyre four times.</figcaption>
+      </figure>
+      <figure class="view">
+        <div class="scroll"><svg viewBox="0 0 720 484" role="img" aria-label="Layout B at a 20 mm step: the robot pivots on its drive tyres, which stay on the floor" xmlns="http://www.w3.org/2000/svg">
+<line class="d-floor" x1="0.0" y1="440.0" x2="720.0" y2="440.0"/>
+<line class="d-hatch" x1="6.0" y1="440.0" x2="-4.0" y2="450.0"/>
+<line class="d-hatch" x1="20.0" y1="440.0" x2="10.0" y2="450.0"/>
+<line class="d-hatch" x1="34.0" y1="440.0" x2="24.0" y2="450.0"/>
+<line class="d-hatch" x1="48.0" y1="440.0" x2="38.0" y2="450.0"/>
+<line class="d-hatch" x1="62.0" y1="440.0" x2="52.0" y2="450.0"/>
+<line class="d-hatch" x1="76.0" y1="440.0" x2="66.0" y2="450.0"/>
+<line class="d-hatch" x1="90.0" y1="440.0" x2="80.0" y2="450.0"/>
+<line class="d-hatch" x1="104.0" y1="440.0" x2="94.0" y2="450.0"/>
+<line class="d-hatch" x1="118.0" y1="440.0" x2="108.0" y2="450.0"/>
+<line class="d-hatch" x1="132.0" y1="440.0" x2="122.0" y2="450.0"/>
+<line class="d-hatch" x1="146.0" y1="440.0" x2="136.0" y2="450.0"/>
+<line class="d-hatch" x1="160.0" y1="440.0" x2="150.0" y2="450.0"/>
+<line class="d-hatch" x1="174.0" y1="440.0" x2="164.0" y2="450.0"/>
+<line class="d-hatch" x1="188.0" y1="440.0" x2="178.0" y2="450.0"/>
+<line class="d-hatch" x1="202.0" y1="440.0" x2="192.0" y2="450.0"/>
+<line class="d-hatch" x1="216.0" y1="440.0" x2="206.0" y2="450.0"/>
+<line class="d-hatch" x1="230.0" y1="440.0" x2="220.0" y2="450.0"/>
+<line class="d-hatch" x1="244.0" y1="440.0" x2="234.0" y2="450.0"/>
+<line class="d-hatch" x1="258.0" y1="440.0" x2="248.0" y2="450.0"/>
+<line class="d-hatch" x1="272.0" y1="440.0" x2="262.0" y2="450.0"/>
+<line class="d-hatch" x1="286.0" y1="440.0" x2="276.0" y2="450.0"/>
+<line class="d-hatch" x1="300.0" y1="440.0" x2="290.0" y2="450.0"/>
+<line class="d-hatch" x1="314.0" y1="440.0" x2="304.0" y2="450.0"/>
+<line class="d-hatch" x1="328.0" y1="440.0" x2="318.0" y2="450.0"/>
+<line class="d-hatch" x1="342.0" y1="440.0" x2="332.0" y2="450.0"/>
+<line class="d-hatch" x1="356.0" y1="440.0" x2="346.0" y2="450.0"/>
+<line class="d-hatch" x1="370.0" y1="440.0" x2="360.0" y2="450.0"/>
+<line class="d-hatch" x1="384.0" y1="440.0" x2="374.0" y2="450.0"/>
+<line class="d-hatch" x1="398.0" y1="440.0" x2="388.0" y2="450.0"/>
+<line class="d-hatch" x1="412.0" y1="440.0" x2="402.0" y2="450.0"/>
+<line class="d-hatch" x1="426.0" y1="440.0" x2="416.0" y2="450.0"/>
+<line class="d-hatch" x1="440.0" y1="440.0" x2="430.0" y2="450.0"/>
+<line class="d-hatch" x1="454.0" y1="440.0" x2="444.0" y2="450.0"/>
+<line class="d-hatch" x1="468.0" y1="440.0" x2="458.0" y2="450.0"/>
+<line class="d-hatch" x1="482.0" y1="440.0" x2="472.0" y2="450.0"/>
+<line class="d-hatch" x1="496.0" y1="440.0" x2="486.0" y2="450.0"/>
+<line class="d-hatch" x1="510.0" y1="440.0" x2="500.0" y2="450.0"/>
+<line class="d-hatch" x1="524.0" y1="440.0" x2="514.0" y2="450.0"/>
+<line class="d-hatch" x1="538.0" y1="440.0" x2="528.0" y2="450.0"/>
+<line class="d-hatch" x1="552.0" y1="440.0" x2="542.0" y2="450.0"/>
+<line class="d-hatch" x1="566.0" y1="440.0" x2="556.0" y2="450.0"/>
+<line class="d-hatch" x1="580.0" y1="440.0" x2="570.0" y2="450.0"/>
+<line class="d-hatch" x1="594.0" y1="440.0" x2="584.0" y2="450.0"/>
+<line class="d-hatch" x1="608.0" y1="440.0" x2="598.0" y2="450.0"/>
+<line class="d-hatch" x1="622.0" y1="440.0" x2="612.0" y2="450.0"/>
+<line class="d-hatch" x1="636.0" y1="440.0" x2="626.0" y2="450.0"/>
+<line class="d-hatch" x1="650.0" y1="440.0" x2="640.0" y2="450.0"/>
+<line class="d-hatch" x1="664.0" y1="440.0" x2="654.0" y2="450.0"/>
+<line class="d-hatch" x1="678.0" y1="440.0" x2="668.0" y2="450.0"/>
+<line class="d-hatch" x1="692.0" y1="440.0" x2="682.0" y2="450.0"/>
+<line class="d-hatch" x1="706.0" y1="440.0" x2="696.0" y2="450.0"/>
+<polygon class="d-step" points="481.5,440.0 481.5,420.0 720.0,420.0 720.0,440.0"/>
+<polygon class="d-body" points="47.7,315.7 626.8,283.1 619.9,160.3 40.8,192.9"/>
+<line class="d-seam" x1="47.4" y1="309.7" x2="626.5" y2="277.1"/>
+<polygon class="d-body" points="300.4,178.3 340.3,176.0 332.2,32.3 319.8,24.9 306.4,35.7 292.1,30.5"/>
+<polyline class="d-fork" points="541.9,287.9 543.2,309.8 506.5,370.0"/>
+<circle class="d-caster" cx="506.5" cy="370.0" r="50.0"/>
+<circle class="d-hub" cx="506.5" cy="370.0" r="6"/>
+<circle class="d-tyre" cx="150.0" cy="353.5" r="86.5"/>
+<circle class="d-hub" cx="150.0" cy="353.5" r="34"/>
+<circle class="d-pivot" cx="150.0" cy="440.0" r="7"/>
+<text class="d-note" x="150.0" y="468.0" text-anchor="middle">it pivots on the drive tyres</text>
+<text class="d-good-text" x="290.0" y="468.0">drive tyres keep the floor and push</text>
+<text class="d-step-text" x="714.0" y="435.0" text-anchor="end">front casters up 20 mm</text>
+</svg></div>
+        <figcaption><b>Layout B.</b> The same step. The base is 40 mm longer at the rear, and the drive wheels sit 180 mm behind the mast.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <header>
+      <p class="eyebrow">Options weighed</p>
+      <h2>Four ways out, and why B</h2>
+    </header>
+    <div class="options">
+      <div class="option out">
+        <p class="verdict">Turned down: complex to build</p>
+        <h3>Sprung drive wheels</h3>
+        <p>Each motor on a short arm with a preloaded spring. With 12 mm of travel the simulated v2 got every wheel over every step. It adds a pivot, a spring and two stops per wheel, and new motor mounts. The owner wants nothing that is complex to build.</p>
+      </div>
+      <div class="option out">
+        <p class="verdict">Rejected: tips over</p>
+        <h3>Layout A</h3>
+        <p>Motors at the rear, inside today's base outline. Its centre of mass is only 88 mm ahead of the axle: it tips backward on a 19° tilt table, and at 0.8 m/s the hit on a cable protector throws it over backward.</p>
+      </div>
+      <div class="option chosen">
+        <p class="verdict">Chosen 7 October 2026</p>
+        <h3>Layout B</h3>
+        <p>Motors 180 mm behind the mast, the base 40 mm longer at the rear with tighter R50 rear corners, two casters in front. Crosses everything above and stays nearly as stable as v2.</p>
+      </div>
+      <div class="option out">
+        <p class="verdict">Not chosen</p>
+        <h3>No change</h3>
+        <p>Ramps or flat cable covers wherever the robot drives. With real, slightly soft tyres v2 might cross 3 to 5 mm, an estimate.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <header>
+      <p class="eyebrow">Gains and costs</p>
+      <h2>What B gives up for it</h2>
+    </header>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Computed or simulated</th><th class="num">v2</th><th class="num">B</th></tr></thead>
+        <tbody>
+          <tr><td>20 mm step or cable protector</td><td class="num held">stuck</td><td class="num over">over, both ways</td></tr>
+          <tr><td>Share of weight on the drive tyres</td><td class="num">not predictable</td><td class="num">58 %</td></tr>
+          <tr><td>Least drive-tyre load, 5 mm bump under one wheel</td><td class="num">0 N</td><td class="num">21 N</td></tr>
+          <tr><td>Steepest tilt table it stands on (target 27°)</td><td class="num">32.2°</td><td class="num">30.5°</td></tr>
+          <tr><td>Steady push at the head that tips it</td><td class="num">36.1 N</td><td class="num">33.7 N</td></tr>
+          <tr><td>Hardest stop the tyres allow, from 0.8 m/s</td><td class="num">3.21 m/s², 100 mm</td><td class="num">2.75 m/s², 116 mm</td></tr>
+          <tr><td>Turning circle, turning on the spot</td><td class="num">731 mm</td><td class="num">1043 mm</td></tr>
+          <tr><td>Pushes itself over when its mast catches a desk edge</td><td class="num over">no</td><td class="num held">yes, until a tilt-stop exists</td></tr>
+          <tr><td>Swivel casters to buy</td><td class="num">4</td><td class="num">2</td></tr>
+          <tr><td>Mass</td><td class="num">28.59 kg</td><td class="num">27.89 kg</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="points prose">
+      <li><b>Braking.</b> Stopping moves weight off a rear axle, so the tyres slip sooner. The front cliff sensors' warning then covers a stop from 0.75 m/s instead of 0.8, so cruise is capped at 0.75 m/s until stopping is measured on the real robot. The cap is a provisional limit, not a proven safe speed.</li>
+      <li><b>Turning.</b> B turns about its rear axle, so the front sweeps a 1043 mm circle, 1068 mm with the bumper. The owner set the 800 mm turning target aside; the robot still fits a 600 mm passage.</li>
+      <li><b>Balance.</b> The centre of mass must stay at least 132 mm ahead of the drive axle, or the motors' peak torque could lift the nose when a wheel is jammed. B has 148 mm. The driver's peak current is held to 12.9 A per motor so that peak torque really is the motors' rated 18 N·m.</li>
+      <li><b>Still to design.</b> The rear outline changes, and the frame that carries the motors at the rear is not designed yet.</li>
+    </ul>
+  </section>
+
+  <section>
+    <header>
+      <p class="eyebrow">Checked again before CAD</p>
+      <h2>A second review kept B and found one new risk</h2>
+    </header>
+    <div class="review prose">
+      <p>Before B is drawn in CAD, eight independent reviews re-ran its numbers, each checked by a second reviewer trying to prove it wrong. They reproduced every figure on this page and found no simple layout that beats B: front drive, three wheels, a pivoting caster beam and larger casters each lose on stability, build complexity or the approved exterior.</p>
+      <p><b>The new risk.</b> If something catches B high at the front, such as a desk edge at its mast, and the motors keep pushing, B can lever itself over backward. Its drive axle is also the edge it tips over, so its tyres keep their grip as the nose lifts. About 62 N at desk height tips it, and the tyres can push about 219 N. v2 cannot do this: its drive wheels lift off and the push stops.</p>
+      <p><b>Decided by the owner on 7 October 2026</b> (ADR-0031):</p>
+      <ul class="points">
+        <li>a software tilt-stop that uses the base IMU to brake the drive, instead of a fixed anti-tip skid. Until it exists and is tested, navigation has to keep B clear of overhangs;</li>
+        <li>the 20 mm obstacle is the bevelled cable protector;</li>
+        <li>each motor's peak current is held to 12.9 A, a driver setting;</li>
+        <li>the rear axle hangs from one laser-cut T-shaped plate running from the mast's base to the axle.</li>
+      </ul>
+      <p class="small">The review's smaller changes go into the CAD plan: wider motor mounting plates for the knock of backing over a step, an aimable cliff-sensor mount, and a small fixed guard behind each rear tyre.</p>
+    </div>
+  </section>
+
+  <section>
+    <header>
+      <p class="eyebrow">Not proven yet</p>
+      <h2>What the robot itself must show</h2>
+    </header>
+    <ul class="points prose">
+      <li><b>Every figure here is simulated or computed.</b> Layout B is v2's CAD parts rearranged in the simulator. The v3 CAD replaces it, and its own figures replace these.</li>
+      <li><b>Drive the built robot over a real cable protector</b>, both ways, logging each motor's current.</li>
+      <li><b>Measure the stopping distance.</b> A measured stop replaces the 0.75 m/s cap.</li>
+      <li><b>Weigh the robot and find its centre of mass.</b> The 132 mm balance rule rests on it.</li>
+      <li><b>Check the safety limits on the real robot.</b> The tilt-stop at a desk edge, with a tether that stops a real fall; the driver's 12.9 A peak with a wheel locked on the bench; the real protector's height and bevel, and the tyres' grip.</li>
+      <li><b>Simulation limits.</b> Impacts depend on contact softness the simulator assumes, so the nose angles at 0.8 m/s rank the layouts rather than predict a real angle. Tyre grip (0.8) and caster trail (40 mm) are assumptions until parts arrive.</li>
+    </ul>
+  </section>
+
+  <section>
+    <header>
+      <p class="eyebrow">Evidence</p>
+      <h2>The simulation videos</h2>
+    </header>
+    <p class="prose small">Recorded from MuJoCo at true speed. They play when this page is opened from the sim records folder; elsewhere, each box names its file.</p>
+    <div class="clips">
+      <figure class="clip">
+        <video src="2026-10-07-1351/videos/motor-torque-step.mp4" controls muted playsinline preload="metadata"></video>
+        <div class="clip-missing" hidden><span>Video file</span><code>2026-10-07-1351/videos/motor-torque-step.mp4</code></div>
+        <figcaption><b>v2 into a 20 mm step at cruise.</b> The front casters climb, the drive tyres lift off and spin, and it stops.</figcaption>
+      </figure>
+      <figure class="clip">
+        <video src="2026-10-07-1351/videos/rear-drive-v2-protector.mp4" controls muted playsinline preload="metadata"></video>
+        <div class="clip-missing" hidden><span>Video file</span><code>2026-10-07-1351/videos/rear-drive-v2-protector.mp4</code></div>
+        <figcaption><b>v2 into a 20 mm cable protector at 0.8 m/s.</b> Held at the front casters.</figcaption>
+      </figure>
+      <figure class="clip">
+        <video src="2026-10-07-1351/videos/rear-drive-B-protector.mp4" controls muted playsinline preload="metadata"></video>
+        <div class="clip-missing" hidden><span>Video file</span><code>2026-10-07-1351/videos/rear-drive-B-protector.mp4</code></div>
+        <figcaption><b>Layout B into the same protector.</b> Its nose rocks up about 10° and it drives on.</figcaption>
+      </figure>
+      <figure class="clip">
+        <video src="2026-10-07-1351/videos/rear-drive-B-reverse.mp4" controls muted playsinline preload="metadata"></video>
+        <div class="clip-missing" hidden><span>Video file</span><code>2026-10-07-1351/videos/rear-drive-B-reverse.mp4</code></div>
+        <figcaption><b>Layout B backing over it.</b> The drive wheels climb first and pull the casters up after them.</figcaption>
+      </figure>
+      <figure class="clip">
+        <video src="2026-10-07-1351/videos/rear-drive-A-protector.mp4" controls muted playsinline preload="metadata"></video>
+        <div class="clip-missing" hidden><span>Video file</span><code>2026-10-07-1351/videos/rear-drive-A-protector.mp4</code></div>
+        <figcaption><b>Layout A at the same protector.</b> Its centre of mass only 88 mm ahead of the axle, it goes over backward.</figcaption>
+      </figure>
+      <figure class="clip">
+        <video src="2026-10-07-1351/videos/motor-torque-step-springs.mp4" controls muted playsinline preload="metadata"></video>
+        <div class="clip-missing" hidden><span>Video file</span><code>2026-10-07-1351/videos/motor-torque-step-springs.mp4</code></div>
+        <figcaption><b>v2 with sprung drive wheels.</b> At 0.2 m/s on 12 mm springs every wheel gets up; the owner turned it down as complex to build.</figcaption>
+      </figure>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Sim record folder</th><th>What it holds</th></tr></thead>
+        <tbody>
+          <tr><td class="num">2026-10-07-1351</td><td>Every test: v2's six-wheel tests and the rear-drive study, with the driver capped and the turning circle. Complete and current.</td></tr>
+          <tr><td class="num">2026-10-07-1316</td><td>The same, before the rear-drive study's last two sections.</td></tr>
+          <tr><td class="num">2026-10-07-1234</td><td>v2's six-wheel tests only, with the same results.</td></tr>
+          <tr><td class="num">2026-10-04-1718</td><td>The first six-wheel record. Its spring results came before a tyre-contact fix in the simulator and understate the springs; its v2 results match the later records.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="end">
+    <p>Sources in the project repository: <code>chassis/sim/motor-torque.md</code>, <code>chassis/sim/rear-drive.md</code> and <code>docs/adr/0030-two-motors-at-the-rear-two-casters-in-front.md</code>.</p>
+    <p>Figures are computed or simulated from the v2 CAD. None is measured.</p>
+  </footer>
+
+</main>
+
+<script>
+  document.querySelectorAll(".clip video").forEach(function (video) {
+    var missing = video.nextElementSibling;
+    function fail() { video.hidden = true; missing.hidden = false; }
+    video.addEventListener("error", fail);
+    if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) fail();
+  });
+</script>
+</body>
+</html>

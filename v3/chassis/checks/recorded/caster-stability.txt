@@ -1,0 +1,155 @@
+two drive tyres at X -180 and 2 casters at X +215, Y +-170: 28.650 kg (computed), CG X -36.700 mm, CG Z 247.720 mm (computed)
+forward: margin 143.300 mm (computed), tip 30.048 deg (computed), h27 281.242 mm (computed), h32 229.328 mm (computed)
+reverse: margin 143.300 mm (computed), tip 30.048 deg (computed), h27 281.242 mm (computed), h32 229.328 mm (computed)
+mid-swivel: margin 143.300 mm (computed), tip 30.048 deg (computed), h27 281.242 mm (computed), h32 229.328 mm (computed)
+all-heading worst at 180.000 deg (computed): margin 143.300 mm (computed), tip 30.048 deg (computed), h27 281.242 mm (computed), h32 229.328 mm (computed)
+backward, over the drive axle: margin 143.300 mm (computed), tip 30.048 deg (computed), h27 281.242 mm (computed), h32 229.328 mm (computed)
+CG X -10.0 mm (assumed) worst, at 180 deg: margin 133.300 mm (computed), tip 28.285 deg (computed), h27 261.616 mm (computed), h32 213.325 mm (computed)
+CG X +10.0 mm (assumed) worst, at 180 deg: margin 153.300 mm (computed), tip 31.751 deg (computed), h27 300.868 mm (computed), h32 245.331 mm (computed)
+half-track limiting ceiling: margin 190.000 mm (computed), tip 37.488 deg (computed), h27 372.896 mm (computed), h32 304.064 mm (computed)
+  the margins take each tyre's contact on its centreline, so the half-track is the ceiling sideways for a caster station inboard of it, at its worst heading. That is conservative: the model's tyre is a flat 44 mm tread, Y 168 to 212, and as the body rolls its contact moves out toward the outer edge, 212.0 mm
+the all-heading worst is the backward tip over the drive axle
+the backward tip over the drive axle: 30.048 deg against ADR-0003's 27 deg comparison target, PASS
+tipping backward needs 5.675 m/s2 (computed) of forward acceleration on the level, against the design acceleration of 0.50 m/s2 (params.py) a factor of 11.3
+demand at the design acceleration on the steepest ramp: 7.659 deg (computed) against 30.048 deg available
+the tyres do NOT slip first: pushing harder moves weight off the casters onto the drive tyres, so their grip grows as the demand rises. Moments about the drive contact, the most lean the tyres can give, on any slope:
+  traction 0.6 (assumed): the tyres hold to the tip at 30.048 deg, 5.675 m/s2 on the level and 4.841 on the ramp, TIPS
+  traction 0.8 (assumed): the tyres hold to the tip at 30.048 deg, 5.675 m/s2 on the level and 4.841 on the ramp, TIPS
+  traction 1.0 (assumed): the tyres hold to the tip at 30.048 deg, 5.675 m/s2 on the level and 4.841 on the ramp, TIPS
+  traction 1.2 (assumed): the tyres hold to the tip at 30.048 deg, 5.675 m/s2 on the level and 4.841 on the ramp, TIPS
+  the tyres reach the tip at any traction of 0.578 or more, the CG's lead over its height; the casters' contacts stand 355 mm ahead of the axle
+the commanded acceleration is capped. NOTE the criterion:
+  this divides the AVAILABLE ANGLE, which is not the same as a
+  safety factor on the overturning moment, and it bounds the COMMANDED
+  value - tracking error and overshoot are not modelled here.
+  demand held to 20.03 deg (1.5x inside the angle): commanded acceleration under 2.75 m/s2 (computed)
+  demand held to 15.02 deg (2.0x inside the angle): commanded acceleration under 1.81 m/s2 (computed)
+  with the CG 10 mm (assumed) further back the 1.5x cap is 2.52 m/s2 (computed)
+  the controller's cap, params.ACCEL_CAP_MS2, is 2.71 m/s2 (ADR-0030); v3's own 1.5x figure is 2.75 m/s2, so the cap holds
+  it holds while the CG leads the axle by at least 0.571 of its height, 141.5 mm: 0.578 here, +1.8 mm of lead to spare
+  the cap's rule reads v3's own CG, X -36.70 and Z 247.72 mm (params.py, from build-layout-v3.py), the drive axle at X -180 as the support's rear edge, and the 1:12 ramp; the mass does not enter it
+  braking while reversing is a forward acceleration, the same backward demand, and backing down the ramp and braking is the ramp case itself, 19.83 deg at the cap; backing up it, the slope takes the demand down to 10.97 deg. So the cap must bound braking in reverse too, an emergency stop included: the tyres hold to the tip, so nothing else does
+  braking while driving forward leans the robot onto the casters' contacts, 40.52 deg away with them trailing: facing down the ramp the cap is held 2.04x inside it
+  the casters on the 20 mm protector's top pitch the body nose-up about the drive axle and bring the backward tip nearer; the tyres' contacts stay under the axle, so the pitch costs the tip less than its own angle. At the cap:
+    trailing back: pitch +3.22 deg, the tip 27.68 deg, 2.37 deg nearer; on the level the cap's 15.44 deg is held 1.79x inside it, PASS
+    trailing forward: pitch +2.63 deg, the tip 28.11 deg, 1.94 deg nearer; on the level the cap's 15.44 deg is held 1.82x inside it, PASS
+    outside ADR-0031's poses, the casters trailing back on a protector on the 1:12 ramp, pitch +3.22 deg to it: 19.83 deg against 27.68 deg, held 1.40x, FAIL; 1.5x holds there only under 2.45 m/s2. ADR-0031 names no such pose, so it is no requirement here; it is printed so it is seen
+  tracking error and overshoot are not modelled: the actual acceleration may run over the 2.71 cap by 79 % on the ramp, to 4.841 m/s2, and 109 % on the level, to 5.675, before the robot tips; with the casters on the protector's top, by 90 % on the level and 59 % on the ramp
+  so the cap does not come down: v3's own 1.5x figure, 2.75 m/s2, is 0.04 above it, 1.8 mm of lead. Nor is it raised to 2.75: that is the owner's call. It is recomputed from the weighed CG (ADR-0033), and v3's own braking runs in the sim (chassis/sim/accel-brake.py) leave the 0.75 m/s cruise cap where it is
+the forward rigid-wall stop: square into a rigid wall and stopped evenly over 50 mm, params.WALL_STOP_MM, ASSUMED - nothing drawn gives it: the placeholder bumper is flush with the skirt, so the drawn robot stops in what its parts give, and the band's 30 mm of travel is a requirement - the robot rigid and the wall's force at the floor. The check asks whether the rear tyres stay down through the stop; whether any wall can put the robot over is the bounds' question, below. Driving forward the casters trail back, so the front support is their contacts at X +175, 211.7 mm ahead of the CG:
+  at 0.80 m/s, the brief's, which the motors are sized at: 6.4 m/s2 (computed) over the ASSUMED 50 mm, needs 161.6 mm, 50.1 mm to spare, PASS
+  at 0.75 m/s, the cruise cap (decisions.CRUISE_CAP_MS), a commanded cap, not a safe speed: 5.6 m/s2 (computed) over the ASSUMED 50 mm, needs 142.0 mm, 69.7 mm to spare, PASS
+  with the band's travel braking it evenly as well, 80 mm: 4.0 m/s2 and 101.0 mm at 0.80 m/s, 3.5 m/s2 and 88.8 mm at 0.75
+  the least even stop that keeps the rear tyres down is 38.2 mm at 0.80 m/s and 33.5 mm at 0.75. An even stop is the gentlest any stop of its length can be; a spring's, linear, peaks at twice it, so it needs twice the length, 76.3 and 67.1 mm: 12.8 m/s2 over 50 mm at 0.80 m/s, asking 323.2 mm, FAIL
+  that length is the band's to give: its 30 mm of travel (ADR-0013's requirement), braking evenly on its own, is 8.2 mm short of it at 0.80 m/s and 3.5 mm at 0.75. The flush placeholder has no travel, so on the model as drawn only its parts and the wall give, and the rear tyres lift for an instant in a hit
+  where the wall's force acts: above the floor the overturning arm is the CG's height less the force's, so the floor's figure is the most any share of the stop between the wall and the tyres' braking can ask, and it stays the check. Asked of the front support at 0.80 / 0.75 m/s:
+    Z   0  the floor, the check                            161.6 /  142.0 mm
+    Z  60  the band's room's foot, and the placeholder's   122.5 /  107.6 mm, 24.2 % under the floor's
+    Z 130  the placeholder's top                            76.8 /   67.5 mm
+    Z 136  the skirt's front face, its foot                 72.9 /   64.1 mm
+    Z 150  the band's room's top                            63.8 /   56.0 mm
+    Z 250  the skirt's front face, its top                  -1.5 /   -1.3 mm: over the CG, a backward tip over the drive axle, 1.5 of the 143.3 mm lead
+    Z 253  the lid's edge                                   -3.4 /   -3.0 mm: over the CG, a backward tip over the drive axle, 3.4 of the 143.3 mm lead
+    the placeholder is flush with the skirt's face, so a square wall meets them together, from Z 60 to the lid's edge; the band, as reserved, would stand 39 mm proud of them at rest, its back still 5 mm off the skirt at full stroke, so it alone would take the wall, from Z 60 to 150
+  the casters' heading: the front support is 211.7 mm trailing back, 251.7 mm mid-swivel, 291.7 mm leading, as just after a reverse; trailing back is the all-heading worst. A trailing caster's wheel is pushed back along the line through its pivot, so the stop does not swing it; one leading swings round to trail as the robot drives forward, its contact moving back from X +255 to +175, never behind it
+  an oblique wall, met off square: it stops the speed along its normal over the same 50 mm, and its friction works along it until the slide stops, the robot taken not to turn and its tyres not to resist the slide (ASSUMED). The least margin over every wall angle from 0 to 89 deg, the casters trailing back / at their all-heading worst:
+    0.80 m/s, wall friction 0.0 (params.BAND_FACE_MU, ASSUMED): 50.1 / 50.1 mm, at 0 / 0 deg; the slanting side edge, all-heading, at least 90.3 mm, at 31 deg
+    0.80 m/s, wall friction 0.5 (params.BAND_FACE_MU, ASSUMED): 50.1 / 50.1 mm, at 0 / 0 deg; the slanting side edge, all-heading, at least 124.9 mm, at 45 deg
+    0.75 m/s, wall friction 0.0 (params.BAND_FACE_MU, ASSUMED): 69.7 / 69.7 mm, at 0 / 0 deg; the slanting side edge, all-heading, at least 99.5 mm, at 31 deg
+    0.75 m/s, wall friction 0.5 (params.BAND_FACE_MU, ASSUMED): 69.7 / 69.7 mm, at 0 / 0 deg; the slanting side edge, all-heading, at least 129.9 mm, at 45 deg
+    so the square wall is the least, and where the slanting side edge binds it keeps more
+  the drive tyres: standing they carry 167.6 N, a push of 134 N at the sim's grip 0.8 (params.SIM_GRIP, ASSUMED); the stop moves weight off them, to 39.7 N at 6.4 m/s2. Driving or braking, they push at the floor, so the floor's figure holds whatever they do; with the wall's force above the floor their push adds to it, which helps, and braking takes the arm back toward the floor's
+  after the stop a held push tips the robot backward only off a contact that stays above 179.1 mm, the lead over the grip, as the nose lifts; a flat wall's moves down to the front's lowest edge, Z 60, so that is an overhang, ADR-0031's tilt-stop case
+  the head on its column (column-stiffness.py): the ASSUMED 50 mm stop lasts 0.125 s at 0.80 m/s and 0.133 s at 0.75, more than half the column's 0.060 s first period, at 16.76 Hz, so a stop that starts at once swings the head to twice its share, undamped: a bound. Its 2.179 kg, taken at the head's Z 1200 (ASSUMED), then asks up to 59.5 mm more at 0.80 m/s, -9.5 mm to spare, and 52.3 mm more at 0.75, +17.3 mm to spare; with the band's travel braking too, 37.2 mm more at 0.80 m/s, +73.5 mm to spare
+  at the tallest head the build sweeps, 1800 mm, 7.37 Hz, it asks up to 92.5 mm more at 0.80 m/s, against the 5.7 mm of front support the build's recording gives that row to spare
+  going over: the CG must rise 78.14 mm over the casters' contacts, 21.96 J (computed). The robot carries 9.17 J at 0.80 m/s and 8.06 J at 0.75, and at most 11.70 J / 10.28 J with its motors' 7.50 kg and its caster wheels' 0.40 kg counted as if each spun its whole mass at its rim. While its tyres are down it only slows, and once they lift the drive adds nothing, so square on no stop of any length or shape, the head's lag included, puts it over forward below 1.10 m/s
+  by angular momentum about the casters' contacts, the robot taken rigid: until the rear tyres lift it does not turn, so its angular momentum about them is its momentum on the CG's height, which falls as it slows; after, the wall's force, at or above the floor, and the weight only take some away, so it turns over the contacts with no more than it met the wall with. About them its pitch inertia is at least 6.19 kg.m2, the model's parts as points with their own inertia left out. That leaves it at most 2.60 J at 0.80 m/s and 2.29 J at 0.75, and 3.12 J / 2.74 J with the motors' and the caster wheels' spin counted at their rims and all passed to the body, against 21.96 J: no square wall puts it over forward below 2.12 m/s (2.32 without the spin)
+  the same bound caps the lift: the CG rises at most 11.1 mm and the rear tyres 19.1 mm at 0.80 m/s, 9.7 and 16.7 mm at 0.75
+  an oblique wall can push it over another edge: the least energy over any edge of the support is sideways, over a tyre-to-caster edge, about the support's own points, 14.21 J, the CG rising 50.55 mm (fall-case.py), against at most 11.70 J / 10.28 J: no wall at any angle puts it over below 0.88 m/s, the drive taken to add no work once it hits (ASSUMED)
+  so the forward tip does not rest on the bumper: no rigid wall, square or oblique, puts the robot over at either speed, whatever the bumper does. What rests on the stop is only whether the rear tyres stay down through it: an even stop of at least 38.2 mm at 0.80 m/s and 33.5 mm at 0.75, twice that if spring-like, which the band's travel has to give. Under the check's ASSUMED 50 mm, even, they stay down at both speeds without the band; with the head's lag at 0.80 m/s they LIFT; with the head's lag at 0.75 m/s they stay down
+the nose rule (ADR-0031), m g d >= 2 x I_peak x Kt x 1.1, at the working Kt of 1.270 N.m/A, which is UNMEASURED (below): two motors at 12.9 A with it 10 % high give 36.0 N.m. With the wheels wedged the body turns about the drive axle, so in each pose the weight's arm is the lead x cos pitch x cos roll less the CG's 161.2 mm over the axle x sin pitch. The CG leads the axle by 143.3 mm:
+  on the level, the tyres wedged at the protector's foot: pitch +0.00 deg, asks 128.2 mm, +15.1 to spare, moment ratio 1.118, PASS
+  the casters on the 20 mm protector's top, the tyres on the floor:
+    trailing back: pitch +3.22 deg, asks 137.5 mm, +5.8 to spare, moment ratio 1.045, PASS
+    trailing forward: pitch +2.63 deg, asks 135.7 mm, +7.6 to spare, moment ratio 1.059, PASS
+  the tyres on the protector's top, the casters on the floor:
+    trailing back: pitch -3.24 deg, asks 119.3 mm, +24.0 to spare, moment ratio 1.187, PASS
+    trailing forward: pitch -2.64 deg, asks 120.9 mm, +22.4 to spare, moment ratio 1.174, PASS
+  a tyre and the opposite caster on its top, crossing it obliquely:
+    trailing back: pitch +3.04 deg, roll 3.02 deg, asks 137.1 mm, +6.2 to spare, moment ratio 1.048, PASS
+    trailing forward: pitch +2.49 deg, roll 3.02 deg, asks 135.5 mm, +7.8 to spare, moment ratio 1.061, PASS
+  facing up the 1:12 ramp: pitch +4.76 deg, asks 142.1 mm, +1.2 to spare, moment ratio 1.009, PASS
+  the protector, 120 mm long over its bevels and 40 mm across its top (ASSUMED, as the rear-drive sim crossed it), is shorter than the 355 mm from the axle to the casters' contacts, so crossing it square the casters and the tyres are never on it together. Crossing it obliquely they are:
+    trailing back: a tyre and the opposite caster line up across it at 44.6 deg off square, stand on it together from 30.9 to 58.3 deg, and on its top from 40.1 to 49.1
+    trailing forward: a tyre and the opposite caster line up across it at 50.4 deg off square, stand on it together from 38.1 to 62.7 deg, and on its top from 46.3 to 54.5
+    a tyre and its own side's caster line up only at 86.8 deg, driving nearly along it
+  on its top, trailing back, the robot rests on three wheels, the raised tyre and caster and the other tyre, with the other caster 37.9 mm in the air: pitch +3.04 deg, roll 3.02 deg. The CG stands 44.6 mm inside the diagonal from the raised tyre to the raised caster, a lean of 10.3 deg before it rocks onto its fourth wheel (31.4 mm and 7.2 deg with the body level; the pose's own tilt adds the rest)
+  outside ADR-0031's poses: a protector or a threshold ON the 1:12 ramp, the casters on its top, pitch +7.98 deg, asks 152.1 mm, -8.8 to spare, FAIL. ADR-0031 names no such pose, so it is no requirement here; it is printed so it is seen
+  every lead the CG must keep, the binding one first:
+     142.1 mm  facing up the 1:12 ramp, +1.2 to spare, BINDS
+     141.5 mm  the 2.71 m/s2 acceleration cap, +1.8 to spare
+     137.5 mm  the casters on the 20 mm protector's top, the tyres on the floor, +5.8 to spare
+     137.1 mm  a tyre and the opposite caster on its top, crossing it obliquely, +6.2 to spare
+     128.2 mm  on the level, the tyres wedged at the protector's foot, +15.1 to spare
+     120.9 mm  the tyres on the protector's top, the casters on the floor, +22.4 to spare
+the motor's torque per amp of DRIVER current is UNMEASURED (vendor_specs.py). Three cases, each taken 10 % up for the nose rule and 10 % down for climbing, N.m/A:
+  1.000, 1.10 in the rule and 0.90 climbing: the drawing's 6 A for 6 N.m and 18 A for 18 N.m
+  1.270, 1.40 in the rule and 1.14 climbing: the working figure, the back-EMF constant in SI units
+  1.796, 1.98 in the rule and 1.62 climbing: the working figure as per peak amp, the driver's amps RMS
+  the working figure overstates the drawing's, which is conservative for the nose rule and optimistic for climbing; it understates the upper case, which is the reverse. So each use below is printed at all three
+the peak current (ADR-0033) is set from the WEIGHED CG, at most 12.9 A a channel; nothing is written to a driver. At the model's 28.65 kg and CG Z 247.7 the nose rule binds facing up the 1:12 ramp. What it asks at the rule's three figures, and the least and the most torque a motor across the cases:
+      peak   asks, mm, at   1.10   1.40   1.98   least, N.m  most, N.m
+    12.9 A                 114.7  142.1  195.4         11.6       25.5
+    12.5 A                 111.6  138.1  189.8         11.2       24.7
+    12.0 A                 107.7  133.1  182.7         10.8       23.7
+    11.5 A                 103.8  128.2  175.7         10.3       22.7
+    11.0 A                  99.8  123.2  168.6          9.9       21.7
+    10.0 A                  92.0  113.2  154.5          9.0       19.8
+     9.0 A                  84.1  103.2  140.4          8.1       17.8
+     8.0 A                  76.3   93.2  126.3          7.2       15.8
+  each 0.1 A is 0.79 .. 1.41 mm of lead, 1.00 at the working figure. The model's own 143.3 mm just holds at 16.53 / 13.02 / 9.20 A: the 12.9 A ceiling stands at the drawing's and the working figure; at the upper case the peak comes down to 9.2 A
+  v3's own sim (chassis/sim/rear-drive.py, recorded in checks/recorded/sim/) crossed the step and the protector, both ways and at every speed it ran, with each motor held to 10.55 N.m, the driver capped to keep the pack inside 2C (pack-architecture.py); that takes 11.7 A at 0.90 N.m/A, 9.2 A at 1.14 N.m/A, 6.5 A at 1.62 N.m/A. At the drawing's figure every row under 11.7 A gives less torque than the crossing took
+  so no one setting covers the range: the crossing at the drawing's figure needs 11.7 A, and the nose rule at the upper case holds only to 9.2 A. The bench test's measured torque per amp is what closes it (docs/validation-plan.md)
+  the 2.71 m/s2 cap's rule asks 141.5 mm from the CG's height alone, which no current changes. Facing up the 1:12 ramp, the rule asks less below 16.31 / 12.84 / 9.08 A: from there down the cap's rule binds, so lowering the peak further buys nothing for the nose rule's sake, and at the drawing's figure that is every setting up to the 12.9 A ceiling. A weighed lead under it brings the cap down, recomputed from the weighed CG
+what the weighing must resolve, since the peak is set from it (ADR-0033):
+  the binding margin is 1.2 mm of lead. On four scales, one under each wheel, the casters trailed back over the 355 mm span, each kg misread under a caster moves the lead 7.39 mm and under a tyre 5.00 mm: at +-0.05 kg a scale (ASSUMED) it is known to +-0.63 mm root-sum-square and +-1.24 mm at worst. To hold 1.2 mm at worst each scale must read to +-0.049 kg
+  weighed at the final slot setting: each mm the axle's setting lowers the rear pitches the body nose-up about the casters' contacts and takes 0.454 mm of lead, the CG's 161.2 mm over the axle over the 355 mm span
+  the CG's height needs its own weighing, one end raised: +-5 mm of it moves the cap's rule by +-2.9 mm and the binding ask by +-0.4 mm
+how far the built CG may land from the model's: each ASSUMED mass, the range this study gives it, and what it moves the nose rule's margin facing up the 1:12 ramp, the weight's moment about the drive axle less the motors'. Nothing here is weighed:
+  casters x2                 1.300 kg at X  +197, Z    88: -0.60 .. +0.20 kg,  -225 ..  +75 kg.mm,  -7.9 .. +2.6 mm
+      ASSUMED: 0.65 kg a caster is the plate caster's placeholder; no drawing gives the stem version's, and the mass audit finds its swivel heavier than solid steel, so the low side is the likelier, down to 0.35 kg a caster, the light end of a stem caster's 0.35-0.45 kg
+  power block                0.788 kg at X  +166, Z   195: -0.25 .. +0.25 kg,   -84 ..  +84 kg.mm,  -2.9 .. +2.9 mm
+      ASSUMED: a reserved box: no BMS, contactor, fuse, precharge or converter is selected
+  control shelf's contents   0.570 kg at X  +168, Z   222: -0.15 .. +0.15 kg,   -50 ..  +50 kg.mm,  -1.8 .. +1.8 mm
+      ASSUMED: hub, ESP32, IMU, USB-CAN and cabling, each assumed
+  front bumper               0.300 kg at X  +285, Z    95: -0.15 .. +0.20 kg,   -69 ..  +93 kg.mm,  -2.4 .. +3.2 mm
+      ASSUMED: a placeholder box for ADR-0013's sprung band, slides, springs and switches
+  driver                     0.400 kg at X   +82, Z   184: -0.10 .. +0.10 kg,   -25 ..  +25 kg.mm,  -0.9 .. +0.9 mm
+      ASSUMED: no filed document gives its mass
+  printed PETG               4.540 kg at X    -4, Z   445: -0.45 .. +0.45 kg (-10 .. +10 %),   -66 ..  +66 kg.mm,  -2.3 .. +2.3 mm
+      ASSUMED: part_mass.py's rule against the real walls, infill and filament
+  deck 1 sheet               3.935 kg at X   +27, Z   133: -0.16 .. +0.16 kg (-4 .. +4 %),   -32 ..  +32 kg.mm,  -1.1 .. +1.1 mm
+      ASSUMED: a 6 mm plate's thickness tolerance, about 0.25 mm
+  tilt drive                 0.300 kg at X   -10, Z  1200: -0.15 .. +0.15 kg,   -12 ..  +12 kg.mm,  -0.4 .. +0.4 mm
+      ASSUMED: a placeholder: no motor, gearbox, clutch, bearing or sensor is selected
+  head speaker               0.350 kg at X   +12, Z  1125: -0.15 .. +0.15 kg,   -16 ..  +16 kg.mm,  -0.6 .. +0.6 mm
+      ASSUMED: a placeholder
+  head camera and mics       0.150 kg at X   +14, Z  1292: -0.11 .. +0.00 kg,   -10 ..   +0 kg.mm,  -0.4 .. +0.0 mm
+      ASSUMED: denser than lead; down to the mass audit's assumed figure
+  7 in display               0.300 kg at X   +17, Z  1215: -0.05 .. +0.05 kg,    -5 ..   +5 kg.mm,  -0.2 .. +0.2 mm
+      ASSUMED: owned, not weighed
+  unmodelled cables          0.000 kg at X    +0, Z   300: +0.00 .. +0.50 kg,    +0 ..  +81 kg.mm,  +0.0 .. +2.8 mm
+      ASSUMED: the pack's and the driver's power leads and the mast's bundle to the head, beyond the shelf's 0.25 kg of cabling; none is drawn, so all of it is put at X 0, Z 300
+  every line at its low end: -595 kg.mm, -20.8 mm of lead; at its high end: +538 kg.mm, +18.9 mm
+  root-sum-square, the lines taken as independent (ASSUMED): -268 .. +192 kg.mm, -9.4 .. +6.7 mm
+  the model's margin is +35 kg.mm, +1.2 mm of lead, and each 0.1 A of peak current is 22.4 / 28.5 / 40.3 kg.mm at the rule's three figures. The peak the rule then allows, A:
+                                         1.10   1.40   1.98
+    the model's CG                       12.9   12.9    9.2
+    at the root-sum-square's low end     12.9   12.1    8.5
+    with every line at its low end       12.9   10.9    7.7
+  with every line at its low end, the robot is 26.33 kg, its CG 130.9 mm ahead of the axle at Z 233.8: the backward tip is 29.25 deg against ADR-0003's 27 deg target, which needs 119.1 mm, PASS
+  with each line taken the way that lowers the tip, the masses ahead and low at their low ends and the tall ones at their high, the robot is 28.05 kg, its CG 133.9 mm ahead of the axle at Z 268.1: the backward tip is 26.54 deg against ADR-0003's 27 deg target, which needs 136.6 mm, FAIL
+  no current changes the tip angle
+  the weighed CG settles it (docs/validation-plan.md)
+the motors could deliver far more: 2 x 18 N.m peak over an 86.5 mm wheel radius is 14.5 m/s2 (computed); with the tyres holding to the tip, the controller's cap is what keeps a command from tipping it
+PASS: analytical checks, realized all-heading bounds and heading sweeps

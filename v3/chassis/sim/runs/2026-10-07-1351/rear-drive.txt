@@ -1,0 +1,90 @@
+Rear drive: two motors at the rear and two casters in front, against v2
+  v2  v2 as drawn: drive wheels mid-way, four casters
+  A   A: drive axle at X -87 inside v2's R150 rear
+  B   B: drive axle at X -180, rear edge X -280 with R50 corners
+  B's grown rear adds 0.60 kg of deck, lid and skirt (estimated from the drawn parts)
+
+                                    v2                        A                         B                         
+  mass                              28.59 kg                  27.29 kg                  27.89 kg                  
+  CG X, Z                           +15.7, 245.1 mm           +0.8, 252.5 mm            -31.7, 250.5 mm           
+  weight on the drive tyres         91 %                      67 %                      58 %                      
+
+Tilt table, brakes on: the steepest table it stands on, sim (paper)
+  forward, casters trailing back    32.7° (33.0°)             34.5° (34.6°)             39.4° (39.5°)             
+  forward-left, casters trailing back42.1° (42.6°)             42.3° (43.5°)             43.2° (44.1°)             
+  left, casters trailing back       39.7° (37.4°)             37.5° (35.9°)             37.1° (35.9°)             
+  back-left, casters trailing back  39.5° (39.0°)             26.0° (26.1°)             39.9° (39.9°)             
+  backward, casters trailing back   43.6° (43.9°)             19.0° (19.1°)             30.5° (30.6°)             
+  backward, rear casters swung in   32.2° (32.7°)             no rear casters           no rear casters           
+  least                             32.2° backward, rear pair swung in19.0° backward            30.5° backward            
+
+A steady push at the head, growing until it tips: sim (paper)
+  forward                           36.8 N (37.2)             38.7 N (38.9)             47.0 N (47.2)             
+  forward-left                      51.8 N (52.7)             52.5 N (53.5)             55.0 N (55.3)             
+  left                              47.4 N (43.8)             43.1 N (40.7)             43.4 N (41.3)             
+  back-left                         47.2 N (46.3)             27.5 N (27.7)             47.7 N (47.8)             
+  backward                          54.6 N (55.1)             19.4 N (19.6)             33.7 N (33.8)             
+  backward, rear casters swung in   36.1 N (36.8)             no rear casters           no rear casters           
+  shove for 0.10 s at the least stable194 N (12.3 N.s)          114 N (7.3 N.s)           198 N (12.6 N.s)          
+  shove for 0.25 s at the least stable91 N (14.5 N.s)           54 N (8.6 N.s)            94 N (15.0 N.s)           
+
+Pulling away and stopping from 0.8 m/s (accel-brake.py's runs), with what it does
+  pulling away at 2.71 m/s², the capstays flat                stays flat                stays flat                
+  pulling away at 4.00 m/s²         stays flat                rocks 2.2°                stays flat                
+  pulling away at no limit          rocks 0.5°                rocks 6.1°                rocks 1.8°                
+  stopping in reverse at 2.71 m/s², the capstays flat                stays flat                stays flat                
+  stopping in reverse at 4.00 m/s²  stays flat                rocks 2.2°                stays flat                
+  stopping in reverse at no limit   rocks 0.5°                rocks 6.1°                rocks 1.9°                
+  stopping at 2.71 m/s², the cap    stays flat                stays flat                stays flat                
+  stopping at 4.00 m/s²             stays flat                stays flat                stays flat                
+  stopping at no limit              stays flat                stays flat                stays flat                
+  most the tyres stop it at         3.21 m/s², in 100 mm      2.78 m/s², in 115 mm      2.75 m/s², in 116 mm      
+  stops inside the cliff warning from0.80 m/s                  0.75 m/s                  0.75 m/s                  
+  1:12 ramp, pulling away at the capnose lifts 0.2°           nose lifts 2.0°           nose lifts 0.1°           
+  the cliff warning is accel-brake.py's: 117 mm ahead of the front casters, 20 ms latency
+
+A 20 mm step and a cable protector (40 mm bevels, 40 mm top), from rest on carpet
+  each cell: what happened, the most the nose rose and fell, the most torque a motor gave
+  step, forward, 0.2 m/s            held at the front casters, 16.9 N.m   over, +4/-0°, 13.7 N.m                over, +3/-0°, 17.1 N.m                
+  step, forward, 0.8 m/s            held at the front casters, 18.0 N.m   over, +38/-3°, 18.0 N.m               over, +8/-2°, 18.0 N.m                
+  step, reverse, 0.2 m/s            held at the rear casters, 13.7 N.m    over, +0/-4°, 14.6 N.m                over, +0/-3°, 16.3 N.m                
+  step, reverse, 0.8 m/s            held at the rear casters, 18.0 N.m    over, +0/-4°, 18.0 N.m                over, +0/-3°, 18.0 N.m                
+  protector, forward, 0.2 m/s       held at the front casters, 12.7 N.m   over, +4/-5°, 9.9 N.m                 over, +3/-3°, 9.3 N.m                 
+  protector, forward, 0.8 m/s       held at the front casters, 18.0 N.m   goes over, +45/-0°, 18.0 N.m          over, +11/-6°, 18.0 N.m               
+  protector, reverse, 0.2 m/s       held at the rear casters, 10.5 N.m    over, +3/-4°, 12.6 N.m                over, +3/-3°, 8.8 N.m                 
+  protector, reverse, 0.8 m/s       held at the rear casters, 18.0 N.m    over, +4/-4°, 16.3 N.m                over, +3/-3°, 14.0 N.m                
+  B with the driver capped to keep the pack inside 2C, 10.55 N.m a motor (pack-architecture.py):
+  step, forward, 0.2 m/s            over, +3/-0°, 10.5 N.m                
+  step, forward, 0.8 m/s            over, +7/-2°, 10.5 N.m                
+  step, reverse, 0.2 m/s            over, +0/-3°, 10.5 N.m                
+  step, reverse, 0.8 m/s            over, +0/-3°, 10.5 N.m                
+  protector, forward, 0.2 m/s       over, +3/-3°, 9.3 N.m                 
+  protector, forward, 0.8 m/s       over, +10/-12°, 10.5 N.m              
+  protector, reverse, 0.2 m/s       over, +3/-3°, 8.8 N.m                 
+  protector, reverse, 0.8 m/s       over, +3/-3°, 10.5 N.m                
+
+A 5 mm bump under one wheel
+  parked: each drive tyre on the flat127 N                     89 N                      80 N                      
+  least left on one, bump under     0 N, caster_FL            40 N, wheel_L             21 N, wheel_L             
+  at 0.8 m/s, a bar under the left wheelsturns +7.5°, least 0 N    turns +4.3°, least 0 N    turns +2.9°, least 0 N    
+
+Turning on the spot, about the middle of the drive axle
+  turning circle, base-envelope.py's731 mm                    876 mm                    1043 mm                   
+  with the bumper band built        739 mm                    892 mm                    1068 mm                   
+  and in the sim, at 1.0 rad/s, 2 full turns on carpet:
+  the base outline sweeps: sim (paper)683 mm (661)              823 mm (814)              1001 mm (990)             
+  the turn's centre wanders         12 mm                     2 mm                      2 mm                      
+  most torque from a motor          6.1 N.m                   7.3 N.m                   9.2 N.m                   
+
+The acceleration cap, by caster-stability.py's rule: the backward-tip demand on a 1:12 ramp
+held 1.5x inside the angle available. v2's is params.ACCEL_CAP_MS2, with the CG taken at its
+drive axle, where four casters put it; a rear-drive layout tips back over its drive axle.
+  A: the CG 87.8 mm ahead of the axle, 252.5 mm up: 19.2° available, cap 1.40 m/s² (1.16 with the CG 10 mm further back)
+     its nose lifts in a free start above 3.41 m/s²; with the wheels blocked it takes 23.5 N.m, the motors have 36
+  B: the CG 148.3 mm ahead of the axle, 250.5 mm up: 30.6° available, cap 2.83 m/s² (2.60 with the CG 10 mm further back)
+     its nose lifts in a free start above 5.81 m/s²; with the wheels blocked it takes 40.6 N.m, the motors have 36
+  v2: params.ACCEL_CAP_MS2 = 2.71 m/s²
+
+  ASSUMED: everything sim_model.py, motor-torque.py and accel-brake.py assume; a tyre 10 mm inside the outline;
+  the protector's shape; turning at 1.0 rad/s; B's grown rear by the drawn parts' mass per area;
+  the motors' mounts moved whole to the new axle, the spine left under the mast

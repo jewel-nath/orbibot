@@ -1,0 +1,27 @@
+# sim/view-model.py --check recorded 2026-10-13 by checks/check-figure-drift.py --record sim/view-model
+# inputs sim/export-sim-model.py=fb7306f81c7c sim/sim_layout.py=9fea544e3e56 sim/sim_model.py=272370ac7845 sim/sim_run.py=8770500985e3 sim/view-model.py=5b90b6b31596 vendor_specs.py=07615d02c854
+# model v3 build/build-layout-v3.py=d73f3045e510 build/v3/__init__.py=aad9b60ab72a build/v3/base_shell.py=f0bd9d5bc182 build/v3/bumper.py=b935014b8794 build/v3/casters.py=96ffaa768902 build/v3/decks.py=2bda97f0134e build/v3/drive.py=f69b63c216f4 build/v3/dxf.py=54d9ac22f526 build/v3/fixings.py=4a35a94fcefb build/v3/flat.py=726ba88f84c4 build/v3/head.py=9949d8141331 build/v3/hold_downs.py=8969d8033f98 build/v3/mast.py=fa7023dae530 build/v3/mast_foot.py=25a41a74eb91 build/v3/palette.py=94d0e38beeb9 build/v3/payload.py=590f982c370e build/v3/rear_guard.py=eb487bc8728c build/v3/sensors.py=8e4b85ebfdc9 build/v3/shapes.py=8dd5b2524264 build/v3/tilt_fork.py=3177531cddfe build/v3/tool_paths.py=5a427012e610 decisions.py=681545ec6c03 params.py=8c0b89e566fd part_mass.py=fefda98de6b5
+# mujoco 3.14.0
+# body f3ade33a5ff1
+as drawn                       sim        CAD
+  mass, kg                  28.651     28.650
+  CG height, mm             247.73     247.72
+  drive axle X, mm         -180.00    -180.00
+  CG ahead of axle, mm      143.31     143.30
+  CG off centre (Y), mm      -0.61      -0.61   (CAD: the dump's solids)
+  caster FL axle X, mm      175.00     175.00
+  caster FL axle Y, mm      170.00     170.00
+  caster FR axle X, mm      175.00     175.00
+  caster FR axle Y, mm     -170.00    -170.00
+standing, after 3 s
+  lean                       0.105 deg
+  sink into the floor         0.49 mm
+  caster_FL                   56.8 N   20.2 %
+  caster_FR                   56.9 N   20.2 %
+  wheel_L                     83.3 N   29.6 %
+  wheel_R                     84.1 N   29.9 %
+  sum                        281.1 N against a weight of 281.1 N
+  on the drive wheels         59.5 %  (statics: 59.6 %, from the CG's lead over the axle and
+                                       the casters' station; the ASSUMED contact stiffness sets only
+                                       the split between the diagonals)
+  speed                         ~ x real time

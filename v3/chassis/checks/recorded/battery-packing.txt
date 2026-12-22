@@ -1,0 +1,39 @@
+CELL (measured on v2, 2026-09-06): 33.0 dia x 140 mm, 0.300 kg, 15.5 Ah
+PACK 8S1P: 25.6 V nominal, 15.5 Ah, 397 Wh, 2.820 kg (computed; cells measured, the rest assumed)
+
+CANDIDATES (pack rear face at X -218, the adopted station)
+--------------------------------------------------------------------
+  A  two layers of four
+    envelope        140 x 132.5 x 69.0 mm  (X -218 to -78)
+    tray            139.5 mm across its lips
+    deck clear here 290.0 mm  ->  FITS, 150.5 mm spare
+    pack top        Z 205.0  (ToF sensors at Z 190 -> above them)
+    pack centroid   Z 169.6
+    robot           28.65 kg, CG Z 247.72 mm, rear tip 30.05 deg
+    beside the pack 75.2 mm per side over its 140 mm length -> room for the BMS and power block
+  B  one layer of eight
+    envelope        140 x 265.0 x 36.0 mm  (X -218 to -78)
+    tray            272.0 mm across its lips
+    deck clear here 290.0 mm  ->  FITS, 18.0 mm spare
+    pack top        Z 172.0  (ToF sensors at Z 190 -> below them)
+    pack centroid   Z 154.2
+    robot           28.65 kg, CG Z 246.21 mm, rear tip 30.20 deg
+    beside the pack 9.0 mm per side over its 140 mm length -> too narrow for the BMS
+
+  for reference, today's model: 28.6 kg, CG 247.7, rear tip 30.05 deg
+  the pack gets heavier but sits low, so CG falls either way
+
+WHERE ONE LAYER OF EIGHT WOULD FIT
+--------------------------------------------------------------------
+    X  -262.0   deck clear  400.0 mm   need 272.0   the rear foot flange's inner edge
+    X  -261.9   deck clear  290.0 mm   need 272.0   the wheel wells' rear end
+    X  -230.0   deck clear  290.0 mm   need 272.0   the rear corners' tangent
+    X  -218.0   deck clear  290.0 mm   need 272.0   the pack's rear face
+    X  -148.0   deck clear  290.0 mm   need 272.0   the pack's middle
+    X   -98.1   deck clear  290.0 mm   need 272.0   the wheel wells' front end
+    X   -78.0   deck clear  464.0 mm   need 272.0   the pack's front face
+    X   -60.0   deck clear  464.0 mm   need 272.0   the base plug's rear face
+    pack front face X -78 stops 18 mm short of the column base plug's flange
+
+  best rear-face station for one layer of eight:
+    X -262.0 gives 18.0 mm total spare (9.0 per side); X -218.0 gives 18.0

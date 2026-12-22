@@ -1,13 +1,17 @@
-# OrbiBot V1
+# OrbiBot
 
-A mecanum-wheeled indoor robot: a welded stainless-steel frame, a Raspberry
-Pi 5 running ROS 2 Jazzy, and an STM32 motor board running firmware I wrote.
-It maps a room with its LiDAR, localises on the map, runs Nav2, is driven from
-a web dashboard, and has an AI agent with 58 robot tools.
+**OrbiBot V1** is a mecanum-wheeled indoor robot: a welded stainless-steel
+frame, a Raspberry Pi 5 running ROS 2 Jazzy, and an STM32 motor board running
+firmware I wrote. It maps a room with its LiDAR, localises on the map, runs
+Nav2, is driven from a web dashboard, and has an AI agent with 58 robot tools.
 
 At Orbitax, I build OrbiBot in my free time, on the way to a telepresence
 robot for the office. V1 is the first step: the mobile base, which I built
 and programmed.
+
+This repository is V1's: its code, documents and media. The two designs that came
+after it are kept here too, in [v2/](v2/README.md) and [v3/](v3/README.md);
+[neither was built](#after-v1-v2-and-v3).
 
 <img src="docs/media/orbibot-v1-2025-09-24-pi5-build-front.jpg" width="720" alt="OrbiBot V1 from the front: a welded stainless-steel frame on four mecanum wheels, an RPLIDAR A1 on top, and a Raspberry Pi 5 above the STM32 motor board">
 
@@ -93,6 +97,7 @@ The repository root is the colcon workspace.
 |---|---|
 | `src/` | The 12 ROS 2 packages and the STM32 firmware, one folder each; the list is in [docs/packages.md](docs/packages.md) |
 | `docs/` | Getting started, status, architecture, hardware, operations, testing, 70 lessons, and `media/` for this page |
+| `v2/`, `v3/` | The designs of V2 and V3, as they stood. Nothing in them runs on V1, and colcon skips them |
 | `.claude/` | The rules, hooks and robot scripts for working on it with Claude Code |
 | `CLAUDE.md` | The guide for AI coding agents |
 | `CONTRIBUTING.md` | How the code and its documentation are kept in step |
@@ -107,7 +112,7 @@ You need the robot, or the same parts. On a Raspberry Pi 5 with Ubuntu 24.04
 and ROS 2 Jazzy:
 
 ```bash
-git clone https://github.com/jewel-nath/orbibot-v1.git ~/orbibot_ws
+git clone https://github.com/jewel-nath/orbibot.git ~/orbibot_ws
 cd ~/orbibot_ws
 ./src/orbibot_hardware/scripts/setup_permissions.sh   # /dev/motordriver and /dev/lidar
 source /opt/ros/jazzy/setup.bash
@@ -123,6 +128,14 @@ safety checks, are in [docs/getting-started.md](docs/getting-started.md), and
 the launch recipes for mapping, navigation, exploration and the agent are in
 [docs/operations/running.md](docs/operations/running.md). V1 was set up in
 2025 and 2026; newer package versions may need small changes.
+
+## After V1: V2 and V3
+
+Both are designs. Neither was built.
+
+| | |
+|---|---|
+| <a href="v2/README.md"><img src="v2/media/v2-cad.webp" width="380" alt="V2 in CAD: two decks on four mecanum wheels, with a LiDAR and a mini PC on top"></a><br>**[V2](v2/README.md), August to September 2026:** a smaller mecanum robot with a controller board of its own. Its layout is drawn and all 176 parts are placed on the board, which was never routed or made | <a href="v3/README.md"><img src="v3/chassis/sim/runs/2026-10-13-v3-page/posters/v3-turn.jpg" width="380" alt="V3 turning on the spot in simulation"></a><br>**[V3](v3/README.md), September to October 2026:** a telepresence robot for an office: a low base on two hub motors, a slim column and a display head. It is drawn whole in CAD and tested in simulation |
 
 ## My part, and others' work
 
@@ -145,7 +158,8 @@ It stands on others' work:
   **shadcn/ui**, **D3** and **roslib** in the dashboard.
 - **[LGDXRobot2](https://lgdxrobot.uk/)** and **AuBot**: robots whose designs
   I compared mine with and borrowed ideas from, such as LGDXRobot2's MPPI
-  weights and IMU calibration ([notes](docs/README.md#other-robots)).
+  weights and IMU calibration ([notes](docs/README.md#other-robots)). V2's
+  layout and board began from LGDXRobot2's open design (MIT).
 
 The three wheel and LiDAR meshes in `orbibot_description` are third-party
 CAD whose source wasn't recorded.

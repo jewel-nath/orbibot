@@ -1,0 +1,11 @@
+# build/measure-vendor.py recorded 2026-09-24 by checks/record-build.py
+# inputs build/measure-vendor.py=facd6bd1dace parts/vendor=818e68646ff9
+  camera-d435.step             25.05 x   90.00 x   25.00 mm       46.1 cm3    1
+  cell-32140.step              32.00 x   32.00 x  140.00 mm      112.3 cm3    3
+  driver-zlac8015d.step       150.00 x  110.30 x   31.00 mm      155.0 cm3   66
+  lidar-rplidar-a1.FCStd       96.17 x   57.70 x   70.00 mm      143.1 cm3    1
+  mini-pc-ser5pro.FCStd       125.00 x  110.00 x   40.00 mm      433.3 cm3    1
+  motor-zllg65asm250.step     222.90 x  173.00 x  173.00 mm     1043.6 cm3   15
+  tof-vl53l5cx.step            25.00 x   10.60 x   10.65 mm        0.4 cm3    1
+
+wrote vendor-envelopes.json, 7 parts

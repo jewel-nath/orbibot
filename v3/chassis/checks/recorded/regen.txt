@@ -1,0 +1,98 @@
+
+========================================================================
+  WHAT COMES BACK WHEN THIS ROBOT SLOWS DOWN
+========================================================================
+  mass               28.65 kg packed, wheels 173.0 mm diameter
+  pack               8S LiFePO4, 25.6 V nominal, 15.5 Ah
+  design decel       0.50 m/s2, capped at 2.71 by tipping
+
+  THE WHOLE ENERGY, before any of it is lost
+    0.800 m/s        9.2 J in the body + 1.2 J in the wheels = 10.4 J
+    1.449 m/s        30.1 J in the body + 3.9 J in the wheels = 34.0 J
+    the pack holds    397 Wh = 1428 kJ, so a full stop is 0.0024%
+
+------------------------------------------------------------------------
+  THE FLOOR DECIDES WHETHER THERE IS ANY REGEN AT ALL
+------------------------------------------------------------------------
+  floor                                    mu    coasts at
+  carpet, params.ROLL_MU                0.180      1.77 m/s2
+  hard floor, typical                   0.015      0.15 m/s2
+  hard floor, best case                 0.008      0.08 m/s2
+
+  A robot coasting slower than the rate it is asked to stop at has
+  to be DRIVEN to slow down that gently. The design rate is 0.50
+  m/s2, so regen begins only below mu = 0.051.
+
+------------------------------------------------------------------------
+  STOPPING: MEAN POWER AT THE SHAFTS
+------------------------------------------------------------------------
+  floor                                 at 0.50    at 1.50    at 2.71
+  carpet, params.ROLL_MU                 drives     drives       20 W
+  hard floor, typical                       7 W       28 W       53 W
+  hard floor, best case                     9 W       30 W       55 W
+  at 1.449 m/s, the motor's own continuous point. 'drives' means the
+  motors have to push to keep the stop that gentle.
+
+  the worst of those is 55 W at the shafts, which is 1.1 to
+  1.4 A into a 25.6 V pack at an ASSUMED 55-70% generating
+  efficiency. The cells are 15.5 Ah, so that is 0.07 to 0.09 C.
+  ! the filed curve is a MOTORING curve at a 24 V bus and cannot
+    be read backwards. This pack sits at 25.6 V nominal and 29.2
+    full, so even the motoring points are off their test voltage.
+
+------------------------------------------------------------------------
+  GOING DOWN A RAMP, WHICH IS THE CASE THAT LASTS
+------------------------------------------------------------------------
+  floor                                  1:20     1:12      1:8
+  carpet, params.ROLL_MU               drives   drives   drives
+  hard floor, typical                     8 W     15 W     25 W
+  hard floor, best case                   9 W     17 W     26 W
+  at 0.8 m/s. A stop is over in under a second; a ramp is not, so
+  this is the column a brake resistor would be sized on.
+  a descent regenerates once it is steeper than mu:
+    carpet, params.ROLL_MU       10.2 deg,  about 1:6
+    hard floor, typical          0.9 deg,  about 1:67
+    hard floor, best case        0.5 deg,  about 1:125
+
+------------------------------------------------------------------------
+  WHAT THIS DOES AND DOES NOT SETTLE
+------------------------------------------------------------------------
+  order-plan.md carries a 5 ohm / 100 W brake resistor from the
+  driver manual. Nothing above comes near 100 W. But the resistor's
+  job is not the energy: it is the case where the pack will not
+  take the current at all - a full pack, or a BMS that has opened
+  its charge path to protect the cells. Then even 55 W has
+  nowhere to go and the bus rises until something clamps it, which
+  is brief.md's concern and is NOT modelled here.
+
+  ONE THING IS NOW FILED. The V4 manual's 2.1 Electrical Index
+  puts the driver's OVERVOLTAGE trip at 75 V. Against a 29.2 V
+  full pack that is 2.6 times the bus, so the clamp above is
+  very unlikely to be the DRIVER. It says nothing about what the
+  pack or the BMS will take, which is the actual worry.
+
+
+  AND THE CELL SAYS THE CURRENT IS FINE AND THE COLD IS NOT.
+  The owner's 32140 listing gives a standard charge of 0.5C,
+  which on a 15 Ah cell is 7.5 A. The worst regen anywhere
+  above is about 1.4 A into the pack, so charge CURRENT is not a
+  constraint here - there is roughly 5 times the headroom.
+  !! THE CONSTRAINT IS TEMPERATURE, AND IT IS NEW. That listing
+  gives a DISCHARGE range of -20 to 60 C but a CHARGE range of
+  only 0 to 45 C. REGEN IS CHARGING. Below freezing a
+  LiFePO4 cell plates lithium and is damaged permanently, so a
+  robot that regenerates at -5 C is harming its own pack while
+  driving perfectly well - the discharge range says it may BE
+  there. Nothing in this repo reads a pack temperature, and no
+  document says regen must be inhibited below 0 C.
+  That is a REQUIREMENT this study can state and cannot settle:
+  who inhibits it - the BMS, the driver's configuration or the
+  software - is a decision nobody has taken.
+
+  NOT SETTLED, and not decided here: whether the driver is
+  configured to regenerate at all rather than freewheel; how much
+  of its 30 A/channel it will source in the other direction;
+  the BMS's charge-side rating and what it does at full charge;
+  any floor, ramp or duty cycle as a requirement; and a top speed,
+  which is frozen nowhere.
+========================================================================

@@ -1,0 +1,218 @@
+
+========================================================================
+  THE PACK IS THE TIGHTEST THING. WHAT DO THE WAYS OUT COST?
+========================================================================
+  cell sizes MEASURED (battery-packing.py); cell currents from a
+  retailer LISTING (vendor_specs.py), which is weaker evidence and
+  gives ranges rather than numbers. Every C figure below is a band.
+  deck 1 runs Z 136 to 250 under the lid - 114 mm of headroom.
+  Geometry goes first because it eliminates outright: 1 of the 6
+  candidates below does not fit, and the rest are priced.
+
+------------------------------------------------------------------------
+  WHAT THE DRIVE ASKS FOR, IN WATTS
+------------------------------------------------------------------------
+  Watts do not care what the pack voltage is. These are
+  power-block.py's, off the filed 24 V curve.
+
+    continuous, 6.0 N.m                  393.4 W
+    at the motor's rated 18 N.m peak    1002.2 W
+    at the curve's end, 22.76 N.m       1211.7 W
+
+------------------------------------------------------------------------
+  GEOMETRY FIRST, BECAUSE IT ELIMINATES
+------------------------------------------------------------------------
+  cells lie on their sides, axes along X: `across` sets the pack's
+  width in Y, `layers` its height. The model carries 4 across x 2
+  layers, and every pack is measured HELD, as params.py holds
+  that one: its tray's fit and lip add 3.5 mm each side, and a
+  pad and a bar 4 mm on top.
+
+    config     cells arrangement       width   height     top Z  
+    8S1P           8 4 across x 2    139.5 mm   73.0 mm    209.0  fits; spare 150 across, 41 up
+    8S2P          16 8 across x 2    272.0 mm   73.0 mm    209.0  fits; spare 18 across, 41 up
+    10S1P         10 5 across x 2    172.6 mm   73.0 mm    209.0  fits; spare 117 across, 41 up
+    10S2P         20 -                     -        -         -  DOES NOT FIT
+              5x4 too tall (top Z 275 > 250)
+              10x2 too wide (338.2 > 290.0)
+              4x5 too tall (top Z 308 > 250)
+    12S1P         12 6 across x 2    205.8 mm   73.0 mm    209.0  fits; spare 84 across, 41 up
+    12S2P         24 8 across x 3    272.0 mm  106.0 mm    242.0  fits; spare 18 across, 8 up
+
+  -> 2P FITS DECK 1 AT 8S AND 12S, NOT AT 10S.
+     8S2P: 272.0 mm across held, against 290.0 of deck; its
+     bars top out at Z 209, under the lid's 250.
+     12S2P: 272.0 mm across held, against 290.0 of deck; its
+     bars top out at Z 242, under the lid's 250.
+     That leaves 9.0 mm a side for the bars' posts, which
+     stand 9.0 mm past the lip on the pack the model carries.
+  !! EXACTLY THE ROOM THEY TAKE, WITH NOTHING TO SPARE:
+     a 2P pack's posts would sit at the edge of the deck's
+     clear width, and its hold-down is not drawn.
+     More cells in parallel stays one of the three ways out.
+
+------------------------------------------------------------------------
+  WHAT SURVIVES, ELECTRICALLY
+------------------------------------------------------------------------
+
+  8S1P - 8 cells, 4 across x 2 layers
+    voltage                  25.6 V nominal, 29.2 full, 20.0 at the knee
+    capacity                 15.0 Ah, 384 Wh
+    the pack can give        30.0 to 45.0 A continuous (2C-3C)
+    string resistance        14.4 to 24.0 mohm
+    !! knee sits EXACTLY on the 20 V minimum
+    what the drive draws, at the knee - the worst case:
+      continuous, 6.0 N.m                19.7 A   ok
+      at the motor's rated 18 N.m peak   50.1 A   OVER BOTH
+      at the curve's end, 22.76 N.m      60.6 A   OVER BOTH
+    sag at 50.1 A            0.72 to 1.20 V -> 18.80 to 19.28 V
+    which is                 3.6 to 6.0 % of the bus, and -1.2 V clear of
+                             the driver's 20 V minimum
+    pack                     2.82 kg, centroid Z 169.6
+    robot becomes            28.65 kg, CG Z 247.7 mm (today 28.65 / 247.7)
+    verdict                  does NOT clear 2C at every point
+
+  8S2P - 16 cells, 8 across x 2 layers
+    voltage                  25.6 V nominal, 29.2 full, 20.0 at the knee
+    capacity                 30.0 Ah, 768 Wh
+    the pack can give        60.0 to 90.0 A continuous (2C-3C)
+    string resistance        7.2 to 12.0 mohm
+    !! knee sits EXACTLY on the 20 V minimum
+    what the drive draws, at the knee - the worst case:
+      continuous, 6.0 N.m                19.7 A   ok
+      at the motor's rated 18 N.m peak   50.1 A   ok
+      at the curve's end, 22.76 N.m      60.6 A   over 2C
+    sag at 50.1 A            0.36 to 0.60 V -> 19.40 to 19.64 V
+    which is                 1.8 to 3.0 % of the bus, and -0.6 V clear of
+                             the driver's 20 V minimum
+    pack                     5.22 kg, centroid Z 170.7
+    robot becomes            31.05 kg, CG Z 241.9 mm (today 28.65 / 247.7)
+    verdict                  does NOT clear 2C at every point
+
+  10S1P - 10 cells, 5 across x 2 layers
+    voltage                  32.0 V nominal, 36.5 full, 25.0 at the knee
+    capacity                 15.0 Ah, 480 Wh
+    the pack can give        30.0 to 45.0 A continuous (2C-3C)
+    string resistance        18.0 to 30.0 mohm
+    what the drive draws, at the knee - the worst case:
+      continuous, 6.0 N.m                15.7 A   ok
+      at the motor's rated 18 N.m peak   40.1 A   over 2C
+      at the curve's end, 22.76 N.m      48.5 A   OVER BOTH
+    sag at 40.1 A            0.72 to 1.20 V -> 23.80 to 24.28 V
+    which is                 2.9 to 4.8 % of the bus, and +3.8 V clear of
+                             the driver's 20 V minimum
+    pack                     3.42 kg, centroid Z 170.0
+    robot becomes            29.25 kg, CG Z 246.2 mm (today 28.65 / 247.7)
+    verdict                  does NOT clear 2C at every point
+
+  12S1P - 12 cells, 6 across x 2 layers
+    voltage                  38.4 V nominal, 43.8 full, 30.0 at the knee
+    capacity                 15.0 Ah, 576 Wh
+    the pack can give        30.0 to 45.0 A continuous (2C-3C)
+    string resistance        21.6 to 36.0 mohm
+    what the drive draws, at the knee - the worst case:
+      continuous, 6.0 N.m                13.1 A   ok
+      at the motor's rated 18 N.m peak   33.4 A   over 2C
+      at the curve's end, 22.76 N.m      40.4 A   over 2C
+    sag at 33.4 A            0.72 to 1.20 V -> 28.80 to 29.28 V
+    which is                 2.4 to 4.0 % of the bus, and +8.8 V clear of
+                             the driver's 20 V minimum
+    pack                     4.02 kg, centroid Z 170.3
+    robot becomes            29.85 kg, CG Z 244.7 mm (today 28.65 / 247.7)
+    verdict                  does NOT clear 2C at every point
+
+  12S2P - 24 cells, 8 across x 3 layers
+    voltage                  38.4 V nominal, 43.8 full, 30.0 at the knee
+    capacity                 30.0 Ah, 1152 Wh
+    the pack can give        60.0 to 90.0 A continuous (2C-3C)
+    string resistance        10.8 to 18.0 mohm
+    what the drive draws, at the knee - the worst case:
+      continuous, 6.0 N.m                13.1 A   ok
+      at the motor's rated 18 N.m peak   33.4 A   ok
+      at the curve's end, 22.76 N.m      40.4 A   ok
+    sag at 33.4 A            0.36 to 0.60 V -> 29.40 to 29.64 V
+    which is                 1.2 to 2.0 % of the bus, and +9.4 V clear of
+                             the driver's 20 V minimum
+    pack                     7.62 kg, centroid Z 187.2
+    robot becomes            33.45 kg, CG Z 240.5 mm (today 28.65 / 247.7)
+    verdict                  clears the conservative band
+
+------------------------------------------------------------------------
+  THE THIRD WAY OUT: BRING THE PEAK DOWN
+------------------------------------------------------------------------
+  The driver's rated current is a REGISTER, not a fixed property.
+  CANopen 2014h and RS485 2063h set it anywhere in 0 to 15.0 A, so
+  the drive branch can be capped at source. This is the only one
+  of the three that costs no parts and no space.
+
+    config        pack 2C   torque cap  phase current    of 18 N.m
+    8S1P           30.0 A      10.55 N.m        8.30 A         59 %
+    8S2P           60.0 A      22.53 N.m       17.74 A        125 %
+    10S1P          30.0 A      13.83 N.m       10.89 A         77 %
+    12S1P          30.0 A      16.73 N.m       13.17 A         93 %
+    12S2P          60.0 A      22.76 N.m       17.92 A        126 %
+  each phase current is the torque cap over the working 1.270 N.m/A.
+  The motor's torque per amp of driver current is UNMEASURED
+  (vendor_specs.py), so the driver setting that gives each cap is
+  too; the torque caps are the filed curve's and do not move.
+
+
+  !! THE SAG IN VOLTS IS THE SAME AT EVERY SERIES COUNT -
+     0.72-1.20 V at 1P, 0.36-0.60 V at 2P - because the watts are fixed:
+     current falls as voltage rises and the string
+     resistance rises in step, so I x R does not move; only
+     the string count does. What changes is what it is a
+     fraction OF, and how far the knee sits above the driver's
+     20 V floor.
+
+  Read that as what each pack could sustain INDEFINITELY inside
+  the conservative 2C. What the robot actually NEEDS is
+  drive-check.py's, and as of 2026-09-21 it computes all three:
+
+    what the robot needs                      N.m     8S1P cap    12S1P cap
+    cruise + accelerate, flat                3.30         3.2x         5.1x
+    a 5 deg ramp at cruise                   3.80         2.8x         4.4x
+    a SQUARE 20 mm step, worst share         9.13         1.2x         1.8x
+
+  !! SO THE 8S1P CAP IS ENOUGH. 10.55 N.m covers the worst of
+     those - a SQUARE 20 mm step, worst share, at 9.13 N.m - with 16 %
+     to spare, and brief.md calls the real obstacle a RAMP,
+     which costs 3.80 and leaves 2.8 times.
+     ON THIS EVIDENCE 12S IS NOT NEEDED TO MAKE THE PACK WORK.
+     What 12S still buys is the 20 V floor - 8S1P's loaded
+     terminal at the knee sits 1.2 V under it - a separate
+     argument from torque, and ADR-0006 answered it with
+     the BMS cutoff, at least 2.8 V a cell in decisions.py,
+     rather than with the series count.
+  !! AND THE MARGIN IS SMALLEST WHERE THE MODEL IS WEAKEST.
+     The 9.13 N.m step assumes the moment to START the climb:
+     no impact from arriving at speed and no tyre deformation,
+     on a load share that is statically indeterminate, and
+     16 % is all that holds it. The ramp reading leaves 2.8
+     times, and nothing here says which to design to.
+
+------------------------------------------------------------------------
+  WHAT THIS DOES NOT DO
+------------------------------------------------------------------------
+  this chooses nothing: the series count, the single string and
+  the driver cap are ADR-0006's, and no pack, cell or BMS is
+  selected. The C rating is a RETAILER LISTING's range and no
+  datasheet is filed, so every current here inherits that.
+  The 2C-3C band is CONTINUOUS - the listing states no pulse
+  rating, so no brief excursion is licensed by anything here.
+  Geometry is deck 1 only, at the pack's adopted station. A pack
+  that does not fit there might fit somewhere this does not look,
+  and moving it is a CG and a packing question both.
+  A higher series count is NOT free: more cells, more balancing,
+  a different BMS, a different charger, and BOTH DC-DC CONVERTERS
+  - power-block.py models them as 24-to-19 and 24-to-5, and a
+  43.8 V full pack is outside that input. All of it lands in the
+  power block, whose depth to spare branch-protection.py prints.
+  12S1P's four more cells want 66 mm more width on the same
+  deck, which the table above finds, 84 mm still to spare.
+  Motor efficiency is NOT claimed to improve with bus voltage.
+  The filed 36 V and 48 V curves do read higher, but they are load
+  sweeps at their own speeds; the motors here are sized at the
+  brief's 0.8 m/s, and phase current is set by torque through Kt
+  either way.
+========================================================================

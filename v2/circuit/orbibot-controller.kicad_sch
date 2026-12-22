@@ -1,0 +1,93 @@
+(kicad_sch
+	(version 20250610)
+	(generator "konnect")
+	(generator_version "10.0")
+	(uuid "5431e8f7-dbbd-4663-8662-f7031dac3cae")
+	(paper "A3")
+	(lib_symbols
+	)
+	(sheet
+    (at 40 40)
+    (size 120 70)
+    (fields_autoplaced yes)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0.0))
+    (uuid "a7d716c2-1383-494c-9a43-e26b6eee6066")
+    (property "Sheetname" "Power"
+      (at 40 39.365 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheetfile" "power.kicad_sch"
+      (at 40 110.635 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "orbibot-controller"
+        (path "/5431e8f7-dbbd-4663-8662-f7031dac3cae" (page "2"))
+      )
+    )
+  )
+	(sheet
+    (at 230 40)
+    (size 120 70)
+    (fields_autoplaced yes)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0.0))
+    (uuid "671f026b-3fb8-4e93-a2c3-3241461f15ba")
+    (property "Sheetname" "MCU"
+      (at 230 39.365 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheetfile" "mcu.kicad_sch"
+      (at 230 110.635 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "orbibot-controller"
+        (path "/5431e8f7-dbbd-4663-8662-f7031dac3cae" (page "3"))
+      )
+    )
+  )
+	(sheet
+    (at 40 160)
+    (size 120 70)
+    (fields_autoplaced yes)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0.0))
+    (uuid "0db6f11d-6529-490f-a394-9c1170503ce5")
+    (property "Sheetname" "Motors"
+      (at 40 159.365 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheetfile" "motors.kicad_sch"
+      (at 40 230.635 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "orbibot-controller"
+        (path "/5431e8f7-dbbd-4663-8662-f7031dac3cae" (page "4"))
+      )
+    )
+  )
+	(sheet
+    (at 230 160)
+    (size 120 70)
+    (fields_autoplaced yes)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0.0))
+    (uuid "6ed550ee-9273-43d5-91db-bce7332ff696")
+    (property "Sheetname" "Sensors_IO"
+      (at 230 159.365 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheetfile" "sensors.kicad_sch"
+      (at 230 230.635 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "orbibot-controller"
+        (path "/5431e8f7-dbbd-4663-8662-f7031dac3cae" (page "5"))
+      )
+    )
+  )
+)

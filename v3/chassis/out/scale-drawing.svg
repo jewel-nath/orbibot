@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="530"
+ viewBox="0 0 680 530" font-family="sans-serif">
+<style>
+.skirt{fill:#B8C0A8;stroke:#5A6152;stroke-width:0.6}
+.deck{fill:#EFE9DC;stroke:#5A6152;stroke-width:0.6}
+.part{fill:#EFE9DC;stroke:#5A6152;stroke-width:0.6}
+.tyre{fill:#3A3A3A;stroke:#1E1E1E;stroke-width:0.6}
+.caster{fill:#9A9A9A;stroke:#4A4A4A;stroke-width:0.6}
+.well{fill:#FFFFFF;stroke:#5A6152;stroke-width:0.5;stroke-dasharray:3 2}
+.plate{fill:none;stroke:#C1553A;stroke-width:1}
+.swing{fill:none;stroke:#9A9A9A;stroke-width:0.5;stroke-dasharray:2 2}
+.pivot{fill:#C1553A}
+.g{stroke:#5A6152;stroke-width:0.8}
+.t{font-size:11px;fill:#3A3A3A}
+.th{font-size:12px;fill:#1E1E1E}
+</style>
+<rect x="70.00" y="397.50" width="191.40" height="37.62" class="skirt"/>
+<rect x="70.00" y="435.12" width="191.40" height="1.98" class="deck"/>
+<rect x="251.50" y="437.10" width="9.90" height="23.10" class="part"/>
+<rect x="223.06" y="377.50" width="31.74" height="18.02" class="part"/>
+<rect x="155.80" y="126.40" width="13.20" height="305.42" class="part"/>
+<rect x="172.30" y="129.38" width="8.25" height="8.25" class="part"/>
+<rect x="153.32" y="49.35" width="18.15" height="69.30" class="part"/>
+<circle cx="220.15" cy="463.50" r="16.50" class="caster"/>
+<circle cx="103.00" cy="451.45" r="28.55" class="tyre"/>
+<rect x="300.00" y="397.50" width="165.00" height="37.62" class="skirt"/>
+<rect x="300.00" y="435.12" width="165.00" height="1.98" class="deck"/>
+<rect x="433.32" y="447.00" width="10.56" height="33.00" class="caster"/>
+<rect x="437.94" y="422.91" width="14.52" height="57.09" class="tyre"/>
+<rect x="321.12" y="447.00" width="10.56" height="33.00" class="caster"/>
+<rect x="312.54" y="422.91" width="14.52" height="57.09" class="tyre"/>
+<rect x="375.90" y="126.40" width="13.20" height="305.42" class="part"/>
+<rect x="350.32" y="49.35" width="64.35" height="69.30" class="part"/>
+<clipPath id="deck"><path d="M661.40,109.50 A49.50,49.50 0 0 0 611.90,60.00 L486.50,60.00 A16.50,16.50 0 0 0 470.00,76.50 L470.00,208.50 A16.50,16.50 0 0 0 486.50,225.00 L611.90,225.00 A49.50,49.50 0 0 0 661.40,175.50 Z"/></clipPath>
+<path d="M661.40,109.50 A49.50,49.50 0 0 0 611.90,60.00 L486.50,60.00 A16.50,16.50 0 0 0 470.00,76.50 L470.00,208.50 A16.50,16.50 0 0 0 486.50,225.00 L611.90,225.00 A49.50,49.50 0 0 0 661.40,175.50 Z" class="deck"/>
+<rect x="475.97" y="60.00" width="54.06" height="34.65" class="well" clip-path="url(#deck)"/>
+<rect x="474.45" y="72.54" width="57.09" height="14.52" class="tyre"/>
+<circle cx="633.35" cy="86.40" r="30.17" class="swing"/>
+<circle cx="633.35" cy="86.40" r="8.25" class="plate"/>
+<circle cx="633.35" cy="86.40" r="3" class="pivot"/>
+<rect x="475.97" y="190.35" width="54.06" height="34.65" class="well" clip-path="url(#deck)"/>
+<rect x="474.45" y="197.94" width="57.09" height="14.52" class="tyre"/>
+<circle cx="633.35" cy="198.60" r="30.17" class="swing"/>
+<circle cx="633.35" cy="198.60" r="8.25" class="plate"/>
+<circle cx="633.35" cy="198.60" r="3" class="pivot"/>
+<rect x="555.80" y="135.90" width="13.20" height="13.20" class="part"/>
+<line x1="60.0" y1="480.0" x2="273.4"
+ y2="480.0" class="g"/>
+<line x1="290.0" y1="480.0" x2="477.0"
+ y2="480.0" class="g"/>
+<text class="th" x="70.0" y="498.0">side, X forward &#8594;</text>
+<text class="th" x="300.0" y="498.0">front</text>
+<text class="th" x="470" y="50">plan</text>
+<text class="t" x="470" y="250">red = &#216;50 caster stem boss</text>
+<text class="t" x="470" y="268">dashed = wheel swing, r 91</text>
+<text class="t" x="490" y="300">true scale, 0.33 px per mm</text>
+<text class="t" x="490" y="318">drive &#216;173 / caster &#216;100</text>
+<text class="th" x="490" y="336">wheels 1.73 : 1</text>
+<text class="t" x="490" y="358">body block Z130&#8211;250 = 120 tall,</text>
+<text class="t" x="490" y="376">all a side view can see of it</text>
+<text class="th" x="490" y="398">wheel width / body 1.44 : 1</text>
+<text class="t" x="490" y="418">the wheel&#8217;s top 25% is hidden, so</text>
+<text class="th" x="490" y="436">its visible height reads 1.08 : 1</text>
+<text class="t" x="490" y="458">casters trail 40 mm, 32 wide</text>
+<line x1="490" y1="480" x2="523.0" y2="480" class="g"/>
+<line x1="490" y1="476" x2="490" y2="484" class="g"/>
+<line x1="523.0" y1="476" x2="523.0" y2="484"
+ class="g"/>
+<text class="t" x="529.0" y="484">100 mm</text>
+</svg>

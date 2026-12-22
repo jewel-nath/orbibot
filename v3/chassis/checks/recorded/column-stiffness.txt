@@ -1,0 +1,75 @@
+
+========================================================================
+  THE COLUMN HAS A STIFFNESS AND NO REQUIREMENT
+========================================================================
+  40 x 40 x 2 square tube, 6061-T6, Z 146 to 1072; free above
+  the base plug's upper cross bolts at Z 215
+  I = 73365 mm4, free length 856 mm, E = 69000 MPa
+
+  WORKED FROM params.py, NOT READ FROM THE RECORDING - so the
+  agreement below is a second route to the same number:
+
+                                       here    the build
+    tip stiffness                   24.17 N/mm      24.2 N/mm
+    first mode, Hz                    16.76         15.7
+    sway at 6.4 m/s2                 0.58 mm        0.6 mm
+
+  the stiffness agrees to 0.1 %. The frequency is 6.8 % apart,
+  which is the tip mass: the model puts 2.013 kg above the column
+  top and a cantilever adds 33/140 of its own 0.70 kg at the tip,
+  for 2.179 kg. The build's own figure is near but not the
+  same, and neither file says which parts it counted.
+
+------------------------------------------------------------------------
+  WHAT ACTUALLY SHAKES IT
+------------------------------------------------------------------------
+  drive wheel at 0.8 m/s          1.47 Hz
+  motor at 160 RPM continuous     2.67 Hz
+  the first mode                  16.8 Hz
+
+  So the mode sits 11 times the wheel's rotation and 6 times
+  the motor's. Nothing periodic on this robot comes near it.
+  !! A STEP IS NOT PERIODIC. Rolling a 20 mm cable protector at
+  0.8 m/s is an impulse, and an impulse excites every mode there
+  is. What decides how long the head then rings is DAMPING, and no
+  damping is modelled anywhere in this repo.
+
+------------------------------------------------------------------------
+  AND HEAD HEIGHT COSTS MORE HERE THAN IT COSTS THE BASE
+------------------------------------------------------------------------
+  The layout build sweeps the same heights against TIPPING and
+  has a pass/fail. The lid and the shorter column had bought
+  every row a pass; the tilt fork drawn on 2026-09-22 took it
+  back at the top - the tallest now has 5.7 mm of 211.
+  Stiffness goes as 1/L^3, so it falls away faster still - and
+  there is nothing to fail against.
+
+      head    L mm     k N/mm      f Hz   sway mm
+      1200     856      24.17     16.76      0.58
+      1300     956      17.35     14.14      0.81
+      1400    1056      12.88     12.13      1.10
+      1500    1156       9.82     10.54      1.46
+      1600    1256       7.66      9.27      1.89
+      1700    1356       6.08      8.23      2.39
+      1800    1456       4.92      7.37      2.99
+
+  over that range the stiffness falls 4.9 times, the mode drops
+  from 16.8 Hz to 7.4, and the sway grows 5.2 times - while the
+  tipping check goes from comfortable to 5.7 mm of spare.
+  Even at 1800 mm the mode is still 5 times the wheel, so this is
+  NOT a resonance finding. It is a missing criterion: no document
+  says how much head sway is acceptable, or how low a first mode
+  may go, so none of these rows can be called pass or fail.
+
+------------------------------------------------------------------------
+  WHAT THIS DOES NOT DO
+------------------------------------------------------------------------
+  no damping, no measurement, no test, and no limit is proposed.
+  The column is treated as a uniform cantilever built in at the
+  base plug's upper cross bolts: the plug's own give - the bolts'
+  clearance and the spigot's fit - the deck under it and the
+  bracket at the top are all taken as rigid, and none of them is.
+  The head is a point mass at the column's top, not at Z 1200
+  where it actually sits, so the real sway is larger than this.
+  The 6.4 m/s2 is the collision case, not a driving load.
+========================================================================

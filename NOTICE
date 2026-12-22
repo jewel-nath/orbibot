@@ -35,6 +35,12 @@ This repository includes or builds on work by others:
   its algorithm. No code is copied.
   https://github.com/robo-friends/m-explore-ros2
 
+- LGDXRobot2's design files (MIT License, Copyright (c) 2025 Kai Tung Yu):
+  V2's layout and controller board in v2/ began from them, and the depth
+  camera's body in v2/chassis/orbibot-v2-layout.step is theirs. The licence
+  is in LICENSES/lgdxrobot2-design.txt.
+  https://github.com/yukaitung/lgdxrobot2-design
+
 - shadcn/ui (MIT): the button and tabs components and the cn() helper in
   src/orbibot_webgui/frontend follow its generated components.
   https://ui.shadcn.com/

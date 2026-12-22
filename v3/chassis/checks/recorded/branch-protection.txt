@@ -1,0 +1,265 @@
+
+========================================================================
+  NO FUSE IS MODELLED. THE BOM ASKS FOR 4 BRANCH FUSES.
+========================================================================
+  the pack          8S LiFePO4, 29.2 V full, 20.0 V knee, 15.5 Ah
+  a dead short      859 to 1197 A   (deck-bonding.py)
+
+  THE BRANCHES OFF THE PACK BUS, at the knee where current is worst
+                                             W       A
+    drive, 2 x motor via the driver        304    15.2
+    DC-DC 24 to 19 V rail                   72     3.6
+    DC-DC 24 to 5 V rail                    16     0.8
+    driver logic and fans                   10     0.5
+    all of it                              402    20.1
+    power-block.py prints 19.7 A for the same robot. The
+    difference is the converters' own loss, 9 W at an ASSUMED
+    90 %: that study counts a hotel watt at the load, and a
+    fuse on the pack side sees it through the converter.
+
+    WHAT BOUNDS EACH PEAK - the number a fuse must pass:
+      drive, 2 x motor via the driver  the driver as set: at most 12.9 A/ch motor-side, 3.0 s
+      DC-DC 24 to 19 V rail            the converter's rating, which is not specified
+      DC-DC 24 to 5 V rail             the converter's rating, which is not specified
+      driver logic and fans            assumed, and small
+
+------------------------------------------------------------------------
+  THE ONE REQUIREMENT THAT IS FULLY DETERMINED TODAY
+------------------------------------------------------------------------
+  EVERY fuse on this pack must INTERRUPT 859 TO 1197 A.
+  That is not the rating, it is the breaking capacity: what the
+  fuse must be able to clear without arcing over. It follows from
+  the pack and the loop alone, so no missing datasheet blocks it,
+  and it applies to the smallest branch as much as to the drive.
+  A fuse that opens at 5 A still has the whole pack behind it.
+
+------------------------------------------------------------------------
+  THE DRIVE BRANCH CAN NOW BE RATED. THE OTHER THREE CANNOT.
+------------------------------------------------------------------------
+  A fuse sits between two numbers: the branch's real peak, which
+  it must pass indefinitely, and the conductor's limit, below
+  which it must open.
+
+  !! UNTIL 2026-09-22 NEITHER EXISTED FOR ANY BRANCH, and this
+     section said so. ADR-0006 capped the driver's rated output
+     current at 10.4 A per channel (2014h), and a cap IS a peak.
+     The drive branch's fuse must pass 31.5 A on the pack side:
+       10.4 A phase x 1.2701 N.m/A = 13.21 N.m per motor,
+       read through the filed curve's own Pin column for two
+       motors, over the 20.0 V knee. The 89.5 W of hotel is not
+       on this branch.
+     It is a CONFIGURED number, not a measured one. What it is
+     not is absent, which is what it was.
+
+  AGAINST WHAT IT REPLACED: power-block.py's envelope is 56.1 A,
+  the last row of a 24 V test at 10.2 RPM divided by a 20 V pack
+  it never ran at - an order of magnitude, that study says, not a
+  rating. The cap is 56 % of it.
+
+  !! THE CAP ALONE DOES NOT BOUND THE TRANSIENT, AND A FUSE IS
+     CHOSEN OFF A TRANSIENT. 2012h is an overload FACTOR, 200 %
+     of rated for 3.0 s by default, and vendor_specs.py notes
+     DRV_RATED_A x DRV_OVLD_PC is DRV_PEAK_A exactly - the
+     overload is designed in, not a fault.
+  -> ADR-0031 SETS THE MOST A CHANNEL PEAKS AT: 2012h at 124 %
+     of the 10.4 A rating and 2015h, the maximum current, at 12.9 A.
+     No filed document says whether 2012h multiplies the
+     configured rating or the hardware's 15 A, where 124 % is
+     18.6 A, so 2015h clamps it either way. ADR-0033 sets each
+     channel's peak at or below that, from the weighed CG and the
+     torque per amp the bench measures; a fuse is priced at the
+     most. At 12.9 A a channel gives 16.38 N.m
+     per motor at the working Kt and 18.02 at Kt +10 % - the
+     motor's rated 18 N.m peak; that Kt is UNMEASURED, below.
+     THE FILED CURVE PRICES IT: 44.1 A on the pack side for the
+     whole bus at the 20.0 V knee, 39.6 A of it the drive
+     branch, for up to 3.0 s.
+     It is a SETTING, not a measurement. Nothing is written to a
+     driver yet, and the locked-wheel bench test in
+     docs/validation-plan.md confirms the driver clamps there.
+     Until it does, the bound that stands is the hardware's 30 A
+     per channel for 3.0 s, 38.10 N.m per motor - past the filed
+     curve's 22.76 N.m, so nothing filed prices it.
+
+  THE DRIVER'S SUPPLY PLUG. The build takes the driver's supply at
+  its left channel's end alone (params.driver_end_rooms(),
+  ASSUMED). The manual gives a DC and a GND place at each end, 3.1.1
+  and 3.1.2, and both quick-start guides, 2.1, say either end may
+  supply the driver, or both together. Fed at one end, its one DC
+  and one GND place carry the whole drive branch, both channels:
+       at the cap, continuously                 31.5 A
+       at the set peak, for up to 3.0 s         39.6 A
+       at the cap, at the upper 1.796 N.m/A     45.6 A
+     the first two at the working Kt. NO FILED DOCUMENT RATES THE
+     PLUG OR ITS PLACES: neither the manual nor the drawing gives a
+     terminal's current. It is unknown, a question for the
+     supplier; fed at both ends, each end carries about half,
+     shared by its wires' resistance.
+
+  THE OTHER THREE BRANCHES ARE UNCHANGED AND STILL UNRATEABLE.
+  Neither converter has a specified rating, and no conductor is
+  chosen anywhere in this repo, so both ends are missing there.
+
+  ON THE MOTOR-SIDE / PACK-SIDE CONFUSION, which this study had
+  to work through before any of the above: 2.1 gives 15 A per
+  channel continuous and
+  30 A for 3.0 s, but that is MOTOR-side phase current and a
+  fuse sits PACK-side. Converting needs the motor's Kt - 1.270
+  N.m/A, found the same day on the motor's own drawing. It turns
+  out not to bite: the driver's 15 A rated is 19.05 N.m, MORE
+  than the motor's 18 N.m peak, so at the HARDWARE rating the
+  MOTOR binds first - at the working Kt. At the drawing's 1.0 N.m/A
+  it is 15.00 N.m, under that peak, and the driver's rating binds
+  first; the cap binds before either. Capping the driver was
+  available as a move either way: the register had room.
+  AND IT GIVES THE OTHER AXIS TOO. A fuse is chosen off a
+  time-current curve, and until 2026-09-20 this study had no
+  time. The driver faults on Overload after 3.0 s at 124% of
+  rated as set, so a load-side overcurrent on this branch CANNOT
+  outlast 3.0 s. The drive fuse must therefore NOT open before
+  the driver does, or it turns the driver's own recoverable fault
+  into a dead robot. Only a real short outlasts it, and that is
+  the interrupt case.
+
+  THE PACK-SIDE FUSE NOW HAS BOTH ENDS, AND A HOME. deck-bonding
+  showed it has to sit AT the pack, because a short from the
+  pack's own positive terminal to the deck bypasses anything
+  downstream. ADR-0006 put it there: MRBF terminal, on the
+  battery terminal, so it is no longer in the block at all -
+  power-block.py's PARTS lost its 70 x 30 x 25 mm holder the
+  same day. Its rating must be above the pack-level peak and below
+  the pack's own discharge limit, and until 2026-09-21 the upper
+  bound did not exist. The owner's 32140 listing gives it.
+    the pack is 8S1P, so ONE string carries everything:
+    max continuous discharge  2C to 3C = 30 to 45 A
+    the whole bus at the cap                   36.0 A
+    of which the drive branch is                31.5 A
+    the same branch uncapped                   56.1 A
+    the whole bus at the set peak, 3.0 s       44.1 A
+
+  -> THE CAP PUT THE BUS INSIDE THE PACK'S BAND.
+     36.0 A is above the conservative 30 A but below the
+     optimistic 45 - 2.40C on a cell the listing rates
+     2C to 3C. Uncapped, the drive branch alone was
+     56.1 A, over both.
+     THE PACK IS STILL THE TIGHTEST THING IN THE CHAIN - the
+     driver and the motor both allow more, and what changed
+     is that the driver is now TOLD not to ask. That is a
+     configured restraint, not headroom the pack grew.
+  !! ALL AT THE WORKING Kt. The motor's torque per amp of driver
+     current is UNMEASURED (vendor_specs.py). The cap, 10.4 A, on
+     the whole bus at the 20.0 V knee, at caster-stability.py's
+     three cases:
+       1.000 N.m/A  10.40 N.m   29.7 A, 1.98C
+       1.270 N.m/A  13.21 N.m   36.0 A, 2.40C
+       1.796 N.m/A  18.68 N.m   50.0 A, 3.34C
+     so the cap keeps the bus under the optimistic 45 A only up
+     to 1.61 N.m/A. The locked-wheel bench test measures it.
+     The listing quotes CONTINUOUS only - it states no pulse
+     rating, so nothing here licenses a brief excursion, and the
+     set peak above is exactly such an excursion: 44.1 A, 2.94C,
+     above the conservative 30 A and 0.9 A under the optimistic 45.
+     pack-architecture.py priced the three ways out: 2P
+     fits deck 1 at 8S and 12S, 12S was rejected by ADR-0006,
+     and bringing the peak down is the one that was taken.
+  !! AND THE PART MODELLED HERE CANNOT BREAK THE FAULT. An
+     ATO/ATC blade fuse interrupts 1000 A against the 1197 A
+     above. fuse-families.py works through which families can:
+     MIDI/AMI at 2000, MRBF at 5000, ANL at 6000, Class T at
+     20000 - and not one of them starts below 30 A, because they
+     are battery-MAIN fuses. Not one covers a 0.5 A branch.
+     The blade block stays costed here because the PACKING
+     question is unchanged - a MIDI holder is 52 x 28 x 25 against
+     the blade holder's 50 x 22 x 20 - but it is not a part
+     that could be fitted, and the fix is a topology question
+     rather than a bigger fuse. fuse-families.py lays that out.
+
+  SELECTIVITY IS SIZABLE NOW, between 36.0 A and 45 A, a
+  window 9.0 A wide.
+  At the conservative 30 A there is none: the bus at the
+  cap already sits above it.
+  The set peak, 44.1 A for up to 3.0 s, sits 0.9 A under the top.
+  It is a LISTING's range, not a datasheet's number.
+  Nothing here picks a fuse from it.
+
+------------------------------------------------------------------------
+  THE CONDUCTOR, FROM FIRST PRINCIPLES
+------------------------------------------------------------------------
+  volts lost in a 2.0 m round trip of copper, at the drive
+  branch's 15.2 A continuous and at its capped 31.5 A:
+         mm2   at cont.    at peak   % of bus
+         1.5      0.34 V      0.71 V       3.5 %
+         2.5      0.20 V      0.42 V       2.1 %
+         4.0      0.13 V      0.26 V       1.3 %
+         6.0      0.09 V      0.18 V       0.9 %
+        10.0      0.05 V      0.11 V       0.5 %
+  this is RESISTIVE DROP ONLY. It says nothing about what the
+  insulation will take, which is what an ampacity table is for,
+  and no cable is specified here.
+
+------------------------------------------------------------------------
+  WHAT IT COSTS THE BLOCK, WHICH IS THIS REPO'S OWN QUESTION
+------------------------------------------------------------------------
+  4 branches need a fuse each, and power-block.py now models 0.
+  !! IT USED TO MODEL ONE - a 70 x 30 x 25 mm 'fuse
+     holder + fuse', ANL or MIDI, one size above peak. That
+     was the PACK MAIN, and ADR-0006 moved it onto the battery
+     terminal on 2026-09-22. So the block now models NO fuse
+     at all, and all 4 branch fuses are missing from it.
+     The main being gone does not pay for them: it
+     took the bare block from 84 to 80 mm, and the fuses
+     below want 94 at the least.
+
+  as a 4-way blade fuse block        needs  94 mm of depth, +14 mm, +0.070 kg
+  as 4 inline blade holders          needs  94 mm of depth, +14 mm, +0.120 kg
+  against the 80 mm the bare block needs in the same 175 mm
+  width, each the shallowest tray the search finds from the
+  largest part's short side up. The model reserves 105 mm, and
+  all 3 fit inside it.
+  power-block.py's own search is used, so a fit FOUND is a
+  proof and a fit MISSED is not a proof of impossible.
+
+  AND WHAT IT WAS, with the pack main still in the block:
+    as a 4-way blade fuse block      needed 100 mm, +16 mm on a 84 mm block
+    as 4 inline blade holders        needed 100 mm, +16 mm on a 84 mm block
+    so the block with its branch fuses needed 100 mm then
+    and needs 94 now.
+    The main leaving took that DOWN, not away.
+
+  AND THE DECK HAS THE DEPTH FOR EITHER.
+  power-block.py's hosts(), not a second copy: every 1 mm station
+  on deck 1, asking 3 mm to every neighbour and to the deck edge.
+    tray, 175 mm wide      stations     strict
+    175 x 80                     43         37
+    175 x 94                     27         21
+    175 x 105                    10          7
+  -> 112 mm IS THE DEEPEST TRAY THAT LANDS AT ALL. The model
+  reserves 105, which lands at 10 station(s) and at 7 with
+  3 mm demanded in X as well. The margin in depth is 32 mm
+  past the 80 the bare block needs and 7 past the
+  reservation, and the fuses the BOM asks for want 14 of it.
+
+  THAT IS NOT A VERDICT ON THE FUSES. deck-bonding.py already
+  argued the MAIN fuse belongs at the pack rather than in this
+  block, because a short from the pack's own positive terminal to
+  the deck bypasses anything downstream - so the pack end may be
+  where the branch fuses belong too, and no study puts them there
+  yet. Reshaping the block, moving it, or fusing at the pack are
+  all open, and none is chosen here.
+  What is established is that the corner takes either.
+
+------------------------------------------------------------------------
+  WHAT THIS DOES NOT DO
+------------------------------------------------------------------------
+  this decides nothing: no fuse, no rating, no breaking capacity
+  part, no conductor, no branch-fuse position, no fuse-block
+  choice, no routing. The main fuse's place is ADR-0006's.
+  The rail split is assumed for two of the four branches
+  and only moves current between them. The 1.0 m run is assumed;
+  nothing in the model routes a cable. The converters are boxes
+  with a mass and no electrical specification. What would firm up
+  the main fuse's window is ONE filed document that does not
+  exist: a 32140 cell datasheet. Both figures that blocked this on
+  2026-09-20 morning - the driver's current limit and the motor's
+  Kt - were found by the afternoon, in files already on disk.
+========================================================================

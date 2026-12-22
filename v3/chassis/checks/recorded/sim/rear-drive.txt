@@ -1,0 +1,39 @@
+# sim/rear-drive.py recorded 2026-10-13 by checks/check-figure-drift.py --record sim/rear-drive
+# inputs sim/export-sim-model.py=fb7306f81c7c sim/motor-torque.py=30f137912a3f sim/rear-drive.py=5716bc6ed566 sim/sim_layout.py=9fea544e3e56 sim/sim_model.py=272370ac7845 sim/sim_run.py=8770500985e3 studies/base-envelope.py=de85975ed858 studies/battery-packing.py=bc25a34d0591 studies/caster-stability.py=6cabe9624b15 studies/drive-check.py=602b4ff2a00d studies/pack-architecture.py=4c76287b38b9 studies/power-block.py=f5489f5b60ec vendor_specs.py=07615d02c854
+# model v3 build/build-layout-v3.py=d73f3045e510 build/v3/__init__.py=aad9b60ab72a build/v3/base_shell.py=f0bd9d5bc182 build/v3/bumper.py=b935014b8794 build/v3/casters.py=96ffaa768902 build/v3/decks.py=2bda97f0134e build/v3/drive.py=f69b63c216f4 build/v3/dxf.py=54d9ac22f526 build/v3/fixings.py=4a35a94fcefb build/v3/flat.py=726ba88f84c4 build/v3/head.py=9949d8141331 build/v3/hold_downs.py=8969d8033f98 build/v3/mast.py=fa7023dae530 build/v3/mast_foot.py=25a41a74eb91 build/v3/palette.py=94d0e38beeb9 build/v3/payload.py=590f982c370e build/v3/rear_guard.py=eb487bc8728c build/v3/sensors.py=8e4b85ebfdc9 build/v3/shapes.py=8dd5b2524264 build/v3/tilt_fork.py=3177531cddfe build/v3/tool_paths.py=5a427012e610 decisions.py=681545ec6c03 params.py=8c0b89e566fd part_mass.py=fefda98de6b5
+# mujoco 3.14.0
+# body e4e3693418e1
+Rear drive on v3 as drawn: two motors at the rear and two casters in front
+  v3 as drawn: drive axle at X -180, rear edge X -280, corners R150 in front and R50 at the rear
+  28.65 kg; CG X -36.2, Z 247.3 mm, 143.8 mm ahead of the drive axle; 60 % of the weight on the drive tyres
+
+A 20 mm step and a cable protector (40 mm bevels, 40 mm top), from rest on carpet
+  each cell: what happened, the most the nose rose and fell, the most torque a motor gave
+  the motors at their 18 N.m peak:
+                                              0.20 m/s                              0.75 m/s, the cruise cap              0.80 m/s                              
+  step, forward                               over, +3/-0°, 16.6 N.m                over, +7/-2°, 18.0 N.m                over, +9/-2°, 18.0 N.m                
+  step, reverse                               over, +0/-3°, 17.2 N.m                over, +0/-3°, 18.0 N.m                over, +0/-3°, 18.0 N.m                
+  protector, forward                          over, +3/-3°, 9.5 N.m                 over, +10/-10°, 18.0 N.m              over, +11/-6°, 18.0 N.m               
+  protector, reverse                          over, +3/-3°, 9.0 N.m                 over, +3/-3°, 13.4 N.m                over, +3/-3°, 14.1 N.m                
+  the driver capped to keep the pack inside 2C, 10.55 N.m a motor (pack-architecture.py):
+                                              0.20 m/s                              0.75 m/s, the cruise cap              0.80 m/s                              
+  step, forward                               over, +3/-0°, 10.5 N.m                over, +6/-2°, 10.5 N.m                over, +7/-2°, 10.5 N.m                
+  step, reverse                               over, +0/-3°, 10.5 N.m                over, +0/-3°, 10.5 N.m                over, +0/-3°, 10.5 N.m                
+  protector, forward                          over, +3/-3°, 9.5 N.m                 over, +9/-5°, 10.5 N.m                over, +9/-11°, 10.5 N.m               
+  protector, reverse                          over, +3/-3°, 9.0 N.m                 over, +3/-3°, 10.5 N.m                over, +3/-3°, 10.5 N.m                
+
+A 5 mm bump under one wheel
+  parked: each drive tyre on the flat         84 N                      
+  least left on one, bump under               24 N, wheel_R             
+  at 0.75 m/s, a bar under the left wheels    turns +3.1°, least 0 N    
+  at 0.80 m/s, a bar under the left wheels    turns +3.0°, least 0 N    
+
+Turning on the spot, about the middle of the drive axle
+  turning circle, base-envelope.py's          1043 mm                   
+  with the bumper band built                  1068 mm                   
+  and in the sim, at 1.0 rad/s, 2 full turns on carpet:
+  the base outline sweeps: sim (paper)        999 mm (990)              
+  the turn's centre wanders                   6 mm                      
+  most torque from a motor                    9.2 N.m                   
+
+  ASSUMED: everything sim_model.py and motor-torque.py assume; the protector's shape; turning at 1.0 rad/s

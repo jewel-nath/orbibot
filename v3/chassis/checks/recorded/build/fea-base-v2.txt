@@ -1,0 +1,384 @@
+# build/fea-base-v2.py recorded 2026-09-27 by checks/record-build.py
+# inputs build/fea-base-v2.py=f43567b64ea9 build/v2/__init__.py=f4b34662a0a4 build/v2/casters.py=c48cc05f3d5c build/v2/decks.py=e0cf8da3217b build/v2/drive.py=30648652c40d build/v2/mast_foot.py=bd3575791c37 build/v2/shapes.py=e8b9914ec636 decisions.py=5cbf0391f18d params.py=9c77913ae8d6
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+========================================================================
+  FEA OF THE v2 BASE STRUCTURE - linear, computed, not tested
+========================================================================
+  CalculiX, meshed by gmsh; 299452 nodes and 71503 elements at the base
+  mesh. Deck 1, the spine, the flange and the dropouts as
+  extruded 15-node wedges, the tie brackets as 10-node tetrahedra,
+  joined only at the washers, in two joint models that bound
+  friction: BONDED, every bolt one rigid tie that never slips, and
+  SLIPPED, every joint slid, held only along and about its bolts'
+  axes and by one determinate pair per interface in its plane (the
+  idealisation is in the docstring).
+
+  the check: a 100 x 20 x 6 cantilever, 100 N at its tip, through
+  the same wedges and ties. Its surface stress along the middle
+  half is within 0.13 % of the hand beam at every one of 834 nodes.
+
+WHERE THE MOMENT GOES - every support on the floor
+------------------------------------------------------------------------
+  per N of fore-aft push, each support's reaction, bonded:
+    front casters +1.11 / +1.11 N, rear casters -1.41 / -1.41 N,
+    wheels +0.31 / +0.31 N.
+  slipped joints move none of them by more than 0.24 N per N.
+  the casters' couple is 1200 N.mm, the push's moment about the
+  floor 1200: the wheels stand on the axle line and carry none of
+  it, so every fore-aft couple reaches the floor through deck 1 and
+  its casters. The push's own force goes out through the wheels.
+  sideways, the wheels take 62 % of the moment and the casters
+  38 %.
+
+THE DESIGN CASE - free-standing, at the tip, x2.0 for a shove
+------------------------------------------------------------------------
+  at the tip the robot's whole weight is on the contacts it tips
+  about. Both loads doubled: the push that just tips it, and its
+  weight, 533 N, at its CG:
+
+    tipping about                push  heading         on those    elsewhere
+    the front-left caster     131.1 N     35 deg            533 N        0.0 N
+    the front pair            107.2 N      0 deg            533 N        0.0 N
+    the rear-left caster      130.1 N    145 deg            533 N        0.0 N
+    the rear pair             105.9 N    180 deg            533 N        0.1 N
+    the left wheel             84.6 N     94 deg            533 N        0.0 N
+
+  the tip contacts carry all of the weight and nothing else carries
+  any: the state is in balance, as the tip is. The push's own force
+  goes out through the wheels, held as a holding motor holds them;
+  friction at the tip contacts would take some of it, and a little
+  off deck 1's section.
+
+  the worst of the five states, BONDED joints - von Mises against 276 MPa
+  part                   peak     far, 1.5t       far, 3t
+  Spine           107   2.58x    74   3.73x    74   3.73x
+  Deck1           216   1.28x    82   3.38x    62   4.48x
+  Flange          105   2.63x    28   9.72x    21  13.33x
+  Dropout_L       121   2.28x    28   9.69x    11  24.69x
+  Dropout_R        96   2.88x    27  10.05x    12  22.57x
+  TieBracket_L     80   3.44x    36   7.74x    20  13.73x
+  TieBracket_R     67   4.14x    37   7.37x    30   9.35x
+
+  the worst of the five states, SLIPPED joints - von Mises against 276 MPa
+  part                   peak     far, 1.5t       far, 3t
+  Spine           124   2.23x    80   3.46x    80   3.46x
+  Deck1           158   1.75x    73   3.79x    57   4.84x
+  Flange          131   2.11x    42   6.57x    34   8.15x
+  Dropout_L       112   2.46x    26  10.46x    10  26.62x
+  Dropout_R       105   2.63x    30   9.08x    13  20.99x
+  TieBracket_L     93   2.95x    62   4.45x    36   7.76x
+  TieBracket_R     72   3.84x    43   6.36x    34   8.22x
+  against the plates' 3.0x in the design case (ADR-0019), far field at 1.5t,
+  the worse of the two joint models:
+    every plate meets it
+  deck 1's far field peaks at X +129, Y +141, tipping about the
+  front-left caster, bonded.
+  the spine's far field peaks at X +54, Y +136, tipping about the
+  front-left caster, slipped.
+  within 10 mm of a well's corner radius, deck 1 reaches 91 MPa,
+  tipping about the front-left caster, slipped.
+
+THE RESTRAINED SHOVE - 515 N on a base held down at its wheels
+------------------------------------------------------------------------
+  the wheels held as the floor holds them and able to pull, the
+  casters only pushing. At each heading from 0 to 180 degrees the
+  caster set that carries it is the one in which every caster
+  pushes and every other lifts clear:
+      0 to  68 deg   FL + FR
+     70 to  74 deg   FL + FR + RL
+     76 to 106 deg   FL + RL
+    108 to 110 deg   RL + FL + RR
+    112 to 180 deg   RL + RR
+  and with the joints slipped:
+      0 to  76 deg   FL + FR
+     78 to 102 deg   FL + RL
+    104 to 180 deg   RL + RR
+
+  the worst heading, BONDED joints - von Mises against 276 MPa
+  part                   peak     far, 1.5t       far, 3t
+  Spine           307   0.90x   190   1.45x   190   1.45x
+  Deck1           526   0.53x   211   1.31x   162   1.70x
+  Flange          387   0.71x    86   3.20x    73   3.79x
+  Dropout_L       439   0.63x   116   2.38x    50   5.49x
+  Dropout_R       490   0.56x   120   2.30x    49   5.65x
+  TieBracket_L    310   0.89x   154   1.79x   117   2.37x
+  TieBracket_R    320   0.86x   151   1.83x    98   2.81x
+
+  the worst heading, SLIPPED joints - von Mises against 276 MPa
+  part                   peak     far, 1.5t       far, 3t
+  Spine           363   0.76x   227   1.22x   227   1.22x
+  Deck1           466   0.59x   229   1.21x   181   1.52x
+  Flange          397   0.70x   114   2.42x    93   2.97x
+  Dropout_L       522   0.53x   139   1.99x    58   4.72x
+  Dropout_R       537   0.51x   136   2.03x    56   4.95x
+  TieBracket_L    375   0.74x   251   1.10x   203   1.36x
+  TieBracket_R    356   0.77x   252   1.09x   154   1.79x
+  against the plates' 1.0x under the shove (ADR-0019), far field at 1.5t,
+  the worse of the two joint models:
+    every plate meets it
+  deck 1's far field peaks at X +60, Y +44, pushed from 12 deg on
+  FL+FR, slipped.
+  the spine's far field peaks at X -54, Y +136, pushed from 178 deg on
+  RL+RR, slipped.
+  within 10 mm of a well's corner radius, deck 1 reaches 260 MPa,
+  pushed from 8 deg on FL+FR, slipped.
+  deck 1's far field, at 1.5t, yields at a held-down push of 621 N.
+  the spine's far field, at 1.5t, yields at a held-down push of 627 N.
+
+THE STOP AT A WALL - where a stop's reaction goes into deck 1
+------------------------------------------------------------------------
+  straight back against a wall, a stop holds the rear casters' wheels
+  from sliding out with 2194 N (restrained-push.py): 1097 N each,
+  toward the wall through its wheel's axle, 50 mm up. Here that alone,
+  against deck 1's rear edge, held along X under the skirt's foot
+  where the wall's push comes in through the lid: where the stop's
+  reaction goes into deck 1, round the rear casters' bosses. The lid's
+  own edge is step 3.4.
+
+  the stop, BONDED joints - von Mises against 276 MPa
+  part                   peak     far, 1.5t       far, 3t
+  Spine            66   4.19x    38   7.33x    30   9.27x
+  Deck1           151   1.83x    85   3.26x    64   4.32x
+  Flange           25  11.25x     4  78.78x     3  80.59x
+  Dropout_L        46   6.02x     9  29.88x     5  59.94x
+  Dropout_R        46   6.01x     9  29.87x     5  59.88x
+  TieBracket_L     51   5.37x    17  15.91x    12  23.32x
+  TieBracket_R     51   5.37x    17  15.89x    12  23.50x
+
+  the stop, SLIPPED joints - von Mises against 276 MPa
+  part                   peak     far, 1.5t       far, 3t
+  Spine            83   3.31x    53   5.25x    40   6.89x
+  Deck1           154   1.80x    86   3.19x    65   4.22x
+  Flange           35   7.87x     9  31.21x     4  65.82x
+  Dropout_L        63   4.39x    14  19.30x     7  40.94x
+  Dropout_R        63   4.39x    14  19.29x     7  40.90x
+  TieBracket_L     80   3.46x    33   8.30x    26  10.60x
+  TieBracket_R     80   3.46x    33   8.30x    26  10.60x
+  against the plates' 1.0x under the stop, as the shove (ADR-0019), far field at 1.5t,
+  the worse of the two joint models:
+    every plate meets it
+  deck 1's far field peaks at X -153, Y +156, slipped.
+  the spine's far field peaks at X -102, Y +144, slipped.
+
+BY HAND - deck 1's section at the spine's edge
+------------------------------------------------------------------------
+  between the wells deck 1 is 290 x 6 mm. Beyond the spine's
+  edge, X +-60, statics fixes the moment on deck 1 and the ears
+  together from the casters' reactions, whatever the joints do:
+                                                 FEA far field, 1.5t:
+                               moment   nominal  bonded         slipped
+  design, the front pair    103.9 N.m    60 MPa   43 MPa 0.73x   51 MPa 0.85x
+  design, the rear pair      87.9 N.m    51 MPa   39 MPa 0.77x   42 MPa 0.84x
+  held, forward             472.6 N.m   272 MPa  200 MPa 0.74x  224 MPa 0.82x
+  held, backward            453.2 N.m   260 MPa  203 MPa 0.78x  210 MPa 0.81x
+  the nominal is deck 1 alone across the wells. The ears take part
+  of it wherever they double the deck, and the far field is what
+  is left gathered round the wells' corners and the bolts.
+
+THE SPINE
+------------------------------------------------------------------------
+  the spine's ears double deck 1 out past the wells' inner ends,
+  so deck 1's moment crosses the spine on its way to the casters.
+  Its far field, at 1.5t:
+    bonded  design  74 MPa 3.73x at X  +69, Y  +56, the front-left caster
+    bonded  shove  190 MPa 1.45x at X  -70, Y  +57, 152 deg on RL+RR
+    slipped design  80 MPa 3.46x at X  +54, Y +136, the front-left caster
+    slipped shove  227 MPa 1.22x at X  -54, Y +136, 178 deg on RL+RR
+  in the design case, the slipped model governs it.
+  under the shove, the slipped model governs it.
+
+THE BOLTS - what each joint model asks of them
+------------------------------------------------------------------------
+  every bolt class 8.8 at 70 % of proof, mu 0.20 on the faces - ASSUMED
+  (mast-foot-fixing.py). In the plane it clamps a joint holds only by
+  friction, the preload times mu across each interface, until it
+  slips; the tension is against the preload itself, before prying,
+  which the ties cannot show (see below).
+
+  the mast bolts, M6: preload 8.16 kN, 1.63 kN of friction per
+  interface, and one bolt's worst
+                     in the plane        tension
+    bonded   design   3.11 kN  0.52x     0.54 kN  15.2x
+    bonded   shove    8.73 kN  0.19x     3.28 kN   2.5x
+    bonded   stop     0.72 kN  2.25x     0.02 kN 415.8x
+    slipped  design   0.14 kN 11.59x     0.50 kN  16.5x
+    slipped  shove    0.59 kN  2.77x     3.38 kN   2.4x
+    slipped  stop    none                0.04 kN 223.0x
+
+  the deck bolts, M6: preload 8.16 kN, 1.63 kN of friction per
+  interface, and one bolt's worst
+                     in the plane        tension
+    bonded   design   1.39 kN  1.18x     0.04 kN 205.3x
+    bonded   shove    5.30 kN  0.31x     1.03 kN   8.0x
+    bonded   stop     2.60 kN  0.63x     none
+    slipped  design   0.11 kN 14.62x     0.04 kN 222.9x
+    slipped  shove    0.66 kN  2.47x     1.05 kN   7.8x
+    slipped  stop     0.10 kN 17.12x     none
+
+  the ear bolts, M6: preload 8.16 kN, 1.63 kN of friction per
+  interface, and one bolt's worst
+                     in the plane        tension
+    bonded   design   4.22 kN  0.39x     0.25 kN  32.6x
+    bonded   shove   10.96 kN  0.15x     0.60 kN  13.7x
+    bonded   stop     1.82 kN  0.90x     0.09 kN  93.8x
+    slipped  design  none                0.20 kN  41.4x
+    slipped  shove   none                0.42 kN  19.4x
+    slipped  stop    none                0.04 kN 189.1x
+
+  the tie bolts, M6: preload 8.16 kN, 1.63 kN of friction per
+  interface, and one bolt's worst
+                     in the plane        tension
+    bonded   design   0.40 kN  4.03x     0.07 kN 118.3x
+    bonded   shove    1.81 kN  0.90x     0.65 kN  12.5x
+    bonded   stop     0.28 kN  5.82x     none
+    slipped  design   0.27 kN  6.00x     0.07 kN 115.7x
+    slipped  shove    1.35 kN  1.21x     0.66 kN  12.4x
+    slipped  stop     0.20 kN  8.37x     none
+
+  bonded, the mast bolts, the deck bolts, the ear bolts and the tie
+  bolts ask more of their friction than it holds, so those joints slip
+  and the bonded model is not what they do.
+
+  slipped, each bolt carries only the net force across its interface,
+  which friction at every bolt that clamps it shares. Against all of
+  it, the share the net force and the twist about the bolts' centre
+  take, the two added:
+    interface              bolts  friction   design   shove    stop
+    Deck1|Spine               20   32.6 kN   >100x    63.38x   >100x
+    Dropout_L|TieBracket_L     2    3.3 kN   6.00x    1.39x    8.37x
+    Dropout_R|TieBracket_R     2    3.3 kN   12.92x   1.21x    8.37x
+    Flange|Deck1               4    6.5 kN   49.79x   12.68x   >100x
+    Spine|TieBracket_L         2    3.3 kN   14.62x   2.53x    17.12x
+    Spine|TieBracket_R         2    3.3 kN   21.68x   2.48x    17.12x
+  so the slipped model is a state the joints can reach: the nearest is
+  Dropout_R|TieBracket_R, shove, at 1.21x.
+  no bolt's tension comes within 2.4x of its preload: the mast bolts,
+  slipped, shove.
+
+THE EARS SLIPPING ALONE - a state between the two
+------------------------------------------------------------------------
+  the ears' bolts slipped and every other bolt holding. The
+  plates' stress need not lie between the two bounds:
+                   far field, 1.5t    at X, Y      bonded    slipped
+    design  Spine   99 MPa,  2.78x   +54, +136   74 MPa    80 MPa
+    design  Deck1   72 MPa,  3.82x   +63, +112   82 MPa    73 MPa
+    shove   Spine  264 MPa,  1.05x   -54, +136  190 MPa   227 MPa
+    shove   Deck1  211 MPa,  1.31x   +59,  +49  211 MPa   229 MPa
+    the mast bolts then carry  3.13 kN in the plane, design, 0.52x friction
+    the mast bolts then carry  8.21 kN in the plane, shove,  0.20x friction
+    the deck bolts then carry  4.12 kN in the plane, design, 0.40x friction
+    the deck bolts then carry 10.84 kN in the plane, shove,  0.15x friction
+  where that is under 1x the state cannot hold, and the joints go on
+  toward the slipped model. The friction states between are not
+  computed.
+
+THE MESH CHECK - deck 1 at 6, then 4 mm; the spine at 3, then 2 mm
+------------------------------------------------------------------------
+  each plate refined in a run of its own, every other part at its base
+  size, repeating the steps the headline figures come from, in both
+  joint models. Far field at 1.5t and 3t, base -> finer:
+  bonded  design, the front pair    deck1  43-> 44  +1.7%   33-> 33  -0.6%
+  bonded  design, the front pair    spine  38-> 38  +0.2%   38-> 38  +0.2%
+  bonded  design, front-left caster deck1  82-> 82  +0.9%   62-> 62  +1.4%
+  bonded  design, front-left caster spine  74-> 74  +0.2%   74-> 74  +0.2%
+  bonded  held, forward             deck1 200->203  +1.7%  153->152  -0.5%
+  bonded  held, forward             spine 169->169  -0.2%  169->169  -0.2%
+  bonded  held, backward            deck1 203->205  +1.1%  155->151  -2.5%
+  bonded  held, backward            spine 172->173  +0.5%  172->173  +0.5%
+  bonded  held, deck 1's worst      deck1 211->214  +1.2%  162->158  -2.6%
+  bonded  held, deck 1's worst      spine 187->188  +0.5%  187->188  +0.5%
+  bonded  held, spine's worst       deck1 207->209  +1.2%  159->155  -2.6%
+  bonded  held, spine's worst       spine 190->192  +0.7%  190->192  +0.7%
+  slipped design, the front pair    deck1  51-> 51  +0.7%   40-> 40  +0.0%
+  slipped design, the front pair    spine  47-> 47  +0.0%   47-> 47  +0.0%
+  slipped design, front-left caster deck1  73-> 73  -0.4%   57-> 57  -0.8%
+  slipped design, front-left caster spine  80-> 81  +1.2%   80-> 81  +1.2%
+  slipped held, forward             deck1 224->225  +0.6%  179->179  -0.1%
+  slipped held, forward             spine 218->220  +0.8%  218->220  +0.8%
+  slipped held, backward            deck1 210->212  +1.2%  167->168  +0.5%
+  slipped held, backward            spine 226->225  -0.6%  226->225  -0.6%
+  slipped held, deck 1's worst      deck1 229->231  +0.8%  181->181  +0.1%
+  slipped held, deck 1's worst      spine 218->218  -0.1%  218->218  -0.1%
+  slipped held, spine's worst       deck1 208->214  +3.0%  168->169  +0.9%
+  slipped held, spine's worst       spine 227->225  -0.6%  227->225  -0.6%
+  the far fields move by 3.0 % at most. Deck 1 at the wells' corner
+  radii moves by +8.1 to +11.5 %: the radius is drawn, but its 6 mm
+  elements do not resolve it, so that figure is shown and not used.
+
+WHAT THIS DOES NOT COVER
+------------------------------------------------------------------------
+  - contact. The parts touch only at the washers, so a plate pressing
+    on another elsewhere is not credited, and a tie never lets go, and
+    it carries a moment across its washer as if the plates were one
+    there. So a joint's prying, its faces parting where a plate pivots
+    on an edge beyond its bolts, is not shown: the ear bolts stand 10
+    mm in from each ear's end.
+  - friction between the bounds: bolts that hold on it while others
+    slip, and the slip itself, up to each hole's clearance.
+  - the weight's own path. The design case puts the robot's doubled
+    weight in at its CG, through the plug, where most of it really
+    sits on the deck and the wheels: that routes more of it through
+    deck 1 than it carries.
+  - where a restraint really holds. The restrained shove holds the
+    base down at its wheels, as a pinned base is held; a wall with a
+    stop behind a caster reacts it on the lid's edge and on the stop
+    instead. THE STOP AT A WALL takes the stop's share into deck 1;
+    the push and the lid's edge together are step 3.4's.
+  - the base shell and the skirt, which are PETG and fixed to deck 1.
+    They would stiffen it; leaving them out is conservative for deck 1
+    and says nothing about them.
+  - the dropouts' tabs in the spine's slots, a slip fit that carries
+    shear the model leaves to the tie bolts.
+  - the column, its cross bolts and the fixings: mast-foot-fixing.py
+    checks those.
+  - fatigue, a fall, and any test. It is linear and computed; only a
+    push test validates it.

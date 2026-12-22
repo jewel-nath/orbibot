@@ -1,0 +1,101 @@
+
+========================================================================
+  WHICH FUSE FAMILIES CAN BREAK 1197 A?
+========================================================================
+  the requirement is deck-bonding.py's dead short at the pack's
+  29.2 V full charge. It is a BREAKING CAPACITY, not a rating:
+  what the fuse must clear without arcing over, and the one fuse
+  property there is no second chance at.
+
+  !! EVERY FIGURE BELOW IS A WEB LISTING, NOT A FILED DATASHEET.
+     Littelfuse's asset server refuses an automated fetch. These
+     are standard family properties rather than one part's, so
+     they are almost certainly right - but they are not evidence
+     by this repo's own standard, and nothing here is selected.
+
+------------------------------------------------------------------------
+  THE FAMILIES
+------------------------------------------------------------------------
+  family                       AIC quoted at      amp range      holder mm
+  ATO/ATC blade             1000 A      32 V     1 to 40   A   19 x 5 x 18  FAILS
+  MAXI blade                1000 A      32 V    20 to 120  A   29 x 8 x 34  FAILS
+  MIDI / AMI bolt-down      2000 A      32 V    30 to 200  A   52 x 28 x 25  OK
+  MRBF terminal             5000 A      32 V    30 to 300  A   25 x 25 x 13  OK
+  ANL                       6000 A      32 V    35 to 750  A   82 x 30 x 30  OK
+  Class T                  20000 A     125 V   110 to 400  A  100 x 45 x 45  OK
+
+  !! THE PART THIS REPO HAS BEEN COSTING SPACE FOR CANNOT DO IT.
+     branch-protection.py models a four-way BLADE fuse block and
+     four inline BLADE holders. An ATO/ATC blade interrupts
+     1000 A and the requirement is 1197 - short by 197 A, or
+     20 %. No arrangement of them fixes that: paralleling fuses
+     does not add breaking capacity, it splits the current AFTER
+     the arc has to be quenched in each one.
+     It was never wrong to model a blade block. Until 2026-09-21
+     the worst case read 695 A on an ASSUMED cell resistance,
+     and 1000 A cleared that. The listing moved the requirement
+     past the part, which is what a replaced assumption does.
+
+------------------------------------------------------------------------
+  WHICH FAMILY COVERS WHICH BRANCH
+------------------------------------------------------------------------
+  branch                                 amps   families that cover it
+  drive, 2 x motor via the driver      15.2 A   NONE
+  DC-DC 24 to 19 V rail                 3.6 A   NONE
+  DC-DC 24 to 5 V rail                  0.8 A   NONE
+  driver logic and fans                 0.5 A   NONE
+  the pack main                        36.0 A   MIDI / AMI bolt-down, MRBF terminal, ANL
+
+  !! 4 OF THEM HAVE NO FAMILY AT ALL.
+     Every family with the breaking capacity starts at 30 A,
+     because they are all battery-main fuses. The branches
+     that need 0.5 to 15.2 A are served only by the blade
+     family, which is the one that cannot break the fault.
+     THAT IS THE REAL SHAPE OF THIS PROBLEM. It is not
+     'choose a bigger fuse' - it is that a small fuse with the
+     whole pack behind it is a hard part to buy.
+
+------------------------------------------------------------------------
+  WHAT THAT POINTS AT, WITHOUT DECIDING IT
+------------------------------------------------------------------------
+  ONE MAIN FUSE AT THE POST, AND THE REST FED BEHIND IT.
+  deck-bonding.py already concluded the pack fuse must sit AT the
+  pack, because a short from the pack's own positive terminal to
+  the deck bypasses anything downstream. The MRBF family is built
+  for exactly that: 5000 A at 32 V, 30 to 300 A, in a block
+  about 25 x 25 x 13 mm that mounts ON the terminal.
+  !! AND IT COSTS THE TRAY NOTHING. branch-protection.py's whole
+     packing problem is whether four more fuses fit the depth
+     the power block's corner has. A fuse on the battery post
+     is not in the power block at all.
+
+  WHAT IS NOT ESTABLISHED, and it is the crux: whether a main
+  fuse lets the small branch fuses be lower-AIC parts. In mains
+  practice that is a SERIES or CASCADE rating and it is only valid
+  for COMBINATIONS THE MAKER HAS TESTED - it is not a thing you
+  may reason your way into. Nothing here tests it and no
+  combination is filed. The alternative needs no such argument:
+  fuse the small rails on the OUTPUT side of their converters,
+  where the available fault current is whatever the converter can
+  pass and not what the pack can. That changes what the branches
+  ARE, so branch-protection.py's four would have to be re-drawn.
+
+------------------------------------------------------------------------
+  WHAT THIS DOES NOT DO
+------------------------------------------------------------------------
+  it selects nothing, buys nothing and contacts nobody. No part
+  number appears here, only families.
+  Every AIC, amp range and dimension is from a WEB LISTING. None
+  was read off a manufacturer datasheet, because the one asset
+  server tried refuses automated fetches. Treat the whole table as
+  provisional and re-check any family before it is chosen.
+  The 1197 A it is all measured against is itself computed from a
+  LISTED cell resistance and an ASSUMED 10 mohm of busbar, cable
+  and contact - see deck-bonding.md. A real loop resistance would
+  move it.
+  Dimensions are the holder or block, not the installed envelope:
+  no cable bend radius, no terminal access, no cover swing.
+  Selectivity is not computed anywhere here. Whether a main fuse
+  and a branch fuse discriminate is a time-current question and
+  branch-protection.py still owns it.
+========================================================================

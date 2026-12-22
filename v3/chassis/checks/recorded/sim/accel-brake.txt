@@ -1,0 +1,58 @@
+# sim/accel-brake.py recorded 2026-10-13 by checks/check-figure-drift.py --record sim/accel-brake
+# inputs sim/accel-brake.py=ccc9909c6319 sim/export-sim-model.py=fb7306f81c7c sim/sim_layout.py=9fea544e3e56 sim/sim_model.py=272370ac7845 sim/sim_run.py=8770500985e3 studies/caster-stability.py=6cabe9624b15 studies/cliff-view.py=9abcf27d455c vendor_specs.py=07615d02c854
+# model v3 build/build-layout-v3.py=d73f3045e510 build/v3/__init__.py=aad9b60ab72a build/v3/base_shell.py=f0bd9d5bc182 build/v3/bumper.py=b935014b8794 build/v3/casters.py=96ffaa768902 build/v3/decks.py=2bda97f0134e build/v3/drive.py=f69b63c216f4 build/v3/dxf.py=54d9ac22f526 build/v3/fixings.py=4a35a94fcefb build/v3/flat.py=726ba88f84c4 build/v3/head.py=9949d8141331 build/v3/hold_downs.py=8969d8033f98 build/v3/mast.py=fa7023dae530 build/v3/mast_foot.py=25a41a74eb91 build/v3/palette.py=94d0e38beeb9 build/v3/payload.py=590f982c370e build/v3/rear_guard.py=eb487bc8728c build/v3/sensors.py=8e4b85ebfdc9 build/v3/shapes.py=8dd5b2524264 build/v3/tilt_fork.py=3177531cddfe build/v3/tool_paths.py=5a427012e610 decisions.py=681545ec6c03 params.py=8c0b89e566fd part_mass.py=fefda98de6b5
+# mujoco 3.14.0
+# body 4236eb380a85
+Pull away from rest to 0.8 m/s, casters leading (after a reverse)
+  limit                    reached   tyres     pitch   result
+  0.50 m/s² (design)       0.50    grip      0.00°   stays flat
+  2.71 m/s² (the cap)      2.75    grip      0.00°   stays flat
+  4.00 m/s²                4.11    slip      0.00°   stays flat
+  6.00 m/s²                6.23    slip      0.97°   rocks 1.0°, settles
+  no limit                 8.94    slip      1.92°   rocks 1.9°, settles
+  paper, caster-stability.py's rules at grip 0.8: the tyres hold to the tip; it tips over the drive axle at 5.67 m/s²
+
+Stop from 0.8 m/s going forward, casters trailing back
+  limit                    reached   tyres     pitch   stops in  result
+  0.50 m/s² (design)       0.50    grip      0.11°     634 mm  stays flat
+  2.71 m/s² (the cap)      2.63    grip      0.16°     122 mm  stays flat
+  4.00 m/s²                2.76    slip      0.20°     116 mm  stays flat
+  6.00 m/s²                2.80    slip      0.22°     114 mm  stays flat
+  no limit                 2.85    slip      0.28°     112 mm  stays flat
+  paper, caster-stability.py's rules at grip 0.8: the tyres slip above 3.00 m/s²; it tips on its casters at 8.38 m/s²
+
+Stop from 0.8 m/s in reverse, casters trailing forward
+  limit                    reached   tyres     pitch   stops in  result
+  0.50 m/s² (design)       0.50    grip      0.00°     634 mm  stays flat
+  2.71 m/s² (the cap)      2.82    grip      0.00°     113 mm  stays flat
+  4.00 m/s²                4.23    slip      0.00°      76 mm  stays flat
+  6.00 m/s²                6.50    slip      0.96°      49 mm  rocks 1.0°, settles
+  no limit                 9.23    slip      1.92°      35 mm  rocks 1.9°, settles
+  paper, caster-stability.py's rules at grip 0.8: the tyres hold to the tip; it tips over the drive axle at 5.67 m/s²
+
+No limit, against the tyres' grip (contacts at MuJoCo's default softness)
+  grip     pull: sim   paper     stop: sim   paper   stops in   worst pitch
+  0.6         5.55       tip         2.37     2.47     135 mm      0.74°
+  0.8         8.94       tip         2.85     3.00     112 mm      1.92°
+  1.0        12.67       tip         3.24     3.45      99 mm      2.61°
+  1.2        15.20       tip         3.56     3.82      90 mm      2.84°
+  tip: the tyres hold to the tip (caster-stability.py's grip_lean()), over the drive axle at 5.67 m/s²
+No limit, against contact softness (grip 0.8)
+  time constant   pull     stop    worst pitch
+  0.005 s         8.64     2.86      2.01°
+  0.020 s         8.94     2.85      1.92°
+  0.050 s         7.68     2.88      1.94°
+
+The cliff stop (params.cliff_floor(), cliff-view.py's contact patches): each sensor turned 15° forward meets the floor at X 323.2, 20 ms latency (params.TOF_LATENCY)
+  the warning ahead of the front casters' contact patches: 148.2 / 108.2 / 68.2 mm with them trailing / sideways / leading
+  the sim's hardest stop from 0.80 m/s, the brief's: 2.85 m/s² in 112 mm; it ends inside the warning from 0.86 / 0.73 / 0.57 m/s
+  the sim's hardest stop from 0.75 m/s, the cruise cap (decisions.CRUISE_CAP_MS): 2.84 m/s² in 99 mm; it ends inside the warning from 0.86 / 0.73 / 0.57 m/s
+  each skids the drive tyres: grip sets it, so it is the hardest stop the tyres give and the best case for distance, not a stop the controller commands
+  params.SIM_STOP_A, 2.85 m/s², the stop from 0.80 m/s as build-layout-v3.py and cliff-view.py take it, against the warning: from 0.86 / 0.73 / 0.57 m/s
+  from the cruise cap, after the 20 ms ASSUMED latency, the warning with them trailing / sideways / leading needs 2.11 / 3.02 / 5.28 m/s²; the sim's tyres give 2.84 at the ASSUMED grip 0.8: the sideways and leading ones need more
+  ramped down from the cruise cap at the controller's cap, params.ACCEL_CAP_MS2 2.71 m/s²: 2.64 m/s² in 107 mm, the tyres gripping; that leaves the stop path 56 / 2 / none ms of latency inside the warning (20 ms ASSUMED)
+  - arithmetic on assumed figures, not a speed limit
+
+  caster-stability.py's backward figure, over the drive axle: 5.675 m/s²
+  its cap's rule, the backward demand on a 1:12 ramp held 1.5x inside the 30.05° tip: 2.75 m/s²; params.ACCEL_CAP_MS2 is 2.71
+  ASSUMED: rigid robot, no rolling resistance, the driver's speed loop (sim_model.py)

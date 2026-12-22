@@ -1,0 +1,296 @@
+
+==================================================================
+  the T-spine and the dropouts
+==================================================================
+  dropout plate      120 x 68 x 6 mm, 2 off
+  T-spine, 6061      one 6 mm plate under deck 1 (ADR-0031):
+    pad and stem     200 across Y, X +60 back to -120
+    cross-bar        120 along X on the axle, X -240 to -120, 270
+                     across the dropouts; 1.108 kg solid
+  axle slot          12.30 wide x 10 travel  (flats are 12 across)
+  joint              2 tabs per plate, 20 wide, through the cross-bar
+
+  torque reaction    1500 N peak / 500 N continuous, across the flats
+  bearing area       63.5 mm2  (10.58 chord x 6 plate)
+  cantilever moment  9.0 N.m  (155 N at 58 mm, the tyre's centre
+                     plane to the plate's mid-plane)
+
+  material             bearing    bending    tip defl  with spine  verdict
+  6061-T6 aluminium    23.6 MPa   12.5 MPa   0.042 mm  1.37 kg     OK, 12x margin
+  mild steel S275      23.6 MPa   12.5 MPa   0.015 mm  3.98 kg     OK, 12x margin
+
+  the cross-bar
+  --------------------------------------------------------------
+  tie load           240 N per side, 0.33 MPa over 120 x 6 mm
+  sideways the push is held at the floor and its whole moment there
+  rests on the tyres, 380 mm apart. Each arm of the cross-bar carries
+  its tyre's force from the contact in to the stem's edge, Y +-100,
+  90 mm, the contact standing 55 mm outboard of the dropout's face,
+  less the tyre's side force x the bar's 127 mm above the floor:
+
+    at the stem's edge      per tyre  one tyre lifted, the bound  side force shared
+    mast couple, design        508 N   45.8 N.m  63.6 MPa  4.34x   35.5 N.m  5.59x
+    restrained shove          1626 N  146.4 N.m 203.3 MPa  1.36x  113.7 N.m  1.75x
+
+  a base pinned at its wheels lifts one tyre off the floor and holds
+  it down: that tyre has no side force, so its arm takes the whole
+  lever. That is the bound the sweep at the end takes too, the design
+  moment taken the same way here. With both tyres gripping and the side
+  force shared, the bar's height takes some back. Both carry the
+  whole couple to the wheels; the v3.9 FEA finds how much of it goes
+  through deck 1 to the casters instead. These straight cases leave
+  the weight out; the sweep at the end takes it in, at every heading.
+
+  the plug-to-axle path, through the stem
+  --------------------------------------------------------------
+  the mast's base plug stands on the pad at X 0 and the dropouts
+  hang from the cross-bar at X -180, so whatever the wheels react
+  crosses the stem. The straight cases take its section at the
+  cross-bar's front edge, X -120: the stem, 200 x 6 mm, its root's
+  radii left out, and deck 1 above it, 290 x 6 mm between the wells;
+  the sweep at the end finds the worst station.
+
+  SIDEWAYS the couple is a torque along the stem. Both are flat
+  plates, so St Venant's J = b t^3 / 3 each, and three ways of
+  carrying it bracket the truth; von Mises, sqrt 3 x the shear:
+
+                                                design           shove
+    deck 1 alone, no stem                 86 MPa  3.20x   276 MPa  1.00x
+    the stem and deck 1, apart            51 MPa  5.39x   164 MPa  1.68x
+    bolted into one plate                 30 MPa  9.07x    97 MPa  2.84x
+
+  apart, they share it by J, as plates the bolts join without making
+  them one; bolted closely along the stem they act nearer one plate.
+  The twist is each moment at deck 1: with the side force out at the
+  tyres, as a base held at its wheels has it, the twist at the stem
+  is 0.8 % more. The sweep leaves the side force out, the
+  conservative end, and takes the twist as the head's height times
+  the push.
+  The design moment is taken whole as a side couple, its worst share,
+  on a held base. No free-standing tip twists the base that hard: none
+  of its contacts can pull, so at the tip the most the wheels carry is
+  the doubled weight on one tyre, which is the sweep's design case.
+
+  FORE-AFT the drive axle carries a force, and the stem bends:
+                                            at axle        X -120         X -60
+    the design case, tipping backward         562 N    11 MPa  24.1x    16 MPa  17.2x
+    the shove held, pushed forward           1573 N    32 MPa   8.6x    45 MPa   6.1x
+  at the tip the axle carries the robot's whole weight, doubled;
+  held down at its wheels and pushed forward, the casters carry the
+  couple about the axle line and the wheels pull down. Pushed
+  backward a base held at its wheels tips about its axle; pinned at
+  its casters, the wheels push up, and the sweep at the end takes it.
+
+  THE HAND MODEL'S ASSUMPTIONS: the robot rigid, each wheel a point
+  on the floor; the stem and deck 1 flat strips, their torsion St
+  Venant's, which a short wide plate held at both ends exceeds, so
+  it is the low end; no stress raiser at the stem's root, the wells'
+  corners or a bolt hole, which the FEA has; the side couple whole on
+  the wheels and the fore-aft whole on the casters, each the worse
+  share; the push's own force left out, since its arm up to each
+  plate takes some of the moment back. The skirt and the lid, a
+  closed box over deck 1, are far stiffer in twist than these open
+  plates and are left out too: the conservative end for the plates,
+  and a load on the skirt that no study yet takes. A floor, not a
+  target: the v3.9 FEA sizes the plate.
+
+  the tie bracket, which is what holds the tab joint down
+  --------------------------------------------------------------
+                                   uplift  per bolt      heel   margin
+  mast couple, 171.3 N.m design     508 N     254 N   13.4 MPa   20.6x
+  restrained shove, 548.0 N.m      1626 N     813 N   42.9 MPa    6.4x
+  lifted by the mast, per side       38 N      19 N      -       -
+
+  the uplift is the tyre's own force, the side couple over the
+  track. The tyre's centre plane stands 58 mm outboard of its
+  plate's mid-plane, so the joint also carries that force x 58 mm
+  about X. The tabs, bearing in the cross-bar's notches at its
+  mid-plane, and the bracket's two bolts into the plate, 23 mm
+  below, take it as a couple, and the bracket's upright leg bends
+  with it about its heel:
+
+                                    moment   couple      tabs        leg  margin
+  mast couple                     29.5 N.m   1282 N   5.3 MPa   35.6 MPa   7.75x
+  restrained shove                94.3 N.m   4101 N  17.1 MPa  113.9 MPa   2.42x
+  the tabs' fit and the bolts' clearance let the joint turn before
+  it bears, and how the tabs, the leg and the deck bolts share it is
+  the v3.9 FEA's: a hand model, the whole moment on the couple.
+  the leg's row takes the couple's force 20 mm above its bolts, at
+  the bar's underside. Its root is the horizontal leg's inner face,
+  Z 118, 14 mm above them, so pulling on its bolts the leg is at
+  0.70 of the row's stress there. The other way round the plate may
+  bear on the leg as low as its free edge, Z 84, on a longer arm
+  from the tabs: 0.91 of the row's stress at its root, and 0.76
+  across its bolts, where its section is 90.7 mm net of their holes
+  and of the notch round the axle's nut, and 5 mm thick in each
+  bolt's spot-face, R6.5 round its hole. The row bounds both. The
+  root takes the leg's whole 6 mm: the spot-faces stop 7.5 mm
+  below it.
+
+  40 x 40 x 6 angle, 120 long, 0.144 kg each. Its legs' 40 mm
+  are set by BOLT EDGE DISTANCE and by what is stock, and its 6 mm
+  by the stop at one tyre at a wall behind, where the upright leg
+  takes the dropout's twist (restrained-push.py, ADR-0035):
+    cross-bar bolt to the leg's free edge  21.0 mm  3.18 x hole  ok
+    plate bolt to the leg's free end       20.0 mm  3.03 x hole  ok
+    plate bolt to the leg's NUT NOTCH      15.8 mm  2.40 x hole  ok
+    plate bolt to the AXLE SLOT            19.8 mm  3.00 x hole  ok
+    its spot-face's rim to the NUT NOTCH    9.3 mm  the leg's whole 6 mm beyond
+    its spot-face's rim to the free end    13.5 mm  the leg's whole 6 mm beyond
+  each plate bolt's head sits in a spot-face, R6.5 and 1 mm deep
+  in the leg's inboard face, so the bolt keeps the grip a 5 mm leg
+  gives it; its rim reaches no edge, so each edge distance above
+  stands on the leg's whole 6 mm.
+  the notch is a half circle R14.86, 1 mm round the axle nut's
+  corners, centred at Z 91.5, the slot's top setting, and
+  running down to the leg's foot: each plate bolt's nearest edge.
+
+  it takes NO new hole in the cross-bar: its two deck bolts on each
+  side get longer and pass through the horizontal leg to their
+  nuts. The TABS carry the 240 N tie load in bearing, and with the
+  bracket the joint's moment; the bracket carries the uplift.
+
+  EVERY HEADING
+  --------------------------------------------------------------
+  each contact's force at every heading is deck-load.py's Case 5,
+  the weight in: the design case the free-standing tip there,
+  doubled; the held shove on the restraint that reaches the
+  heading, at each end of its side couple's split; each caster in
+  each of its trail states. Each member at its worst:
+
+                                                           the design case            the held shove
+    the pad and stem with deck 1                   34.6 MPa  7.98x 127 deg  183.0 MPa  1.51x  90 deg
+    the cross-bar at the stem's edge               70.2 MPa  3.93x 127 deg  241.0 MPa  1.14x 118 deg
+    the dropout plates, at their bracket's bolts   50.9 MPa  5.43x 127 deg  174.5 MPa  1.58x 118 deg
+    the tabs, in bearing                            5.9 MPa 46.75x 127 deg   20.3 MPa 13.62x 118 deg
+    the tie bracket's heel                          1.9 MPa 142.15x   0 deg   47.4 MPa  5.82x  62 deg
+    the tie bracket's upright leg                  39.4 MPa  7.01x 127 deg  135.1 MPa  2.04x 118 deg
+
+    the pad and stem with deck 1:
+      design  127 deg, trailing forward,
+              free-standing, tipping about the left tyre
+      shove   90 deg, trailing forward,
+              held at its drive wheels, the wheels taking the twist
+    the cross-bar at the stem's edge:
+      design  127 deg, trailing forward,
+              free-standing, tipping about the left tyre
+      shove   118 deg, trailing back,
+              pinned at all four, the wheels taking the twist
+    the dropout plates, at their bracket's bolts:
+      design  127 deg, trailing forward,
+              free-standing, tipping about the left tyre
+      shove   118 deg, trailing back,
+              pinned at all four, the wheels taking the twist
+    the tabs, in bearing:
+      design  127 deg, trailing forward,
+              free-standing, tipping about the left tyre
+      shove   118 deg, trailing back,
+              pinned at all four, the wheels taking the twist
+    the tie bracket's heel:
+      design  0 deg, trailing back,
+              free-standing, tipping about the front casters
+      shove   62 deg, trailing back,
+              held at its drive wheels, the wheels taking the twist
+    the tie bracket's upright leg:
+      design  127 deg, trailing forward,
+              free-standing, tipping about the left tyre
+      shove   118 deg, trailing back,
+              pinned at all four, the wheels taking the twist
+
+  the pad and stem's worst section is at X -104 in the design case
+  and X -107 under the shove, where the stem is 203 mm wide and
+  deck 1 293 mm, between the wheel wells where their corners' radii
+  begin to widen it. It crosses none of the stem's own holes; the most
+  they take from any station is 13.2 mm, at X -90, its bolts up
+  through deck 1.
+  in the design case nothing holds a tyre down: the tie bracket's
+  heel carries only a motor's own weight, doubled, 74 N, hanging
+  from its dropout once a forward tip has lifted the tyres.
+  each wheel's moment on its own half of the stem and deck 1, the
+  reading deck-load.py takes forward of the pad, is at 8.60x and
+  2.50x: behind the pad the twist, not the halves, governs.
+  apart, deck 1 carries 59 % of the shove's twist there, and it
+  reaches the cross-bar through the four deck bolts, as a pull on
+  the two on one side: 832 N each, 9.8x below their 8.16 kN
+  preload. Were deck 1's share lost, the stem alone would be at
+  0.61x.
+  the push's side force is left out; on a base held at its wheels
+  it leaves at the tyres, the casters swivelling free, and taken
+  there it takes back the bar's height over the head's, 10.6 % of
+  the twist.
+  the cross-bar's section through its deck bolts' holes, Y +-110,
+  80 mm in from the tyre and 109.5 mm net with the stem's root
+  radius, is at 0.97 of the stress at the stem's edge.
+
+  a tyre presses on the floor with at most 562 N in the design
+  case and 1928 N under the held shove, at 118 deg, and is held down
+  with at most 1761 N, at 62 deg. Each loads the motor's shaft at
+  its dropout's face on the tyre's 55 mm offset, 106.1 N.m at most.
+  The motor drawing's maximum load is 150 kg a pair, 75 kg or
+  736 N a motor, with no static, rolling or shock qualifier and no
+  axial or moment rating. Against it a tyre's load is 0.76x in the
+  design case, 2.62x pressed under the held shove and 2.39x held
+  down: what the rating covers is the vendor's to say.
+
+  AT A WALL BEHIND a stop too tall for the tyres to climb holds them
+  (restrained-push.py): its 2687 N goes in at their axle. Shared by
+  both tyres, 1344 N a side, 58 mm outboard of each dropout's mid-
+  plane, it twists the plate about Z, 77.9 N.m on its section
+  through the bracket's bolts, 106.8 mm net, 109 MPa by St Venant,
+  2.53x; on the plate's whole 120 mm, as restrained-push.py takes
+  it, 2.85x. The stop behind one tyre alone, the whole 2687 N on
+  it, is a second load case, restrained-push.py's. Shared, its tabs
+  bear on their notches' ends at 18.7 MPa, and it bends in its own
+  plane at 3.5 MPa. The tie bracket, bolted to it, takes some of
+  the twist; restrained-push.py carries its leg, with the stop at
+  one tyre, and mast-foot-fixing.py's last table with it.
+
+  THE CROSS-BAR ALONG THE PACK'S ROWS. Each row, Y +-74.75, crosses
+  the bar's own 120 mm chord with 8 clearance holes, 36.0 mm of
+  it, 30.0 %, and the plate's whole 300 mm along the row 12.0 %.
+  It stands 25.25 mm inside the stem's edge, where the arm's moment
+  turns into the stem's twist, and deck 1, tapped over each hole,
+  lies on it. How much of the moment is left at the row, and on
+  how much plate, is the plate's own to say. By hand, three
+  readings, each at its own worst state:
+
+                                                             design      shove
+    the bar alone, the stem picking up its twist              2.81x      0.88x
+    deck 1's share leaving the bar at its bolts               3.34x      1.04x
+    deck 1 bending with the bar at the row                    5.94x      1.87x
+    the first with no holes                                   4.01x      1.26x
+  between its edge and the row the stem picks up its twist as a
+  plate in torsion does, half at its edges and half across its
+  width. The first reading leaves deck 1 out; the second gives it
+  the shares the stem's section has, 59 % of the twist and 59 %
+  of the fore-aft bending, taken off the bar at its deck bolts,
+  Y +-110, outboard of the row; the third bends it with the bar
+  over the bar's chord, net of its 3.3 mm taps. The second is the
+  best by hand. The stem's root radii and its plate beside the
+  bar, which carry some of the row's moment, are left out of all
+  three. The readings straddle both targets, so the line is
+  unsettled: the v3.9 base FEA, which models the holes, is to take
+  it, Y +-74.75 through the bar's 8 holes, against both.
+
+  against the base plates' targets (ADR-0019), 3x and 1.0x:
+    the pad and stem with deck 1                    7.98x met       1.51x met   
+    the cross-bar at the stem's edge                3.93x met       1.14x met   
+    the dropout plates, at their bracket's bolts    5.43x met       1.58x met   
+    the tabs, in bearing                           46.75x met      13.62x met   
+    the tie bracket's heel                        142.15x met       5.82x met   
+    the tie bracket's upright leg                   7.01x met       2.04x met   
+    the cross-bar along the pack's rows           2.81 to 5.94x  0.88 to 1.87x
+  the last unsettled by hand; every other row met, as a floor:
+  flat strips with no stress raiser, which the v3.9 FEA's far field
+  replaces.
+
+  PETG for comparison: ~50 MPa yield but it CREEPS - the continuous
+  7.9 MPa bearing is the number that rules it out, not the peak.
+==================================================================
+
+  Run this way, the tie bracket's mass is its NOMINAL SECTION. The
+  drawn solid, notched round the axle's nut and drilled and
+  spot-faced for its bolts, weighs 0.132 kg in the build's
+  model-volumes.json, and is the one to believe. Every other figure
+  above needs no CAD: the straight cases are params.py from end to
+  end, and the sweep adds the model's masses, through deck-load.py.

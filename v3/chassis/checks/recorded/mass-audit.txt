@@ -1,0 +1,41 @@
+Volumes from 2026-10-13. Masses are the layout build's own kg arguments.
+Tested against PETG 1.27, 6061-T6 2.70 and steel 7.85 g/cm3.
+
+MASSES THAT EXCEED THEIR OWN MATERIAL
+------------------------------------------------------------------------
+  0 parts, 0.000 kg of mass that cannot exist
+
+PRINTED SOLID, SO ON THE LIMIT
+------------------------------------------------------------------------
+  TiltFork         0.588 kg in   463.1 cm3 =  1.27 g/cm3 - the head hangs off two printed arms
+  100 % infill: the rule weighs it as solid PETG, 1.27 g/cm3,
+  so it stands on the limit, inside the rounding allowance.
+
+NOT TESTED, AND WHY
+------------------------------------------------------------------------
+  Bumper           0.300 kg in   298.2 cm3 =  1.01 g/cm3 - sprung assembly, not a solid printed part
+
+BOUGHT PARTS AT IMPLAUSIBLE DENSITY
+------------------------------------------------------------------------
+  CasterSwivel_FL  0.450 kg in   52.9 cm3 =   8.50 g/cm3 - over the 8.0 flag
+  CasterSwivel_FR  0.450 kg in   52.9 cm3 =   8.50 g/cm3 - over the 8.0 flag
+  HeadCamera       0.150 kg in    8.8 cm3 =  17.05 g/cm3 - over the 8.0 flag
+
+TOO LIGHT FOR THE MATERIAL IT IS SUPPOSED TO BE
+------------------------------------------------------------------------
+  none: every metal part is at its material's density
+
+WHAT CAPPING EVERY IMPOSSIBLE FIGURE DOES
+------------------------------------------------------------------------
+  as modelled   28.651 kg   CG Z 247.7   CG X -36.7
+  capped        28.541 kg   CG Z 243.7   CG X -36.9
+  as modelled   rear margin 143.30 mm, tip 30.05 deg
+  capped        rear margin 143.11 mm, tip 30.42 deg
+  the support's rear edge is X -180 (params.REAR_SUPPORT_X), the drive axle,
+  so the rear margin is the CG's lead over it, the nose rule's d.
+  this is a WHAT-IF, not a corrected mass. It caps any part too heavy
+  for its material and substitutes one assumed figure for HeadCamera.
+
+AND WITH THE DECK-1 PACKING ON TOP OF THAT
+------------------------------------------------------------------------
+  nothing to add: deck1-packing.py moves nothing, so the capped robot is the packed one

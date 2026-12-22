@@ -1,0 +1,54 @@
+
+==============================================================================
+  what this robot needs from its drive
+==============================================================================
+  design mass        28.6 kg modelled + 5 kg arm allowance = 33.6 kg sized on
+  floor              low-pile office carpet, rolling mu 0.18
+  duty               cruise 0.80 m/s, accelerating at 0.50 m/s2
+  bus                26 V nominal, 8S LiFePO4
+
+  rolling 59.4 N + accel 16.8 N = 76.2 N to be shared by the driven wheels
+
+  traction limit     157 N of grip at a 60% share against 76 N wanted.
+                     Traction binds below a 28.9% share; the level floor's
+                     statics give 60%. mu 0.8 untested.
+
+  2 driven wheels     38.1 N per wheel straight  -  casters swivel, no scrub
+
+------------------------------------------------------------------------------
+  THE SELECTED MOTOR  -  38.1 N per wheel
+------------------------------------------------------------------------------
+  motor                      torque     speed      bus     kg    verdict
+  ZLLG65ASM250-4096 V2.0     3.30= 55%  88= 55%    ok      3.75  ok
+
+  what one driven wheel must deliver:
+     case                               N.m per driven wheel
+     cruise + accelerate, flat          3.30
+     a 5 deg ramp at cruise (brief.md)  3.80
+     a SQUARE 20 mm step                5.44 to 9.13
+
+  the step band is the load share, which a rocking base moves:
+  30% of the robot on one wheel at the low end, 50% at the high.
+  Against the motor's 6 N.m rated and 18 N.m peak, all of it is
+  comfortable. It matters once the DRIVER is capped to keep the pack
+  inside its C rating - see pack-architecture.py - and then the
+  ceiling is no longer the motor's.
+
+  Pass marks: torque < 60% of rated continuous, speed < 85% of
+  rated, and it must run on the 26 V bus.
+
+------------------------------------------------------------------------------
+  THE DRIVER'S SETTINGS AGAINST IT  -  torque per amp UNMEASURED
+------------------------------------------------------------------------------
+  decisions.py caps each channel at 10.4 A (2014h) and lets it peak
+  at 12.9 A at most for 3.0 s. As torque a motor, the driver's amps
+  taken 10 % low, over the SQUARE 20 mm step's 9.13 N.m:
+     N.m per driver amp         at 10.4 A           at 12.9 A
+     the drawing's 1.000, 0.90    9.36 N.m = 1.03x   11.61 N.m = 1.27x
+     the working   1.270, 1.14   11.89 N.m = 1.30x   14.74 N.m = 1.61x
+  at the drawing's figure the cap holds the step by 1.03x, not the
+  1.30x the working figure gives; the 5 deg ramp's 3.80 N.m keeps
+  2.5x even there. The locked-wheel bench test measures the torque
+  per amp (docs/validation-plan.md).
+
+==============================================================================

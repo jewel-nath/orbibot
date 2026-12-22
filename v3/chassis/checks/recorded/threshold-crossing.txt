@@ -1,0 +1,542 @@
+THE CROSSING
+------------------------------------------------------------------------
+  v3 at 0.75 m/s, decisions.CRUISE_CAP_MS: the commanded cap, not a
+  safe speed. The obstacle is the bevelled cable protector,
+  20 mm high on 40 mm ramps, 26.6 deg, with a 40 mm top, ASSUMED
+  (ADR-0031); a square 20 mm edge is the comparison.
+  the drive tyres R86.5 at X -180; the casters' wheels R50, one
+  40 mm trail behind their pivots at X +215: X +175 forward and
+  X +255 in reverse, so the pairs stand 355 mm apart forward and
+  435 in reverse.
+  the robot 28.65 kg, CG X -36.70, Z 247.7 (params.py); its pitch
+  inertia about the CG 3.39 kg.m2 from the model's parts, 0.24 of
+  it the parts' own, each taken as a block of its box, ASSUMED: a
+  radius of gyration of 344 mm, most of it the mast's.
+  split at the cable window, Z 227: the base 24.99 kg, CG X -42.3,
+  Z 139.3, 0.82 kg.m2 about its own CG; the mast above it 3.66 kg,
+  CG Z 988, 2.38 kg.m2 about the window.
+
+1. THE BODY'S MOTION
+------------------------------------------------------------------------
+  a. WHAT THE GEOMETRY ASKS, at 0.75 m/s held constant. Each pair's
+  wheel centre follows the floor offset by its radius while the
+  other pair stays on the floor, so the body pitches about the other
+  pair's axle. Up a ramp the rate is constant and the acceleration
+  nothing; at a foot, where the path kinks up, the rate jumps at
+  once - an impulse of pitch acceleration; round a crest the path
+  curves down, and the wheel stays on it only while gravity can
+  pull it down that fast.
+
+  way, pair             on top     foot    crest   gravity     edge     edge
+                           deg    rad/s     m/s2      m/s2    rad/s     m/s2
+  forward, casters     3.23 up    1.056     15.7      3.02    2.817     52.1
+  forward, tyres       3.23 down    1.056      9.1      3.64    1.757     14.3
+  reverse, tyres       2.64 down    0.862      9.1      5.13    1.434     14.3
+  reverse, casters     2.64 up    0.862     15.7      3.71    2.299     52.1
+
+  'on top' is the pitch with the pair on the protector's top, H / L;
+  'foot' the rate its foot asks at once, v tan a / L. 'crest' is the
+  downward acceleration the crest asks of the wheel centre where its
+  arc starts, v^2 / (r cos^3 a), and 'gravity' the most gravity alone
+  gives it, the body pitching about the other pair's axle. 'edge' is
+  the same pair for a square edge, met at the angle whose cosine is
+  (r - h) / r. Every crest and every edge asks more than gravity
+  gives, so at 0.75 m/s every pair leaves the protector at its crest
+  and flies.
+
+  b. THE STRIKE. The pitch rate at the foot cannot jump with no
+  force: the strike is what changes the body's momentum. Plastic,
+  the other pair rolling free and pressing only down, the mast free
+  to turn at the window or locked to the base:
+
+    way, pair, event                   normal  asked   base    lag  mass locked  mass  speed
+                                          m/s  rad/s  rad/s  rad/s    kg  rad/s    kg    m/s
+    forward, casters, foot              0.335  1.056  0.961  1.168  16.0  0.263  26.4  0.084 lifts
+    forward, casters, landing past it   0.479  1.350  1.350  1.487  11.3  0.621  20.8  0.000
+    forward, tyres, foot                0.335  1.056  0.859  0.835  15.9  0.424  21.4  0.083
+    forward, tyres, landing past it     0.469  1.321  1.321  1.453  16.8  0.483  24.4  0.000
+    reverse, tyres, foot                0.335  0.862  0.770  0.989  20.6  0.155  27.9  0.108
+    reverse, tyres, landing on far ramp  0.144  0.333  0.326  0.346  16.9  0.160  23.5  0.009
+    reverse, tyres, landing past it     0.455  1.045  1.045  1.150  17.3  0.469  24.4  0.000
+    reverse, casters, foot              0.335  0.862  0.736  0.761   7.3  0.487  14.1  0.038
+    reverse, casters, landing past it   0.500  1.149  1.149  1.265   7.5  0.716  16.7  0.000
+
+  'asked' is the pitch rate the floor asks there at constant speed;
+  'base' what the strike gives the base with the mast free, 'lag'
+  how far the mast's rate falls behind it, 'mass' the effective
+  mass along the strike's normal; 'locked' the same with the mast
+  locked to the base, as one rigid robot. 'speed' is what the
+  strike takes from the robot's once its mast follows. 'lifts': the
+  strike lifts the other pair too, so nothing holds it.
+
+  Each strike is the contact's compression, 4.7 to 13.4 ms at each
+  pair's two ends of stiffness, against the column's 59.7 ms
+  period: over before the mast can follow, so the base takes it
+  nearly alone. At the protector's foot the casters' strike gives
+  the base 0.961 rad/s of the 1.056 asked, so a bounce of more than
+  0.10 of the normal speed would throw the casters off the ramp.
+  Locked to its mast, a robot with a radius of gyration of 344 mm
+  would take only 0.263 rad/s: that is the strike of a contact soft
+  enough to outlast the period, and none here is. The drive's push
+  then carries the casters up the ramp over its own time.
+
+  A square 20 mm edge, each pair's first strike:
+    way, pair              normal  asked   base    lag  mass locked  mass  speed
+                              m/s  rad/s  rad/s  rad/s    kg  rad/s    kg    m/s
+    forward, casters        0.600  2.817  0.951  1.581  24.2  0.156  28.4  0.405 lifts
+    forward, tyres          0.480  1.757  1.146  1.029  16.5  0.624  20.7  0.176
+    reverse, tyres          0.480  1.434  0.997  1.420  23.0  0.029  28.6  0.246 lifts
+    reverse, casters        0.600  2.299  1.361  1.286   9.7  0.871  14.8  0.162
+  a square edge takes 22 to 54 % of the speed at once, so 'the
+  drive holds the speed' does not hold there, and no flight is
+  drawn for it: a square edge is unproven until the built robot is
+  tested (ADR-0031).
+
+  c. THE FLIGHTS over the protector, gravity alone pitching the body
+  back about the other pair's axle:
+
+    way, pair               leaves     lands  most lift      pitch    aloft
+                             at mm     at mm         mm        deg        s
+    forward, casters          17.6     229.5       38.0    6.14 up    0.282
+    forward, tyres             1.3     175.1       30.2    4.88 down    0.232
+    reverse, tyres             1.3      89.6       24.6    3.24 down    0.118
+    reverse, tyres            89.6     143.8       19.5    2.56 down    0.072
+    reverse, casters          17.6     194.7       33.7    4.44 up    0.236
+  s from the protector's near foot along the way of travel; its far
+  foot is at s 120 mm.
+
+  d. AGAINST THE SIM. v3's own sim crossed the same protector
+  (chassis/sim/rear-drive.py, recorded in checks/recorded/sim/) at
+  0.75 / 0.80 m/s; beside it this hand model at the same speeds, the
+  most each way pitched, the sim's in the whole degrees it records:
+
+    over the protector       sim 0.75  hand 0.75   sim 0.80  hand 0.80
+    forward, nose up           10 deg    6.1 deg     11 deg    6.7 deg
+    forward, nose down         10 deg    4.9 deg      6 deg    5.3 deg
+    in reverse, within          3 deg    4.4 deg      3 deg    4.8 deg
+  and up a square step the nose rose 7 / 9 deg in the sim.
+
+  the geometry alone gives 3.23 deg. The flights add the rest under
+  gravity alone, and in reverse stand 1 / 2 deg over the sim's.
+  Forward the sim's drive pushed on, at up to the motors' 18 N.m
+  peak; with the casters off the floor a push of more than 7.03 N.m
+  a motor holds the nose up rather than letting it fall - the free
+  start's tip, m g d = m a h. That is the drive's torque loop, which
+  this model leaves out, and why its forward figures stand under
+  the sim's at the 0.75 / 0.80 m/s it recorded. That holds at those
+  speeds alone: the sim's fall past the crest is an impact's timing,
+  and it swings with speed between and around them.
+
+2. THE COLUMN AT ITS CABLE WINDOW
+------------------------------------------------------------------------
+  the window: a 20 mm round hole in the 40 x 40 x 2 tube's front
+  face, Z 227 to 247, its centre Z 237 (params.COL_WIN_R, ADR-0035).
+  Through its centre a fore-aft moment stresses the front face
+  0.403 MPa per N.m on mast-foot-fixing.py's cut section, 0.273 on the
+  uncut tube; the section yields at 684 N.m nominally. Its fatigue
+  factor at the hole's sides, ASSUMED Heywood's open hole at its
+  width over the face's, 0.5: 2.1, 1.9 to 2.3, on the net section;
+  the bound 3.0, the most that form gives any open hole, 30 to 58 %
+  above that range. Square corners, R2 ASSUMED, would take 2.0 to
+  2.5, 2.25 the best, at the window's lower corners, Z 227.
+  the front face's 6.6 mm cross-bolt holes stand 8.7 mm under the
+  hole's foot and 18.7 mm under its sides' peak, and the spigot's end
+  2.0 mm under its foot: the isolated hole's factor covers neither,
+  which the v3.9 FEA does. The holes are raisers of their own, at
+  Z 215: 0.368 MPa per N.m on their section, carrying 1.014 of the
+  window's moment, factor 2.25, 2.0 to 3.0, ASSUMED. Square on, each
+  at its best factor, they stand at 0.99 of the hole: the column's
+  check is both. An oblique swing, up to 45 deg from the way of
+  travel, ASSUMED, puts +6 % per N.m on the hole's sides at its
+  worst, 19 deg.
+
+  above it the mast, 3.66 kg with its CG at Z 988: the tube from
+  the window up and everything the model puts above the LiDAR band,
+  Z 320; 2.38 kg.m2 about the window. A step in the base's pitch
+  acceleration bends the window 2.78 N.m per rad/s2 about the
+  tyres' axle, 2.87 about the casters'.
+  the column's first mode, column-stiffness.py: 16.76 Hz, a 59.7 ms
+  period, its base held - the higher of its two figures.
+
+  HOW A STRIKE RINGS IT. The strike is over before the mast can
+  follow, so the mast lags by the 'lag' of 1b. Were the base held,
+  the column would then swing by I_h w_n x lag. It is not: the
+  robot's weight holds the base down with at most 40 N.m about the
+  tyres' contact and 59 about the casters', far less than the
+  column's swing, so the base pivots on one pair, then the other,
+  as the column rings. The share of the held swing it reaches,
+  sqrt(I_red / I_h), I_red the inertia the column's spring sees:
+
+                   free   on tyres on casters    on both     held
+    forward       0.466      0.562      0.634      0.942    1.000
+    reverse       0.466      0.562      0.706      0.942    1.000
+  the best estimate lies between the two pivots; the base free
+  and held are the range's ends. The pulse's share, over both
+  ends, is 0.944 to 0.993: the window barely cares how stiff the
+  contact is. The strike is plastic; a rubber tyre's bounce of 0.1
+  to 0.3 of its normal speed, ASSUMED, adds 10 to 30 % to every
+  swing, and the range's low end takes 0.3. Each event rings on at
+  2 % damping, ASSUMED, worth 1.73 full swings at its first by
+  Miner's rule on the curve's slope. A step, where a wheel leaves a
+  crest, swings the mode about its new rest by the step's own moment.
+
+  Each event's moment amplitude at the window at 0.75 m/s, with the
+  base held, pivoting on its pairs, and free; and the stress
+  amplitude at the hole's sides at the stiffer pivot, factor 2.1:
+
+    way, pair, event                        lag    held   pivot   pivot    free     hole
+                                          rad/s     N.m    most   least     N.m      MPa
+    forward, casters, foot                1.168   288.8   183.0   162.3   134.7    155.0
+    forward, casters, landing past it     1.487   369.1   233.9   207.5   172.2    198.1
+    forward, casters, step: leaves            -    23.6    23.6    23.6    23.6     20.0
+    forward, tyres, foot                  0.835   204.9   129.9   115.2    95.6    110.0
+    forward, tyres, landing past it       1.453   355.9   225.6   200.1   166.0    191.1
+    forward, tyres, step: leaves              -    29.5    29.5    29.5    29.5     25.0
+    reverse, tyres, foot                  0.989   241.0   170.1   135.5   112.4    144.0
+    reverse, tyres, landing on far ramp   0.346    84.8    59.8    47.7    39.5     50.7
+    reverse, tyres, landing past it       1.150   281.4   198.6   158.2   131.3    168.2
+    reverse, tyres, step: leaves              -    33.9    33.9    33.9    33.9     28.7
+    reverse, tyres, step: leaves              -    33.9    33.9    33.9    33.9     28.7
+    reverse, casters, foot                0.761   189.6   133.8   106.6    88.4    113.3
+    reverse, casters, landing past it     1.265   315.3   222.4   177.2   147.0    188.4
+    reverse, casters, step: leaves            -    23.6    23.6    23.6    23.6     20.0
+  the moments at the pin, the hole's foot, where its whole width is
+  taken, a bound, as mast-foot-fixing takes it: at its centre, 10 mm
+  up, the ringing's is 0.988 of them.
+
+  the largest at the stiffer pivot, 233.9 N.m, is 0.47 of the 501.1 N.m
+  the restrained shove puts there and 0.34 of what yields the
+  section through the hole; at its sides, factor 2.1, 0.72x their
+  yield.
+  At the range's low end the largest swing, 304.1 N.m, takes the
+  hole's sides to 1.08x their yield: there they yield, and the curve
+  below, which is elastic, says only how far short they fall.
+  at each pair's soft end the largest is 229.6 N.m, 1.8 % less.
+
+  THE FATIGUE CHECK. The Aluminum Design Manual's category A curve,
+  S_r = 665 N^(-1/6.85) MPa, ASSUMED; ranges, no mean-stress
+  correction, the ringing fully reversed; its 70 MPa limit at
+  5 x 10^6 cycles, 70.0 MPa on the curve, not taken. Yahr's
+  6061-T6 curve, S_a = 14479 / sqrt(N) + 96.5 MPa halved, as the
+  sensitivity.
+  The assumed life: 20 crossings each way a day for 3650 days, 146000
+  crossings, each taken the worse way; and 10 times that, 1460000.
+
+  the best estimate is a band: the base pivoting on one pair or the
+  other, factor 2.1, square on, plastic. The range's low end: the
+  stiffer pivot, factor 2.3, a bounce of 0.3 and the worst heading;
+  its high end: the base free, factor 1.9, square on, plastic.
+
+    the protector, 0.75 m/s            range  cycles allowed  margin     x10       life   Yahr
+                                         MPa a cross     MPa                  crossings       
+    round hole, stiffer pivot          337.2   10.40    83.3  0.247x  0.176x         10  0.31x
+    round hole, softer pivot           299.0   10.40    83.3  0.278x  0.199x         23  0.35x
+    cross-bolt holes, stiffer pivot    334.6   10.40    83.3  0.249x  0.178x         11  0.31x
+    cross-bolt holes, softer pivot     296.8   10.40    83.3  0.281x  0.200x         24  0.35x
+    drawn, the range's low end         644.5   10.40    83.3  0.129x  0.092x        < 1  0.16x
+    drawn, the range's high end        224.5   10.40    83.3  0.371x  0.265x        164  0.47x
+    drawn, held, factor 3.0, bound     760.0   10.40    83.3  0.110x  0.078x        < 1  0.14x
+    square corners, stiffer pivot      361.2   10.40    83.3  0.230x  0.165x          6  0.29x
+    square corners, softer pivot       320.4   10.40    83.3  0.260x  0.186x         14  0.33x
+    uncut tube, stiffer pivot          110.0   10.40    83.3  0.757x  0.541x      21626  0.95x
+    uncut tube, softer pivot            97.6   10.40    83.3  0.853x  0.610x      49191  1.07x
+    uncut tube, the low end            202.3   10.40    83.3  0.412x  0.294x        334  0.52x
+    uncut tube, the high end            81.0   10.40    83.3  1.028x  0.735x     176686  1.30x
+  'range' is a crossing's equivalent stress range, its worse way;
+  'allowed' the curve's range at the assumed life's cycles; the
+  margins the ratio, at that life and at ten times it, and on
+  Yahr's curve at the life. 'drawn' is the column as drawn, its
+  hole and the holes under it, at the worse of them. Square corners
+  are the comparison: the model draws the round hole.
+
+  -> the drawn column at 0.75 m/s, its round hole and the cross-bolt
+     holes under it: the best estimate 0.25 to 0.28x, the range 0.13
+     to 0.37x, 0.47x on Yahr's curve at its high end; worse forward, at
+     the round hole: SHORT of the assumed life.
+     Known thresholds are crossed slowly:
+     decisions.SLOW_KNOWN_THRESHOLDS = True (ADR-0035).
+     square corners would give 0.23 to 0.26x; the uncut tube, the
+     best estimate 0.76 to 0.85x, the range 0.41 to 1.03x.
+
+  THE SPEED THE ARITHMETIC GIVES, the drawn column meeting the
+  assumed life: 0.22 to 0.25 m/s on the best estimate, 0.12 to 0.33
+  over the range; checked there at 1.000x. It is arithmetic on
+  assumptions, not a limit: the software phase sets the crossing
+  speed from the crossing test and the v3.9 FEA.
+
+3. THE STRIKE OF REVERSING OVER A STEP, ON THE DROPOUTS
+------------------------------------------------------------------------
+  reversing at 0.75 m/s each drive tyre meets the step first. Its
+  force acts from the contact through the axle, in the tyre's centre
+  plane, 58 mm from the dropout's mid-plane (params.BRK_ARM); its
+  peak, the contact's spring at its deepest, is the normal speed
+  x sqrt(k m), m the effective mass behind the struck wheel and k
+  everything in series under it. The bare structure behind each
+  tyre: the cross-bar's arm 837 N/mm at the tyre, the dropout plate
+  1181, 490 in series. The tyre, Shore A 65 +-5 on the motor's
+  drawing and no stiffness, ASSUMED 400 to 600 N/mm on a hard edge
+  at 1 to 3 kN, halved by a rubber or PVC protector: 142 to 270
+  N/mm a tyre all
+  in, the soft end a 400 N/mm tyre on a soft protector, the stiff
+  a 600 N/mm tyre on a hard sill. Even a rigid tyre on a rigid
+  edge meets the structure's 490. The mass: the mast free, the
+  best estimate, or locked to the base, the bound. Both tyres meet
+  a square-on step together, sharing it; one meets an oblique step
+  alone, with the pair's mass behind it, which bounds it.
+
+    obstacle way, event                normal angle  free locked  alone  alone shared locked
+                                          m/s   deg    kg     kg    142    270    270    270
+    bevel forward, foot                 0.335  26.6  15.9   21.4    504    694    491    806
+    bevel forward, landing past it      0.469   0.0  16.8   24.4    725    999    706   1203
+    bevel reverse, foot                 0.335  26.6  20.6   27.9    574    791    559    920
+    bevel reverse, landing on far ramp  0.144   6.4  16.9   23.5    223    308    218    363
+    bevel reverse, landing past it      0.455   0.0  17.3   24.4    713    982    695   1167
+    square forward, edge                0.480  39.8  16.5   20.7    733   1011    715   1133
+    square reverse, edge                0.480  39.8  23.0   28.6    866   1194    844   1333
+  the forces in N, each at the stiffness under it, N/mm; 'angle' is
+  the force's from vertical. The motor's drawing rates the pair for
+  150 kg (vendor_specs.MOTOR_MAX_LOAD_KG_PAIR), 736 N a motor; it
+  says nothing of a strike, nor whether that load is static or
+  rolling.
+
+  the reverse strike at the protector's foot, one tyre alone at
+  270 N/mm: 791 N, 26.6 deg from vertical, 1.07x that rating. The
+  hardest on a tyre over the protector is the forward landing past it,
+  999 N, 1.36x; 1203 N with the mast locked, 1.64x.
+
+  WHAT IT DOES, against 6061-T6's 276 MPa yield at 1.0x, or an M6's
+  proof. No ADR names a target for this load, so 1.0x is taken here;
+  the margins with one tyre alone at 270 N/mm, the mast free, and
+  the hardest again with it locked:
+
+                                     reverse foot reverse landing forward landing the same, locked
+    dropout plate, out of plane             4.84x           3.49x           3.43x          2.85x
+      the same at the slot                  4.35x           3.13x           3.08x          2.56x
+    dropout plate, in its plane           299.65x               -               -              -
+    tabs bearing across Y                  96.87x               -               -              -
+    axle flats bearing in the slot         49.55x               -               -              -
+    tabs bearing along X                   56.18x               -               -              -
+    tabs in the joint's couple             37.13x          26.74x          26.31x         21.83x
+    tie bracket's upright leg               5.57x           4.01x           3.95x          3.27x
+    tie bolts, tension on proof            13.07x           9.41x           9.26x          7.68x
+    cross-bar at the stem's edge            3.06x           2.25x           2.21x          1.84x
+  the leg's row is spine-loads' joint_couple on the 40 x 40 x 6
+  angle (params.TIE_T), at its heel. It bounds the leg's root, at
+  0.70 and 0.91 of it each way round, and its bolt line, spot-faced
+  under the heads to 5 mm (params.TIE_SEAT_T), at 0.76, as
+  spine-loads takes them.
+
+  the weakest is the cross-bar at the stem's edge: 2.21x in the
+  hardest strike, 1.84x with the mast locked, 2.21 to 3.05x over the
+  tyre's range. Even a rigid tyre on a rigid edge, the structure's
+  490 N/mm alone, leaves it 1.64x, 1.36x locked: the landings'
+  strikes PASS at 1.0x, on the bare bar.
+
+  THE AXLE IN ITS SLOT. The slot runs up and down, so a strike's
+  upward part is held only by the clamp's friction unless the axle
+  sits at the slot's end. At mu 0.2 on both faces and a nut factor
+  of 0.2, ASSUMED, on the M16 nut:
+    the reverse foot      707 N up:  1.8 kN of preload,   6 N.m
+    the hardest           999 N up:  2.5 kN of preload,   8 N.m
+    the same, locked     1203 N up:  3.0 kN of preload,  10 N.m
+  no filed document gives the nut's torque or the shaft's grade.
+
+  WHAT THE 120 mm WIDTH BUYS. The plate's out-of-plane section and
+  its two tabs' spacing grow with its width; the tab joint's couple,
+  the tie bracket and the cross-bar do not, so it buys the plate and
+  nothing past it. At 270 N/mm, the mast locked, the bound:
+
+    width         plate, foot   plate, hardest    slot, hardest     tabs Y, foot
+    80 mm               2.77x            1.90x            1.61x           55.50x
+    100 mm              3.47x            2.37x            2.08x           69.37x
+    120 mm              4.16x            2.85x            2.56x           83.25x
+  'foot' is the reverse strike at the protector's foot, 'hardest'
+  the forward landing.
+
+  REPEATED STRIKES ON THE BARE BAR. Each crossing strikes each tyre
+  at the foot and again where it lands: each one push, its range its
+  peak, on the category A curve, no stress raiser, the mast free;
+  the curve allows a 99.8 MPa range at the assumed life's 438000
+  strikes, 3 a crossing:
+
+    the bare bar, worse way         largest MPa         life    speed m/s
+    shared, 142 N/mm                         64    8773500         0.75
+    shared, 270 N/mm                         88     975205         0.75
+    alone, 142 N/mm                          91     816855         0.75
+    alone, 270 N/mm                         125      90796         0.67
+    alone, 270 N/mm, locked                 150      25558            -
+  against the assumed 146000. UNSETTLED: the bar is taken alone, as
+  spine-loads.py takes it, with deck 1 bolted over it carrying none,
+  and its holes left out. Deck 1's share, which the v3.9 FEA finds,
+  decides it: a share stiffens the arm and so raises the force with
+  sqrt(k), and lowers the bar's stress more.
+
+4. FORWARD, THE CASTERS' STRIKE
+------------------------------------------------------------------------
+  caster-dropout-fixing.py: one M12 through deck 1, on a 50 mm boss
+  that tips about its edge; climbing a step slowly the bolt sees
+  393.3 N, 0.80 % of its 48894 N proof. A strike's up force acts one
+  trail off the stem and its push at the wheel's centre, below the
+  mount: (up x 15 + push x 80) / 25, that study's arithmetic.
+  The caster all in, its wheel, the protector and its mount on bare
+  6 mm deck 1, ASSUMED 150 to 400 N/mm; one caster alone, the mast
+  free, and the stiff end again with it locked, the bound:
+
+    forward, one caster        normal       up       up       up     bolt  proof   rating
+                                  m/s      150      400   locked        N      %         
+    protector, foot             0.335      465      759      975     1670   3.4% 0.39-0.64x
+    protector, landing past it  0.479      623     1017     1382      610   1.2% 0.53-0.86x
+    square edge                 0.600      686     1120     1214     5449  11.1% 0.58-0.95x
+  the up forces in N, at the stiffness under each, N/mm; 'rating'
+  is the up force over the filed 120 kg at each end of the
+  stiffness, the bolt at the stiff end. Over the protector the best
+  estimate is 0.39 to 0.86x, up to 1.17x with the mast locked, and
+  the catalogue row's 80 kg would raise each 1.5x. The bolt stays
+  far from its proof. The rating says nothing of a strike, so
+  whether the caster's fork, axle and race take one is the seller's
+  to answer, with the stem question.
+
+5. THE DECISION FOR THE COLUMN, AND WHAT EACH ALTERNATIVE BUYS
+------------------------------------------------------------------------
+  ADR-0035 drew the cable window as a round hole and asks the
+  software phase to cross known thresholds slowly. Each alternative
+  here is on the model above at 0.75 m/s, over every raiser it keeps.
+  The upper cross-bolt holes, 6.6 mm in the front and rear faces at
+  Z 215 and in the sides at Z 207, are in every one and carry 1.014
+  and 1.023 of the window's moment, below it on the ringing's lever.
+  The tube alone is taken to carry it there: the spigot inside picks
+  up its share only gradually below the upper row. Their factor
+  2.25, 2.0 to 3.0, ASSUMED. The stress per N.m of the moment at
+  each raiser's own height, square on and at the worst heading,
+  before each factor:
+
+                              of the     2 mm wall     3 mm wall
+                              moment square  worst square  worst MPa
+    round hole                 1.000  0.403  0.427  0.293  0.309
+    square corners             1.000  0.403  0.427  0.293  0.309
+    side hole                  1.000  0.139  0.383  0.100  0.278
+    front/rear holes, Z 215    1.014  0.368  0.409  0.267  0.297
+    side holes, Z 207          1.023  0.179  0.387  0.129  0.280
+    plain tube, Z 215          1.014  0.273  0.386  0.196  0.277
+  so square on, each at its best factor, the front and rear holes
+  stand at 0.99 of the drawn hole: once the hole is turned or gone,
+  they decide how far the column gets.
+
+  the 40 x 40 x 3 tube, the same outside, so the 52 mm mast
+  cover still fits: its first mode 19.42 Hz, not 16.76,
+  which raises the strike's moment with I_h w_n, and 2.46 kg.m2
+  about the window; +0.35 kg, the CG to Z 252.1 and its lead over
+  the axle 143.3 to 143.7 mm: the build would have to be re-run. Its
+  spigot shrinks to 33.6 mm, and the M6 x 12 cross bolts would
+  engage 8.8 mm, under the 9.0 mm that 1.5 d asks, so the plug's
+  taps and bolts change too. Its cross bolts bearing in the thicker
+  wall:
+    fore-aft   6.0x design, 1.88x shove
+    sideways   6.1x design, 1.90x shove
+  no window: a 20 mm bore down the plug's spigot, ASSUMED, the
+  cables then through deck 1 and the T-spine's pad or out of the
+  flange, which no study has placed. The spigot at the flange, over
+  every heading:
+    as drawn      8.6x design, 2.70x shove
+    the 3 mm's    7.3x design, 2.27x shove
+    bored         8.1x design, 2.54x shove
+
+  THE DRAWN COLUMN, THEN EACH ALTERNATIVE: margins on stress at the
+  assumed life, the best estimate's band and in brackets the range;
+  the speed in m/s the arithmetic gives for the life, not a limit;
+  the weakest static section against the plug's 3.0x design and
+  1.0x shove targets:
+
+               worst, square on         at 0.75 m/s              arithmetic speed         static, design / shove
+    as drawn   round hole               0.25-0.28x (0.13-0.37)    0.22-0.25 (0.12-0.33)     3.6x / 1.12x, window
+    square     square corners           0.23-0.26x (0.13-0.35)    0.21-0.23 (0.12-0.32)     3.6x / 1.12x, window
+    side hole  front/rear holes, Z 215  0.25-0.28x (0.13-0.38)    0.22-0.25 (0.12-0.34)     3.6x / 1.12x, window
+    no window  front/rear holes, Z 215  0.25-0.28x (0.13-0.38)    0.22-0.25 (0.12-0.34)     3.7x / 1.15x, side holes
+    3 mm       round hole               0.29-0.33x (0.15-0.43)    0.26-0.29 (0.14-0.39)     5.0x / 1.55x, window
+    3 mm, side front/rear holes, Z 215  0.29-0.33x (0.15-0.45)    0.26-0.30 (0.14-0.40)     5.0x / 1.55x, window
+
+    as drawn   the round hole in the front face, known thresholds crossed slowly (ADR-0035); its low end at the front/rear holes, Z 215
+    square     square corners, R2, in the hole's place; its low end at the front/rear holes, Z 215
+    side hole  the round hole turned into a side face; its low end at the front/rear holes, Z 215
+    no window  no window: the cables down a bore through the plug; its low end at the front/rear holes, Z 215
+    3 mm       a 40 x 40 x 3 tube, the round hole in front; its low end at the front/rear holes, Z 215
+    3 mm, side a 40 x 40 x 3 tube, the round hole in a side face; its low end at the front/rear holes, Z 215
+
+  each on stress against the drawn column, the holes' factor at
+  2.25:
+    square     -7 %
+    side hole  +1 %
+    no window  +1 %
+    3 mm       +17 %
+    3 mm, side +18 %
+
+  THE HOLES' FACTOR, the one assumption that decides how a turned
+  hole or no window compares: the best estimate's band at 0.75 m/s
+  as it swings, and with the holes read instead as a bolted joint's
+  detail, on the ADM's category B on the gross section, S_r = 896
+  N^(-1/4.84) MPa, ASSUMED from memory of the manual:
+
+                factor 1.50  factor 2.00  factor 2.25  factor 3.00     B, gross
+    as drawn     0.25-0.28x   0.25-0.28x   0.25-0.28x   0.19-0.21x   0.25-0.28x
+    side hole    0.37-0.42x   0.28-0.32x   0.25-0.28x   0.19-0.21x   0.42-0.48x
+    no window    0.37-0.42x   0.28-0.32x   0.25-0.28x   0.19-0.21x   0.42-0.48x
+    3 mm         0.29-0.33x   0.29-0.33x   0.29-0.33x   0.22-0.25x   0.29-0.33x
+    3 mm, side   0.44-0.49x   0.33-0.37x   0.29-0.33x   0.22-0.25x   0.50-0.56x
+  at 1.5 to 2.0 no window reaches 0.28 to 0.42x, and 0.42 to 0.48x on
+  category B; at 3.0 it falls to 0.19 to 0.21x. Even with no raiser
+  at all - no window and no holes, which the plug's cross bolts rule
+  out - the plain 2 mm tube stands at 0.76 to 0.85x and a plain 3 mm
+  tube at 0.89 to 1.01x: no change to the column a build can make
+  meets the life at 0.75 m/s, which only a slower crossing does.
+
+  THE ASSUMED LIFE, the speed the arithmetic gives for it on the
+  best estimate:
+
+                  14600 crossings             146000            1460000
+    as drawn        0.31-0.35 m/s      0.22-0.25 m/s      0.16-0.18 m/s
+    square          0.29-0.33 m/s      0.21-0.23 m/s      0.15-0.17 m/s
+    side hole       0.31-0.35 m/s      0.22-0.25 m/s      0.16-0.18 m/s
+    no window       0.31-0.35 m/s      0.22-0.25 m/s      0.16-0.18 m/s
+    3 mm            0.36-0.41 m/s      0.26-0.29 m/s      0.19-0.21 m/s
+    3 mm, side      0.37-0.41 m/s      0.26-0.30 m/s      0.19-0.21 m/s
+
+  UNPLANNED CROSSINGS AT 0.75 m/s, on the best estimate: how many
+  alone would use up the whole assumed life by Miner's rule, on the
+  ADM's category A, with the cycles it is read at, and on Yahr's
+  6061-T6 curve; and the share of the life each crossing takes on
+  each:
+
+                          ADM A          read at             Yahr          each takes, %
+                      crossings           cycles        crossings           ADM A / Yahr
+    as drawn       10.1 to 22.9       105 to 239       302 to 446    4.4-9.9 / 0.22-0.33
+    square          6.3 to 14.3        65 to 149       244 to 356   7.0-15.9 / 0.28-0.41
+    side hole      10.6 to 24.2       111 to 251       310 to 458    4.1-9.4 / 0.22-0.32
+    no window      10.6 to 24.2       111 to 251       310 to 458    4.1-9.4 / 0.22-0.32
+    3 mm           29.2 to 66.5       304 to 691       503 to 766    1.5-3.4 / 0.13-0.20
+    3 mm, side     30.8 to 70.1       320 to 729       516 to 788    1.4-3.2 / 0.13-0.19
+  for the drawn column the ADM's design curve is read at 105 to 239
+  cycles, far below the cycles its tests cover; Yahr's curve reaches
+  low cycles. The two differ 19 to 30-fold there, so either gives
+  an order, not a life: each crossing of a threshold the robot does
+  not know of, at the cap, is a real cost to the column, whichever
+  alternative is built.
+
+WHAT THIS DOES NOT COVER
+------------------------------------------------------------------------
+  - the drive's torque loop. The speed loop pushes harder as a strike
+    slows the robot, which lifts the nose further than gravity alone
+    allows (section 1d) and adds its own step at the window.
+  - bounce beyond the range taken, the tyres' and casters' give beyond
+    one contact stiffness, the casters swivelling, and the wheels
+    hopping as the column rings: the ring's share between a free and a
+    pivoting base stands for them.
+  - the column's modes past the first, and the joint's give at the plug,
+    which lowers the first.
+  - the round hole's and the cross-bolt holes' real stress
+    concentrations, with the spigot's end under them; the spigot's share
+    of the moment at the holes; the plates' load sharing, the tabs' fit,
+    the bolts' slip and prying, and every hole in the dropout and the
+    cross-bar: the v3.9 FEA's.
+  - any test. The contact stiffness, the bounce, the damping, the stress
+    concentrations, the fatigue curves' constants, the swing's heading
+    and the life are all ASSUMED, and nothing has been built.

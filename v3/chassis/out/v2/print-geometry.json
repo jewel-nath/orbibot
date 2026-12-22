@@ -1,0 +1,7068 @@
+{
+ "_source": "build-layout-v2.py",
+ "_built": "2026-10-07",
+ "_inputs": {
+  "build/v2/frozen/params.py": "21a1d689a70f",
+  "build/v2/frozen/part_mass.py": "be41d75070a5",
+  "build/v2/frozen/decisions.py": "aceafcb351c3",
+  "build/build-layout-v2.py": "2bf712a89f36",
+  "build/v2/__init__.py": "b3a463bd62a3",
+  "build/v2/base_shell.py": "9d3adeeb78e4",
+  "build/v2/bumper.py": "0ec72213700f",
+  "build/v2/casters.py": "ee5437e07ad8",
+  "build/v2/decks.py": "c410cecf2658",
+  "build/v2/drive.py": "30648652c40d",
+  "build/v2/dxf.py": "7ab5e3f422b6",
+  "build/v2/fixings.py": "877b2397341b",
+  "build/v2/flat.py": "726ba88f84c4",
+  "build/v2/head.py": "9949d8141331",
+  "build/v2/hold_downs.py": "5ec4dee907d6",
+  "build/v2/mast.py": "db5063c1655f",
+  "build/v2/mast_foot.py": "07bf342a6f68",
+  "build/v2/palette.py": "d7615cc3b491",
+  "build/v2/payload.py": "cf5429112c3f",
+  "build/v2/sensors.py": "6794b1c01602",
+  "build/v2/shapes.py": "ab19897b6f39",
+  "build/v2/tilt_fork.py": "3177531cddfe",
+  "build/v2/tool_paths.py": "5a427012e610"
+ },
+ "_note": "typed_kg is the literal a part carries beside the mass rule in part_mass.py. It is inert - kept so the two can be compared.",
+ "families": {
+  "drive": [
+   "Tyre_L",
+   "MotorCan_L",
+   "Axle_L",
+   "Dropout_L",
+   "Tyre_R",
+   "MotorCan_R",
+   "Axle_R",
+   "Dropout_R",
+   "Spine",
+   "TieBracket_L",
+   "TieBracket_R"
+  ],
+  "casters": [
+   "CasterWheel_FL",
+   "CasterSwivel_FL",
+   "CasterWheel_FR",
+   "CasterSwivel_FR",
+   "CasterWheel_RL",
+   "CasterSwivel_RL",
+   "CasterWheel_RR",
+   "CasterSwivel_RR"
+  ],
+  "decks": [
+   "Deck1",
+   "Deck2"
+  ],
+  "payload": [
+   "Battery_8S",
+   "Driver_ZLAC8015D",
+   "Driver_Terminals",
+   "MiniPC_SER5Pro",
+   "ControlShelf",
+   "PowerBlock"
+  ],
+  "hold_downs": [
+   "Battery_Tray",
+   "PackPads",
+   "PackBars",
+   "PackPosts",
+   "DriverBracket",
+   "PowerTray",
+   "PowerSpacers",
+   "MiniPCTray",
+   "MiniPCSpacers",
+   "MiniPCFrame",
+   "MiniPCPads",
+   "ShelfPlate"
+  ],
+  "mast_foot": [
+   "ColumnBasePlug",
+   "MastShroud",
+   "ShroudSleeves",
+   "ShroudInserts"
+  ],
+  "sensors": [
+   "LidarPedestal",
+   "LidarAdapter",
+   "Lidar_A1M8",
+   "ToF_F",
+   "ToF_B",
+   "LidarSleeves",
+   "Cliff_L",
+   "Cliff_R",
+   "D435Bracket",
+   "D435Tongue",
+   "DepthCam_D435",
+   "D435Sleeves"
+  ],
+  "bumper": [
+   "Bumper"
+  ],
+  "base_shell": [
+   "BaseSkirt_FL",
+   "BaseSkirt_L",
+   "BaseSkirt_BL",
+   "BaseSkirt_B",
+   "BaseSkirt_BR",
+   "BaseSkirt_R",
+   "BaseSkirt_FR",
+   "BaseSkirt_F",
+   "SkirtSleeves",
+   "BaseLid_FL",
+   "BaseLid_L",
+   "BaseLid_BL",
+   "BaseLid_B",
+   "BaseLid_BR",
+   "BaseLid_R",
+   "BaseLid_FR",
+   "BaseLid_F",
+   "LidSleeves"
+  ],
+  "mast": [
+   "Column",
+   "MastCover_1",
+   "MastChannel_1",
+   "MastCover_2",
+   "MastChannel_2",
+   "MastCover_3",
+   "MastChannel_3",
+   "MastRivnuts"
+  ],
+  "head": [
+   "HeadShell",
+   "Display_7in",
+   "HeadSpeaker",
+   "HeadCamera",
+   "TiltServo"
+  ],
+  "tilt_fork": [
+   "ColumnTopPlug",
+   "TiltFork",
+   "ForkSleeves"
+  ],
+  "fixings": [
+   "MastBolt_1",
+   "MastBolt_2",
+   "MastBolt_3",
+   "MastBolt_4",
+   "DeckBolt_1",
+   "DeckBolt_2",
+   "DeckBolt_3",
+   "DeckBolt_4",
+   "EarBolt_1",
+   "EarBolt_2",
+   "EarBolt_3",
+   "EarBolt_4",
+   "EarBolt_5",
+   "EarBolt_6",
+   "EarBolt_7",
+   "EarBolt_8",
+   "EarBolt_9",
+   "EarBolt_10",
+   "EarBolt_11",
+   "EarBolt_12",
+   "SkirtBolt_FL1",
+   "SkirtBolt_FL2",
+   "SkirtBolt_FL3",
+   "SkirtBolt_L1",
+   "SkirtBolt_BL1",
+   "SkirtBolt_BL2",
+   "SkirtBolt_BL3",
+   "SkirtBolt_B1",
+   "SkirtBolt_B2",
+   "SkirtBolt_B3",
+   "SkirtBolt_BR1",
+   "SkirtBolt_BR2",
+   "SkirtBolt_BR3",
+   "SkirtBolt_R1",
+   "SkirtBolt_FR1",
+   "SkirtBolt_FR2",
+   "SkirtBolt_FR3",
+   "SkirtBolt_F1",
+   "SkirtBolt_F2",
+   "LidBolt_FL1",
+   "LidBolt_FL2",
+   "LidBolt_FL3",
+   "LidBolt_FL4",
+   "LidBolt_L1",
+   "LidBolt_L2",
+   "LidBolt_L3",
+   "LidBolt_BL1",
+   "LidBolt_BL2",
+   "LidBolt_BL3",
+   "LidBolt_BL4",
+   "LidBolt_B1",
+   "LidBolt_B2",
+   "LidBolt_B3",
+   "LidBolt_B4",
+   "LidBolt_BR1",
+   "LidBolt_BR2",
+   "LidBolt_BR3",
+   "LidBolt_BR4",
+   "LidBolt_R1",
+   "LidBolt_R2",
+   "LidBolt_R3",
+   "LidBolt_FR1",
+   "LidBolt_FR2",
+   "LidBolt_FR3",
+   "LidBolt_FR4",
+   "LidBolt_F1",
+   "LidBolt_F2",
+   "LidarBolt_1",
+   "LidarBolt_2",
+   "LidarBolt_3",
+   "LidarBolt_4",
+   "PedestalBolt_1",
+   "PedestalBolt_2",
+   "D435Bolt_1",
+   "D435Bolt_2",
+   "D435Pivot_L",
+   "D435Pivot_R",
+   "CoverScrew_1",
+   "CoverScrew_2",
+   "CoverScrew_3",
+   "CoverScrew_4",
+   "CoverScrew_5",
+   "CoverScrew_6",
+   "DriverBolt_1",
+   "DriverBolt_2",
+   "DriverBolt_3",
+   "DriverFootBolt_1",
+   "DriverFootBolt_2",
+   "PackBolt_1",
+   "PackBolt_2",
+   "PackBolt_3",
+   "PackBolt_4",
+   "PowerTrayBolt_1",
+   "PowerTrayBolt_2",
+   "PowerTrayBolt_3",
+   "PowerTrayBolt_4",
+   "ShelfBolt_1",
+   "ShelfBolt_2",
+   "ShelfBolt_3",
+   "ShelfBolt_4",
+   "ShroudBolt_1",
+   "ShroudBolt_2",
+   "ShroudBolt_3",
+   "ShroudBolt_4",
+   "Deck2Screw_1",
+   "Deck2Screw_2",
+   "Deck2Screw_3",
+   "Deck2Screw_4",
+   "TieBolt_1",
+   "TieBolt_2",
+   "TieBolt_3",
+   "TieBolt_4",
+   "PlugCrossBolt_1",
+   "PlugCrossBolt_2",
+   "PlugCrossBolt_3",
+   "PlugCrossBolt_4",
+   "PlugCrossBolt_5",
+   "PlugCrossBolt_6",
+   "PlugCrossBolt_7",
+   "PlugCrossBolt_8",
+   "PlugCrossBolt_9",
+   "PlugCrossBolt_10",
+   "PlugCrossBolt_11",
+   "PlugCrossBolt_12",
+   "PlugCrossBolt_13",
+   "PlugCrossBolt_14",
+   "PlugCrossBolt_15",
+   "PlugCrossBolt_16",
+   "ForkCrossBolt_1",
+   "ForkCrossBolt_2",
+   "ForkCrossBolt_3",
+   "ForkCrossBolt_4",
+   "ForkCrossBolt_5",
+   "ForkCrossBolt_6",
+   "ForkCrossBolt_7",
+   "ForkCrossBolt_8",
+   "ForkBolt_1",
+   "ForkBolt_2",
+   "ForkBolt_3",
+   "ForkBolt_4",
+   "D435Screw_1",
+   "AxleSpacer_L",
+   "AxleNut_L",
+   "AxleSpacer_R",
+   "AxleNut_R"
+  ]
+ },
+ "assembly": [
+  [
+   "drive",
+   "each motor's axle into its dropout's slot and its nut tightened, then each tie bracket onto its dropout over the nut"
+  ],
+  [
+   "deck",
+   "the spine over the dropouts' tabs, and deck 1 through it onto the tie brackets and the spine's ears"
+  ],
+  [
+   "casters",
+   "the four casters up to deck 1"
+  ],
+  [
+   "mast",
+   "the base plug onto deck 1 and the spine, and the column, its rivnuts set, onto the plug"
+  ],
+  [
+   "shroud",
+   "the mast shroud down over the column onto the base plug's flange, each foot screwed through its sleeve into the flange's thread (ADR-0027)"
+  ],
+  [
+   "skirt",
+   "the eight skirt panels down onto deck 1's edge, each bolted through its foot into the deck's own thread, and each lid bolt's nut and washer slid into its block under the seat"
+  ],
+  [
+   "pedestal",
+   "the LiDAR's pedestal onto deck 1, its foot bolted into the deck's own thread behind the bumper's slide room, and the LiDAR bolts' nuts slid into its flange's blocks"
+  ],
+  [
+   "driver",
+   "the driver's upright onto deck 1, its foot screwed into the deck's thread, and the driver bolted to it by its own flange (ADR-0026)"
+  ],
+  [
+   "payload",
+   "the pack into its tray under its bars, each screwed down through a post; the power block's tray onto its spacers; and the PC's tray, the PC in its frame and the shelf plate over it, screwed down through all of them into deck 1"
+  ],
+  [
+   "lid",
+   "the eight lid plates onto the skirt's seat, the corner plates before the face plates that cover their keys, each bolted through its sleeves to the nut in its block under the seat"
+  ],
+  [
+   "lidar",
+   "the LiDAR, screwed to its adapter on the bench, onto BaseLid_F, bolted down through it into the pedestal's flange (ADR-0024)"
+  ],
+  [
+   "deck2",
+   "deck 2 down over the column into the lid's opening, onto the shroud, screwed into the inserts in its top corners"
+  ],
+  [
+   "slide",
+   "the mast cover's three segments slid down over the column's top, loose, to stand on deck 2 below the top plug's bolts (ADR-0025)"
+  ],
+  [
+   "fork",
+   "the top plug into the column, and the fork onto the plug"
+  ],
+  [
+   "cover",
+   "each segment slid up to its place, the top one first, and screwed through its channel piece into the column's rivnuts"
+  ],
+  [
+   "camera",
+   "the D435's bracket onto the top segment's face, bolted through its sleeves into the top plug; the camera, screwed to its tongue on the bench, pitched and locked by the pivot screws"
+  ]
+ ],
+ "joints": [
+  {
+   "name": "MastBolt",
+   "kind": "nut",
+   "size": "M6",
+   "cls": "clamped",
+   "parts": [
+    [
+     "ColumnBasePlug",
+     "clear"
+    ],
+    [
+     "Deck1",
+     "clear"
+    ],
+    [
+     "Spine",
+     "clear"
+    ]
+   ],
+   "at": [
+    [
+     45.0,
+     45.0,
+     146.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     45.0,
+     -45.0,
+     146.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -45.0,
+     45.0,
+     146.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -45.0,
+     -45.0,
+     146.0,
+     0,
+     0,
+     -1
+    ]
+   ],
+   "grip": 22.0,
+   "engage": 0.0,
+   "washers": true,
+   "step": "mast",
+   "head_tool": "5 mm hex key, from above",
+   "nut_tool": "10 mm socket, from below",
+   "drawn": true,
+   "head": "socket",
+   "washer": null,
+   "turns": null,
+   "study": "mast-foot-fixing",
+   "off": [],
+   "count": 4
+  },
+  {
+   "name": "DeckBolt",
+   "kind": "nut",
+   "size": "M6",
+   "cls": "clamped",
+   "parts": [
+    [
+     "Deck1",
+     "clear"
+    ],
+    [
+     "Spine",
+     "clear"
+    ],
+    [
+     "TieBracket_",
+     "clear"
+    ]
+   ],
+   "at": [
+    [
+     48.0,
+     110.0,
+     136.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     48.0,
+     -110.0,
+     136.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -48.0,
+     110.0,
+     136.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -48.0,
+     -110.0,
+     136.0,
+     0,
+     0,
+     -1
+    ]
+   ],
+   "grip": 17.0,
+   "engage": 0.0,
+   "washers": true,
+   "step": "deck",
+   "head_tool": "5 mm hex key, from above",
+   "nut_tool": "10 mm socket, from below",
+   "drawn": true,
+   "head": "socket",
+   "washer": null,
+   "turns": null,
+   "study": "fea-base-v2",
+   "off": [],
+   "count": 4
+  },
+  {
+   "name": "EarBolt",
+   "kind": "nut",
+   "size": "M6",
+   "cls": "clamped",
+   "parts": [
+    [
+     "Deck1",
+     "clear"
+    ],
+    [
+     "Spine",
+     "clear"
+    ]
+   ],
+   "at": [
+    [
+     115.0,
+     75.0,
+     136.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     115.0,
+     105.0,
+     136.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     115.0,
+     135.0,
+     136.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     115.0,
+     -75.0,
+     136.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     115.0,
+     -105.0,
+     136.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     115.0,
+     -135.0,
+     136.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -115.0,
+     75.0,
+     136.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -115.0,
+     105.0,
+     136.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -115.0,
+     135.0,
+     136.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -115.0,
+     -75.0,
+     136.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -115.0,
+     -105.0,
+     136.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -115.0,
+     -135.0,
+     136.0,
+     0,
+     0,
+     -1
+    ]
+   ],
+   "grip": 12.0,
+   "engage": 0.0,
+   "washers": true,
+   "step": "deck",
+   "head_tool": "4 mm hex key, from above",
+   "nut_tool": "10 mm socket, from below",
+   "drawn": true,
+   "head": "countersunk",
+   "washer": null,
+   "turns": null,
+   "study": "fea-base-v2",
+   "off": [],
+   "count": 12
+  },
+  {
+   "name": "SkirtBolt",
+   "kind": "tapped",
+   "size": "M4",
+   "cls": "clamped",
+   "parts": [
+    [
+     "SkirtSleeves",
+     "clear"
+    ],
+    [
+     "BaseSkirt_",
+     "clear"
+    ],
+    [
+     "Deck1",
+     "tap"
+    ]
+   ],
+   "at": [
+    [
+     187.4,
+     233.9,
+     139.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     248.6,
+     197.9,
+     139.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     283.9,
+     137.4,
+     139.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     118.1,
+     239.0,
+     139.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -127.4,
+     233.9,
+     139.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -188.6,
+     197.9,
+     139.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -223.9,
+     137.4,
+     139.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -229.0,
+     62.2,
+     139.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -229.0,
+     0.5,
+     139.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -229.0,
+     -62.2,
+     139.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -127.4,
+     -233.9,
+     139.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -188.6,
+     -197.9,
+     139.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -223.9,
+     -137.4,
+     139.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     118.1,
+     -239.0,
+     139.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     187.4,
+     -233.9,
+     139.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     248.6,
+     -197.9,
+     139.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     283.9,
+     -137.4,
+     139.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     289.0,
+     76.1,
+     139.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     289.0,
+     -75.1,
+     139.0,
+     0,
+     0,
+     -1
+    ]
+   ],
+   "grip": 3.0,
+   "engage": 6.0,
+   "washers": true,
+   "step": "skirt",
+   "head_tool": "3 mm hex key, from above",
+   "nut_tool": "none, a tapped hole",
+   "drawn": true,
+   "head": "socket",
+   "washer": [
+    12.0,
+    1.0
+   ],
+   "turns": null,
+   "study": "skirt-fixing",
+   "off": [],
+   "count": 19
+  },
+  {
+   "name": "LidBolt",
+   "kind": "captive",
+   "size": "M4",
+   "cls": "clamped",
+   "parts": [
+    [
+     "LidSleeves",
+     "clear"
+    ],
+    [
+     "BaseLid_",
+     "clear"
+    ],
+    [
+     "BaseSkirt_",
+     "clear"
+    ]
+   ],
+   "at": [
+    [
+     173.8,
+     236.9,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     220.4,
+     219.9,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     270.4,
+     169.5,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     287.1,
+     122.8,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     89.3,
+     239.0,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     18.5,
+     239.0,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -52.2,
+     239.0,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -113.8,
+     236.9,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -160.4,
+     219.9,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -210.4,
+     169.5,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -227.1,
+     122.8,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -229.0,
+     76.1,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -229.0,
+     31.3,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -229.0,
+     -31.3,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -229.0,
+     -77.1,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -113.8,
+     -236.9,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -160.4,
+     -219.9,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -210.4,
+     -169.5,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -227.1,
+     -122.8,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     89.3,
+     -239.0,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     18.5,
+     -239.0,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -52.2,
+     -239.0,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     173.8,
+     -236.9,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     220.4,
+     -219.9,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     270.4,
+     -169.5,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     287.1,
+     -122.8,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     289.0,
+     47.3,
+     253.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     289.0,
+     -46.3,
+     253.0,
+     0,
+     0,
+     -1
+    ]
+   ],
+   "grip": 6.0,
+   "engage": 0.0,
+   "washers": true,
+   "step": "lid",
+   "head_tool": "3 mm hex key, from above",
+   "nut_tool": "none, the nut is held in its block",
+   "drawn": true,
+   "head": "socket",
+   "washer": [
+    12.0,
+    1.0
+   ],
+   "turns": [
+    -129.8622744186884,
+    -150.41957960279623,
+    -180.00463018507807,
+    -200.55800986333992,
+    -120.0,
+    -120.0,
+    -120.0,
+    -110.13772558131161,
+    -89.58042039720378,
+    -59.995369814921915,
+    -39.44199013666009,
+    -30.0,
+    -30.0,
+    -30.0,
+    -30.0,
+    50.137725581311614,
+    29.58042039720378,
+    -0.004630185078081439,
+    -20.55800986333991,
+    60.0,
+    60.0,
+    60.0,
+    69.8622744186884,
+    90.41957960279623,
+    120.00463018507807,
+    140.55800986333992,
+    -210.0,
+    -210.0
+   ],
+   "study": "fea-skirt-v2",
+   "off": [],
+   "count": 28
+  },
+  {
+   "name": "LidarBolt",
+   "kind": "captive",
+   "size": "M4",
+   "cls": "clamped",
+   "parts": [
+    [
+     "LidarAdapter",
+     "clear"
+    ],
+    [
+     "LidarSleeves",
+     "clear"
+    ],
+    [
+     "BaseLid_F",
+     "clear"
+    ],
+    [
+     "LidarPedestal",
+     "clear"
+    ]
+   ],
+   "at": [
+    [
+     225.0,
+     43.0,
+     256.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     225.0,
+     -43.0,
+     256.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     265.0,
+     43.0,
+     256.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     265.0,
+     -43.0,
+     256.0,
+     0,
+     0,
+     -1
+    ]
+   ],
+   "grip": 9.0,
+   "engage": 0.0,
+   "washers": true,
+   "step": "lidar",
+   "head_tool": "3 mm hex key, from above",
+   "nut_tool": "none, the nut is held in its block",
+   "drawn": true,
+   "head": "socket",
+   "washer": [
+    12.0,
+    1.0
+   ],
+   "turns": [
+    60.0,
+    -120.0,
+    60.0,
+    -120.0
+   ],
+   "study": "lidar-mount",
+   "off": [],
+   "count": 4
+  },
+  {
+   "name": "PedestalBolt",
+   "kind": "tapped",
+   "size": "M4",
+   "cls": "clamped",
+   "parts": [
+    [
+     "LidarSleeves",
+     "clear"
+    ],
+    [
+     "LidarPedestal",
+     "clear"
+    ],
+    [
+     "Deck1",
+     "tap"
+    ]
+   ],
+   "at": [
+    [
+     201.0,
+     17.0,
+     139.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     201.0,
+     -17.0,
+     139.0,
+     0,
+     0,
+     -1
+    ]
+   ],
+   "grip": 3.0,
+   "engage": 6.0,
+   "washers": true,
+   "step": "pedestal",
+   "head_tool": "3 mm hex key, from above",
+   "nut_tool": "none, a tapped hole",
+   "drawn": true,
+   "head": "socket",
+   "washer": [
+    12.0,
+    1.0
+   ],
+   "turns": null,
+   "study": "lidar-mount",
+   "off": [],
+   "count": 2
+  },
+  {
+   "name": "LidarScrew",
+   "kind": "tapped",
+   "size": "M2.5",
+   "cls": "locating",
+   "parts": [
+    [
+     "LidarAdapter",
+     "clear"
+    ],
+    [
+     "Lidar_A1M8",
+     "tap"
+    ]
+   ],
+   "at": [
+    [
+     203.0,
+     20.0,
+     253.0,
+     0,
+     0,
+     1
+    ],
+    [
+     203.0,
+     -20.0,
+     253.0,
+     0,
+     0,
+     1
+    ],
+    [
+     273.0,
+     27.5,
+     253.0,
+     0,
+     0,
+     1
+    ],
+    [
+     273.0,
+     -27.5,
+     253.0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "grip": 3.0,
+   "engage": 3.0,
+   "washers": false,
+   "step": "lidar",
+   "head_tool": "a T8 driver, from under the adapter",
+   "nut_tool": "none, the LiDAR's own thread",
+   "drawn": false,
+   "head": "countersunk",
+   "washer": null,
+   "turns": null,
+   "study": "lidar-mount",
+   "off": [],
+   "count": 4
+  },
+  {
+   "name": "TieBolt",
+   "kind": "nut",
+   "size": "M6",
+   "cls": "clamped",
+   "parts": [
+    [
+     "TieBracket_",
+     "clear"
+    ],
+    [
+     "Dropout_",
+     "clear"
+    ]
+   ],
+   "at": [
+    [
+     -28.0,
+     124.0,
+     104.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     28.0,
+     124.0,
+     104.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     -28.0,
+     -124.0,
+     104.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     28.0,
+     -124.0,
+     104.0,
+     0.0,
+     -1.0,
+     0.0
+    ]
+   ],
+   "grip": 11.0,
+   "engage": 0.0,
+   "washers": true,
+   "step": "drive",
+   "head_tool": "5 mm hex key, from inboard",
+   "nut_tool": "10 mm open spanner, from the side, between the dropout and the motor can",
+   "drawn": true,
+   "head": "socket",
+   "washer": null,
+   "turns": null,
+   "study": "caster-dropout-fixing",
+   "off": [],
+   "count": 4
+  },
+  {
+   "name": "PlugCrossBolt",
+   "kind": "tapped",
+   "size": "M6",
+   "cls": "clamped",
+   "parts": [
+    [
+     "Column",
+     "clear"
+    ],
+    [
+     "ColumnBasePlug",
+     "tap"
+    ]
+   ],
+   "at": [
+    [
+     20.0,
+     9.0,
+     164.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     20.0,
+     -9.0,
+     164.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     20.0,
+     9.0,
+     215.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     20.0,
+     -9.0,
+     215.0,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -20.0,
+     9.0,
+     164.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -20.0,
+     -9.0,
+     164.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -20.0,
+     9.0,
+     215.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -20.0,
+     -9.0,
+     215.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     9.0,
+     20.0,
+     156.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     -9.0,
+     20.0,
+     156.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     9.0,
+     20.0,
+     207.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     -9.0,
+     20.0,
+     207.0,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     9.0,
+     -20.0,
+     156.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     -9.0,
+     -20.0,
+     156.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     9.0,
+     -20.0,
+     207.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     -9.0,
+     -20.0,
+     207.0,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "grip": 2.2,
+   "engage": 9.8,
+   "washers": false,
+   "step": "mast",
+   "head_tool": "5 mm hex key, from outside the column",
+   "nut_tool": "none, a tapped hole",
+   "drawn": true,
+   "head": "socket",
+   "washer": null,
+   "turns": null,
+   "study": "mast-foot-fixing",
+   "off": [],
+   "count": 16
+  },
+  {
+   "name": "ForkCrossBolt",
+   "kind": "tapped",
+   "size": "M4",
+   "cls": "clamped",
+   "parts": [
+    [
+     "Column",
+     "clear"
+    ],
+    [
+     "ColumnTopPlug",
+     "tap"
+    ]
+   ],
+   "at": [
+    [
+     20.0,
+     0.0,
+     1063.5,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -20.0,
+     0.0,
+     1063.5,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     20.0,
+     1063.5,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     -20.0,
+     1063.5,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     20.0,
+     0.0,
+     1019.5,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -20.0,
+     0.0,
+     1019.5,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     20.0,
+     1019.5,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     -20.0,
+     1019.5,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "grip": 2.2,
+   "engage": 5.8,
+   "washers": false,
+   "step": "fork",
+   "head_tool": "2.5 mm hex key, from outside the column",
+   "nut_tool": "none, a tapped hole",
+   "drawn": true,
+   "head": "button",
+   "washer": null,
+   "turns": null,
+   "study": "yoke-fork",
+   "off": [],
+   "count": 8
+  },
+  {
+   "name": "D435Bolt",
+   "kind": "tapped",
+   "size": "M4",
+   "cls": "clamped",
+   "parts": [
+    [
+     "D435Bracket",
+     "clear"
+    ],
+    [
+     "D435Sleeves",
+     "clear"
+    ],
+    [
+     "MastCover_3",
+     "clear"
+    ],
+    [
+     "Column",
+     "clear"
+    ],
+    [
+     "ColumnTopPlug",
+     "tap"
+    ]
+   ],
+   "at": [
+    [
+     29.0,
+     0.0,
+     1030.5,
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     29.0,
+     0.0,
+     1052.5,
+     -1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "grip": 11.2,
+   "engage": 4.800000000000001,
+   "washers": false,
+   "step": "camera",
+   "head_tool": "2.5 mm hex key, from the front, the camera off",
+   "nut_tool": "none, a tapped hole",
+   "drawn": true,
+   "head": "countersunk",
+   "washer": null,
+   "turns": null,
+   "study": "d435-bracket",
+   "off": [
+    "D435Tongue",
+    "DepthCam_D435"
+   ],
+   "count": 2
+  },
+  {
+   "name": "D435Pivot",
+   "kind": "tapped",
+   "size": "M4",
+   "cls": "clamped",
+   "parts": [
+    [
+     "D435Bracket",
+     "clear"
+    ],
+    [
+     "D435Tongue",
+     "tap"
+    ]
+   ],
+   "at": [
+    [
+     35.5,
+     15.1,
+     1031.5,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     35.5,
+     -15.1,
+     1031.5,
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "grip": 3.1,
+   "engage": 6.1,
+   "washers": true,
+   "step": "camera",
+   "head_tool": "3 mm hex key, from each side, under the camera",
+   "nut_tool": "none, a tapped hole",
+   "drawn": true,
+   "head": "socket",
+   "washer": [
+    9.0,
+    0.8
+   ],
+   "turns": null,
+   "study": "d435-bracket",
+   "off": [],
+   "count": 2
+  },
+  {
+   "name": "D435Screw",
+   "kind": "tapped",
+   "size": "1/4-20",
+   "cls": "clamped",
+   "parts": [
+    [
+     "D435Tongue",
+     "clear"
+    ],
+    [
+     "DepthCam_D435",
+     "tap"
+    ]
+   ],
+   "at": [
+    [
+     42.5,
+     0.0,
+     1026.5,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "grip": 11.0,
+   "engage": 4.875,
+   "washers": false,
+   "step": "camera",
+   "head_tool": "4.76 mm hex key, from under the tongue",
+   "nut_tool": "none, the camera's own thread",
+   "drawn": true,
+   "head": "socket",
+   "washer": null,
+   "turns": null,
+   "study": "d435-bracket",
+   "off": [],
+   "count": 1
+  },
+  {
+   "name": "CoverScrew",
+   "kind": "tapped",
+   "size": "M3",
+   "cls": "rivnut",
+   "parts": [
+    [
+     "MastChannel_",
+     "clear"
+    ],
+    [
+     "MastCover_",
+     "clear"
+    ],
+    [
+     "Column",
+     "clear"
+    ],
+    [
+     "MastRivnuts",
+     "tap"
+    ]
+   ],
+   "at": [
+    [
+     -32.0,
+     3.0,
+     390.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -32.0,
+     3.0,
+     499.83333333333337,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -32.0,
+     3.0,
+     640.8333333333334,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -32.0,
+     3.0,
+     750.6666666666667,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -32.0,
+     3.0,
+     891.6666666666667,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -32.0,
+     3.0,
+     1001.5,
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "grip": 11.2,
+   "engage": 8.3,
+   "washers": true,
+   "step": "cover",
+   "head_tool": "2 mm hex key, from behind",
+   "nut_tool": "none, a rivnut in the column",
+   "drawn": true,
+   "head": "button",
+   "washer": [
+    7.0,
+    0.5
+   ],
+   "turns": null,
+   "study": "shell-fixing",
+   "off": [],
+   "count": 6
+  },
+  {
+   "name": "ForkBolt",
+   "kind": "tapped",
+   "size": "M4",
+   "cls": "clamped",
+   "parts": [
+    [
+     "ForkSleeves",
+     "clear"
+    ],
+    [
+     "TiltFork",
+     "clear"
+    ],
+    [
+     "ColumnTopPlug",
+     "tap"
+    ]
+   ],
+   "at": [
+    [
+     40.0,
+     40.0,
+     1089.5,
+     0.0,
+     0.0,
+     -1.0
+    ],
+    [
+     40.0,
+     -40.0,
+     1089.5,
+     0.0,
+     0.0,
+     -1.0
+    ],
+    [
+     -40.0,
+     40.0,
+     1089.5,
+     0.0,
+     0.0,
+     -1.0
+    ],
+    [
+     -40.0,
+     -40.0,
+     1089.5,
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ],
+   "grip": 12.0,
+   "engage": 6.0,
+   "washers": true,
+   "step": "fork",
+   "head_tool": "3 mm hex key, from above",
+   "nut_tool": "none, a tapped hole",
+   "drawn": true,
+   "head": "socket",
+   "washer": null,
+   "turns": null,
+   "study": "yoke-fork",
+   "off": [],
+   "count": 4
+  },
+  {
+   "name": "Axle",
+   "kind": "axle",
+   "size": "M16",
+   "cls": "clamped",
+   "parts": [
+    [
+     "AxleSpacer_",
+     "clear"
+    ],
+    [
+     "Dropout_",
+     "clear"
+    ]
+   ],
+   "at": [
+    [
+     0,
+     129.0,
+     86.5,
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     -129.0,
+     86.5,
+     0,
+     1,
+     0
+    ]
+   ],
+   "grip": 0.0,
+   "engage": 0.0,
+   "washers": true,
+   "step": "drive",
+   "head_tool": "none; the flats in the slot hold the shaft",
+   "nut_tool": "24 mm socket, from inboard, the tie bracket off",
+   "drawn": true,
+   "head": "socket",
+   "washer": null,
+   "turns": null,
+   "study": "caster-dropout-fixing",
+   "off": [
+    "TieBracket_"
+   ],
+   "count": 2
+  },
+  {
+   "name": "CasterStem",
+   "kind": "stem",
+   "size": "M12",
+   "cls": "clamped",
+   "parts": [
+    [
+     "CasterSwivel_",
+     "clear"
+    ],
+    [
+     "Deck1",
+     "clear"
+    ]
+   ],
+   "at": [
+    [
+     215.0,
+     170.0,
+     125.0,
+     0,
+     0,
+     1
+    ],
+    [
+     215.0,
+     -170.0,
+     125.0,
+     0,
+     0,
+     1
+    ],
+    [
+     -180.0,
+     103.0,
+     125.0,
+     0,
+     0,
+     1
+    ],
+    [
+     -180.0,
+     -103.0,
+     125.0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "grip": 11.0,
+   "engage": 0.0,
+   "washers": true,
+   "step": "casters",
+   "head_tool": "the caster's own, pending the seller",
+   "nut_tool": "18 mm socket, from above",
+   "drawn": false,
+   "head": "socket",
+   "washer": null,
+   "turns": null,
+   "study": "caster-dropout-fixing",
+   "off": [],
+   "count": 4
+  },
+  {
+   "name": "DriverFootBolt",
+   "kind": "tapped",
+   "size": "M4",
+   "cls": "clamped",
+   "parts": [
+    [
+     "DriverBracket",
+     "clear"
+    ],
+    [
+     "Deck1",
+     "tap"
+    ]
+   ],
+   "at": [
+    [
+     140.0,
+     48.0,
+     142.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     170.0,
+     48.0,
+     142.0,
+     0,
+     0,
+     -1
+    ]
+   ],
+   "grip": 6.0,
+   "engage": 6.0,
+   "washers": false,
+   "step": "driver",
+   "head_tool": "3 mm hex key, from above",
+   "nut_tool": "none, a tapped hole",
+   "drawn": true,
+   "head": "socket",
+   "washer": null,
+   "turns": null,
+   "study": "hold-downs",
+   "off": [],
+   "count": 2
+  },
+  {
+   "name": "DriverBolt",
+   "kind": "tapped",
+   "size": "M4",
+   "cls": "clamped",
+   "parts": [
+    [
+     "Driver_ZLAC8015D",
+     "clear"
+    ],
+    [
+     "DriverBracket",
+     "tap"
+    ]
+   ],
+   "at": [
+    [
+     134.25,
+     65.0,
+     219.75,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     134.25,
+     65.0,
+     154.25,
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     275.75,
+     65.0,
+     219.75,
+     0.0,
+     -1.0,
+     0.0
+    ]
+   ],
+   "grip": 5.0,
+   "engage": 5.0,
+   "washers": false,
+   "step": "driver",
+   "head_tool": "3 mm hex key, from the driver's +Y side, before the power block goes in",
+   "nut_tool": "none, a tapped hole",
+   "drawn": true,
+   "head": "socket",
+   "washer": null,
+   "turns": null,
+   "study": "hold-downs",
+   "off": [],
+   "count": 3
+  },
+  {
+   "name": "PackBolt",
+   "kind": "tapped",
+   "size": "M4",
+   "cls": "clamped",
+   "parts": [
+    [
+     "PackBars",
+     "clear"
+    ],
+    [
+     "PackPosts",
+     "clear"
+    ],
+    [
+     "Battery_Tray",
+     "clear"
+    ],
+    [
+     "Deck1",
+     "tap"
+    ]
+   ],
+   "at": [
+    [
+     -163.0,
+     74.75,
+     209.2,
+     0,
+     0,
+     -1
+    ],
+    [
+     -163.0,
+     -74.75,
+     209.2,
+     0,
+     0,
+     -1
+    ],
+    [
+     -130.0,
+     74.75,
+     209.2,
+     0,
+     0,
+     -1
+    ],
+    [
+     -130.0,
+     -74.75,
+     209.2,
+     0,
+     0,
+     -1
+    ]
+   ],
+   "grip": 73.19999999999999,
+   "engage": 6.000000000000014,
+   "washers": true,
+   "step": "payload",
+   "head_tool": "3 mm hex key, from above",
+   "nut_tool": "none, a tapped hole",
+   "drawn": true,
+   "head": "socket",
+   "washer": [
+    9.0,
+    0.8
+   ],
+   "turns": null,
+   "study": "hold-downs",
+   "off": [],
+   "count": 4
+  },
+  {
+   "name": "PowerTrayBolt",
+   "kind": "tapped",
+   "size": "M4",
+   "cls": "clamped",
+   "parts": [
+    [
+     "PowerTray",
+     "clear"
+    ],
+    [
+     "PowerSpacers",
+     "clear"
+    ],
+    [
+     "Deck1",
+     "tap"
+    ]
+   ],
+   "at": [
+    [
+     135.0,
+     103.0,
+     160.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     135.0,
+     192.0,
+     160.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     190.0,
+     103.0,
+     160.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     190.0,
+     192.0,
+     160.0,
+     0,
+     0,
+     -1
+    ]
+   ],
+   "grip": 24.0,
+   "engage": 6.0,
+   "washers": false,
+   "step": "payload",
+   "head_tool": "2.5 mm hex key, from above, the block off its tray",
+   "nut_tool": "none, a tapped hole",
+   "drawn": true,
+   "head": "countersunk",
+   "washer": null,
+   "turns": null,
+   "study": "hold-downs",
+   "off": [
+    "PowerBlock"
+   ],
+   "count": 4
+  },
+  {
+   "name": "ShelfBolt",
+   "kind": "tapped",
+   "size": "M4",
+   "cls": "clamped",
+   "parts": [
+    [
+     "ShelfPlate",
+     "clear"
+    ],
+    [
+     "MiniPCSpacers",
+     "clear"
+    ],
+    [
+     "MiniPCFrame",
+     "clear"
+    ],
+    [
+     "MiniPCTray",
+     "clear"
+    ],
+    [
+     "Deck1",
+     "tap"
+    ]
+   ],
+   "at": [
+    [
+     110.0,
+     -48.0,
+     204.2,
+     0,
+     0,
+     -1
+    ],
+    [
+     175.0,
+     -48.0,
+     204.2,
+     0,
+     0,
+     -1
+    ],
+    [
+     110.0,
+     -176.0,
+     204.2,
+     0,
+     0,
+     -1
+    ],
+    [
+     182.0,
+     -176.0,
+     204.2,
+     0,
+     0,
+     -1
+    ]
+   ],
+   "grip": 68.19999999999999,
+   "engage": 6.000000000000014,
+   "washers": true,
+   "step": "payload",
+   "head_tool": "3 mm hex key, from above",
+   "nut_tool": "none, a tapped hole",
+   "drawn": true,
+   "head": "socket",
+   "washer": [
+    9.0,
+    0.8
+   ],
+   "turns": null,
+   "study": "hold-downs",
+   "off": [],
+   "count": 4
+  },
+  {
+   "name": "ShroudBolt",
+   "kind": "tapped",
+   "size": "M4",
+   "cls": "clamped",
+   "parts": [
+    [
+     "ShroudSleeves",
+     "clear"
+    ],
+    [
+     "MastShroud",
+     "clear"
+    ],
+    [
+     "ColumnBasePlug",
+     "tap"
+    ]
+   ],
+   "at": [
+    [
+     25.0,
+     41.0,
+     149.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     25.0,
+     -41.0,
+     149.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -25.0,
+     41.0,
+     149.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -25.0,
+     -41.0,
+     149.0,
+     0,
+     0,
+     -1
+    ]
+   ],
+   "grip": 3.0,
+   "engage": 6.0,
+   "washers": true,
+   "step": "shroud",
+   "head_tool": "3 mm hex key, from above, deck 2 off",
+   "nut_tool": "none, a tapped hole",
+   "drawn": true,
+   "head": "socket",
+   "washer": [
+    12.0,
+    1.0
+   ],
+   "turns": null,
+   "study": "deck2-fixing",
+   "off": [],
+   "count": 4
+  },
+  {
+   "name": "Deck2Screw",
+   "kind": "tapped",
+   "size": "M3",
+   "cls": "locating",
+   "parts": [
+    [
+     "Deck2",
+     "clear"
+    ],
+    [
+     "MastShroud",
+     "clear"
+    ],
+    [
+     "ShroudInserts",
+     "tap"
+    ]
+   ],
+   "at": [
+    [
+     27.0,
+     27.0,
+     254.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     27.0,
+     -27.0,
+     254.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -27.0,
+     27.0,
+     254.0,
+     0,
+     0,
+     -1
+    ],
+    [
+     -27.0,
+     -27.0,
+     254.0,
+     0,
+     0,
+     -1
+    ]
+   ],
+   "grip": 4.0,
+   "engage": 5.5,
+   "washers": true,
+   "step": "deck2",
+   "head_tool": "2 mm hex key, from above",
+   "nut_tool": "none, a heat-set insert in the shroud",
+   "drawn": true,
+   "head": "button",
+   "washer": [
+    7.0,
+    0.5
+   ],
+   "turns": null,
+   "study": "deck2-fixing",
+   "off": [],
+   "count": 4
+  }
+ ],
+ "held": {
+  "Axle_L": [
+   "Axle"
+  ],
+  "Axle_R": [
+   "Axle"
+  ],
+  "BaseLid_B": [
+   "LidBolt"
+  ],
+  "BaseLid_BL": [
+   "LidBolt"
+  ],
+  "BaseLid_BR": [
+   "LidBolt"
+  ],
+  "BaseLid_F": [
+   "LidBolt",
+   "LidarBolt"
+  ],
+  "BaseLid_FL": [
+   "LidBolt"
+  ],
+  "BaseLid_FR": [
+   "LidBolt"
+  ],
+  "BaseLid_L": [
+   "LidBolt"
+  ],
+  "BaseLid_R": [
+   "LidBolt"
+  ],
+  "BaseSkirt_B": [
+   "LidBolt",
+   "SkirtBolt"
+  ],
+  "BaseSkirt_BL": [
+   "LidBolt",
+   "SkirtBolt"
+  ],
+  "BaseSkirt_BR": [
+   "LidBolt",
+   "SkirtBolt"
+  ],
+  "BaseSkirt_F": [
+   "LidBolt",
+   "SkirtBolt"
+  ],
+  "BaseSkirt_FL": [
+   "LidBolt",
+   "SkirtBolt"
+  ],
+  "BaseSkirt_FR": [
+   "LidBolt",
+   "SkirtBolt"
+  ],
+  "BaseSkirt_L": [
+   "LidBolt",
+   "SkirtBolt"
+  ],
+  "BaseSkirt_R": [
+   "LidBolt",
+   "SkirtBolt"
+  ],
+  "Battery_8S": [
+   "PackBolt"
+  ],
+  "Battery_Tray": [
+   "PackBolt"
+  ],
+  "CasterSwivel_FL": [
+   "CasterStem"
+  ],
+  "CasterSwivel_FR": [
+   "CasterStem"
+  ],
+  "CasterSwivel_RL": [
+   "CasterStem"
+  ],
+  "CasterSwivel_RR": [
+   "CasterStem"
+  ],
+  "CasterWheel_FL": [
+   "CasterStem"
+  ],
+  "CasterWheel_FR": [
+   "CasterStem"
+  ],
+  "CasterWheel_RL": [
+   "CasterStem"
+  ],
+  "CasterWheel_RR": [
+   "CasterStem"
+  ],
+  "Column": [
+   "CoverScrew",
+   "D435Bolt",
+   "ForkCrossBolt",
+   "PlugCrossBolt"
+  ],
+  "ColumnBasePlug": [
+   "MastBolt",
+   "PlugCrossBolt",
+   "ShroudBolt"
+  ],
+  "ColumnTopPlug": [
+   "D435Bolt",
+   "ForkBolt",
+   "ForkCrossBolt"
+  ],
+  "ControlShelf": [
+   "ShelfBolt"
+  ],
+  "D435Bracket": [
+   "D435Bolt",
+   "D435Pivot"
+  ],
+  "D435Sleeves": [
+   "D435Bolt"
+  ],
+  "D435Tongue": [
+   "D435Pivot",
+   "D435Screw"
+  ],
+  "Deck1": [
+   "CasterStem",
+   "DeckBolt",
+   "DriverFootBolt",
+   "EarBolt",
+   "MastBolt",
+   "PackBolt",
+   "PedestalBolt",
+   "PowerTrayBolt",
+   "ShelfBolt",
+   "SkirtBolt"
+  ],
+  "Deck2": [
+   "Deck2Screw"
+  ],
+  "DepthCam_D435": [
+   "D435Screw"
+  ],
+  "DriverBracket": [
+   "DriverBolt",
+   "DriverFootBolt"
+  ],
+  "Driver_Terminals": [
+   "DriverBolt"
+  ],
+  "Driver_ZLAC8015D": [
+   "DriverBolt",
+   "DriverFootBolt"
+  ],
+  "Dropout_L": [
+   "Axle",
+   "TieBolt"
+  ],
+  "Dropout_R": [
+   "Axle",
+   "TieBolt"
+  ],
+  "ForkSleeves": [
+   "ForkBolt"
+  ],
+  "LidSleeves": [
+   "LidBolt"
+  ],
+  "LidarAdapter": [
+   "LidarBolt",
+   "LidarScrew"
+  ],
+  "LidarPedestal": [
+   "LidarBolt",
+   "PedestalBolt"
+  ],
+  "LidarSleeves": [
+   "LidarBolt",
+   "PedestalBolt"
+  ],
+  "Lidar_A1M8": [
+   "LidarScrew"
+  ],
+  "MastChannel_1": [
+   "CoverScrew"
+  ],
+  "MastChannel_2": [
+   "CoverScrew"
+  ],
+  "MastChannel_3": [
+   "CoverScrew"
+  ],
+  "MastCover_1": [
+   "CoverScrew"
+  ],
+  "MastCover_2": [
+   "CoverScrew"
+  ],
+  "MastCover_3": [
+   "CoverScrew",
+   "D435Bolt"
+  ],
+  "MastRivnuts": [
+   "CoverScrew"
+  ],
+  "MastShroud": [
+   "Deck2Screw",
+   "ShroudBolt"
+  ],
+  "MiniPCFrame": [
+   "ShelfBolt"
+  ],
+  "MiniPCPads": [
+   "ShelfBolt"
+  ],
+  "MiniPCSpacers": [
+   "ShelfBolt"
+  ],
+  "MiniPCTray": [
+   "ShelfBolt"
+  ],
+  "MiniPC_SER5Pro": [
+   "ShelfBolt"
+  ],
+  "MotorCan_L": [
+   "Axle"
+  ],
+  "MotorCan_R": [
+   "Axle"
+  ],
+  "PackBars": [
+   "PackBolt"
+  ],
+  "PackPads": [
+   "PackBolt"
+  ],
+  "PackPosts": [
+   "PackBolt"
+  ],
+  "PowerBlock": [
+   "PowerTrayBolt"
+  ],
+  "PowerSpacers": [
+   "PowerTrayBolt"
+  ],
+  "PowerTray": [
+   "PowerTrayBolt"
+  ],
+  "ShelfPlate": [
+   "ShelfBolt"
+  ],
+  "ShroudInserts": [
+   "Deck2Screw"
+  ],
+  "ShroudSleeves": [
+   "ShroudBolt"
+  ],
+  "SkirtSleeves": [
+   "SkirtBolt"
+  ],
+  "Spine": [
+   "DeckBolt",
+   "EarBolt",
+   "MastBolt"
+  ],
+  "TieBracket_L": [
+   "DeckBolt",
+   "TieBolt"
+  ],
+  "TieBracket_R": [
+   "DeckBolt",
+   "TieBolt"
+  ],
+  "TiltFork": [
+   "ForkBolt"
+  ],
+  "Tyre_L": [
+   "Axle"
+  ],
+  "Tyre_R": [
+   "Axle"
+  ]
+ },
+ "reach": {
+  "TieBolt": {
+   "step": "drive",
+   "head": {
+    "a driver on its axis": 4
+   },
+   "nut": {
+    "an open spanner": 4
+   }
+  },
+  "Axle": {
+   "step": "drive",
+   "head": {},
+   "nut": {
+    "a socket on its axis": 2
+   }
+  },
+  "DeckBolt": {
+   "step": "deck",
+   "head": {
+    "a driver on its axis": 4
+   },
+   "nut": {
+    "a socket on its axis": 4
+   }
+  },
+  "EarBolt": {
+   "step": "deck",
+   "head": {
+    "a driver on its axis": 12
+   },
+   "nut": {
+    "a socket on its axis": 12
+   }
+  },
+  "CasterStem": {
+   "step": "casters",
+   "head": {},
+   "nut": {
+    "a socket on its axis": 4
+   }
+  },
+  "MastBolt": {
+   "step": "mast",
+   "head": {
+    "a driver on its axis": 4
+   },
+   "nut": {
+    "a socket on its axis": 4
+   }
+  },
+  "PlugCrossBolt": {
+   "step": "mast",
+   "head": {
+    "a driver on its axis": 12,
+    "an L-key": 4
+   },
+   "nut": {}
+  },
+  "ShroudBolt": {
+   "step": "shroud",
+   "head": {
+    "a driver on its axis": 4
+   },
+   "nut": {}
+  },
+  "SkirtBolt": {
+   "step": "skirt",
+   "head": {
+    "an L-key": 19
+   },
+   "nut": {}
+  },
+  "PedestalBolt": {
+   "step": "pedestal",
+   "head": {
+    "an L-key": 2
+   },
+   "nut": {}
+  },
+  "DriverFootBolt": {
+   "step": "driver",
+   "head": {
+    "an L-key": 2
+   },
+   "nut": {}
+  },
+  "DriverBolt": {
+   "step": "driver",
+   "head": {
+    "an L-key": 2,
+    "an L-key, its long leg in": 1
+   },
+   "nut": {}
+  },
+  "PackBolt": {
+   "step": "payload",
+   "head": {
+    "a driver on its axis": 4
+   },
+   "nut": {}
+  },
+  "PowerTrayBolt": {
+   "step": "payload",
+   "head": {
+    "a driver on its axis": 4
+   },
+   "nut": {}
+  },
+  "ShelfBolt": {
+   "step": "payload",
+   "head": {
+    "a driver on its axis": 4
+   },
+   "nut": {}
+  },
+  "LidBolt": {
+   "step": "lid",
+   "head": {
+    "a driver on its axis": 28
+   },
+   "nut": {
+    "carried in at skirt": 28
+   }
+  },
+  "LidarBolt": {
+   "step": "lidar",
+   "head": {
+    "a driver on its axis": 4
+   },
+   "nut": {
+    "carried in at pedestal": 4
+   }
+  },
+  "LidarScrew": {
+   "step": "lidar",
+   "head": {
+    "a driver on its axis": 4
+   },
+   "nut": {}
+  },
+  "Deck2Screw": {
+   "step": "deck2",
+   "head": {
+    "an L-key": 4
+   },
+   "nut": {}
+  },
+  "ForkCrossBolt": {
+   "step": "fork",
+   "head": {
+    "a driver on its axis": 8
+   },
+   "nut": {}
+  },
+  "ForkBolt": {
+   "step": "fork",
+   "head": {
+    "a driver on its axis": 4
+   },
+   "nut": {}
+  },
+  "CoverScrew": {
+   "step": "cover",
+   "head": {
+    "a driver on its axis": 6
+   },
+   "nut": {}
+  },
+  "D435Bolt": {
+   "step": "camera",
+   "head": {
+    "a driver on its axis": 2
+   },
+   "nut": {}
+  },
+  "D435Pivot": {
+   "step": "camera",
+   "head": {
+    "a driver on its axis": 2
+   },
+   "nut": {}
+  },
+  "D435Screw": {
+   "step": "camera",
+   "head": {
+    "a driver on its axis": 1
+   },
+   "nut": {}
+  }
+ },
+ "parts": {
+  "AxleNut_L": {
+   "cm3": 5.03,
+   "cm2": 28.73,
+   "cm2_h": 14.5,
+   "bbox": [
+    25.0,
+    17.0,
+    27.71
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0,
+   "x": 0.0,
+   "z": 0.0
+  },
+  "AxleNut_R": {
+   "cm3": 5.03,
+   "cm2": 28.73,
+   "cm2_h": 14.5,
+   "bbox": [
+    25.0,
+    17.0,
+    27.71
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0,
+   "x": 0.0,
+   "z": 0.0
+  },
+  "AxleSpacer_L": {
+   "cm3": 3.79,
+   "cm2": 23.9,
+   "cm2_h": 12.98,
+   "bbox": [
+    25.0,
+    14.0,
+    25.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0102,
+   "x": -0.0,
+   "z": 86.5
+  },
+  "AxleSpacer_R": {
+   "cm3": 3.79,
+   "cm2": 23.9,
+   "cm2_h": 12.98,
+   "bbox": [
+    25.0,
+    14.0,
+    25.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0102,
+   "x": -0.0,
+   "z": 86.5
+  },
+  "Axle_L": {
+   "cm3": 11.88,
+   "cm2": 35.61,
+   "cm2_h": 17.98,
+   "bbox": [
+    17.0,
+    62.0,
+    17.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0,
+   "x": 0.0,
+   "z": 0.0
+  },
+  "Axle_R": {
+   "cm3": 11.88,
+   "cm2": 35.61,
+   "cm2_h": 17.98,
+   "bbox": [
+    17.0,
+    62.0,
+    17.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0,
+   "x": 0.0,
+   "z": 0.0
+  },
+  "BaseLid_B": {
+   "cm3": 78.62,
+   "cm2": 582.98,
+   "cm2_h": 555.78,
+   "bbox": [
+    140.0,
+    200.0,
+    3.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0998,
+   "x": -169.52,
+   "z": 251.52
+  },
+  "BaseLid_BL": {
+   "cm3": 56.58,
+   "cm2": 413.69,
+   "cm2_h": 391.2,
+   "bbox": [
+    165.0,
+    165.0,
+    3.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0719,
+   "x": -151.34,
+   "z": 251.46
+  },
+  "BaseLid_BR": {
+   "cm3": 56.58,
+   "cm2": 413.69,
+   "cm2_h": 391.2,
+   "bbox": [
+    165.0,
+    165.0,
+    3.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0719,
+   "x": -151.34,
+   "z": 251.46
+  },
+  "BaseLid_F": {
+   "cm3": 113.7,
+   "cm2": 823.5,
+   "cm2_h": 789.64,
+   "bbox": [
+    200.0,
+    200.0,
+    3.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1444,
+   "x": 198.5,
+   "z": 251.52
+  },
+  "BaseLid_FL": {
+   "cm3": 56.58,
+   "cm2": 413.69,
+   "cm2_h": 391.2,
+   "bbox": [
+    165.0,
+    165.0,
+    3.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0719,
+   "x": 211.16,
+   "z": 251.46
+  },
+  "BaseLid_FR": {
+   "cm3": 56.58,
+   "cm2": 413.69,
+   "cm2_h": 391.2,
+   "bbox": [
+    165.0,
+    165.0,
+    3.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0719,
+   "x": 211.16,
+   "z": 251.46
+  },
+  "BaseLid_L": {
+   "cm3": 102.78,
+   "cm2": 746.26,
+   "cm2_h": 716.83,
+   "bbox": [
+    240.0,
+    150.0,
+    3.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1305,
+   "x": 30.05,
+   "z": 251.52
+  },
+  "BaseLid_R": {
+   "cm3": 102.78,
+   "cm2": 746.26,
+   "cm2_h": 716.83,
+   "bbox": [
+    240.0,
+    150.0,
+    3.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1305,
+   "x": 30.05,
+   "z": 251.52
+  },
+  "BaseSkirt_B": {
+   "cm3": 127.21,
+   "cm2": 654.68,
+   "cm2_h": 132.3,
+   "bbox": [
+    18.0,
+    215.0,
+    114.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1616,
+   "x": -235.97,
+   "z": 196.17,
+   "foot_on_deck": 100.0,
+   "typed_kg": 0.1125
+  },
+  "BaseSkirt_BL": {
+   "cm3": 145.26,
+   "cm2": 745.34,
+   "cm2_h": 142.92,
+   "bbox": [
+    165.0,
+    150.0,
+    114.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1845,
+   "x": -174.64,
+   "z": 195.71,
+   "foot_on_deck": 95.4,
+   "typed_kg": 0.1125
+  },
+  "BaseSkirt_BR": {
+   "cm3": 145.26,
+   "cm2": 745.34,
+   "cm2_h": 142.92,
+   "bbox": [
+    150.0,
+    165.0,
+    114.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1845,
+   "x": -187.78,
+   "z": 195.71,
+   "foot_on_deck": 95.4,
+   "typed_kg": 0.1125
+  },
+  "BaseSkirt_F": {
+   "cm3": 123.28,
+   "cm2": 642.63,
+   "cm2_h": 130.71,
+   "bbox": [
+    18.0,
+    215.0,
+    114.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1566,
+   "x": 296.11,
+   "z": 194.69,
+   "foot_on_deck": 100.0,
+   "typed_kg": 0.1125
+  },
+  "BaseSkirt_FL": {
+   "cm3": 145.26,
+   "cm2": 745.34,
+   "cm2_h": 142.92,
+   "bbox": [
+    150.0,
+    165.0,
+    114.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1845,
+   "x": 247.78,
+   "z": 195.71,
+   "foot_on_deck": 100.0,
+   "typed_kg": 0.1125
+  },
+  "BaseSkirt_FR": {
+   "cm3": 145.26,
+   "cm2": 745.34,
+   "cm2_h": 142.92,
+   "bbox": [
+    165.0,
+    150.0,
+    114.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1845,
+   "x": 234.64,
+   "z": 195.71,
+   "foot_on_deck": 100.0,
+   "typed_kg": 0.1125
+  },
+  "BaseSkirt_L": {
+   "cm3": 148.87,
+   "cm2": 771.32,
+   "cm2_h": 156.45,
+   "bbox": [
+    255.0,
+    18.0,
+    114.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1891,
+   "x": 40.14,
+   "z": 194.93,
+   "foot_on_deck": 20.8,
+   "typed_kg": 0.1125
+  },
+  "BaseSkirt_R": {
+   "cm3": 148.87,
+   "cm2": 771.32,
+   "cm2_h": 156.45,
+   "bbox": [
+    255.0,
+    18.0,
+    114.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1891,
+   "x": 18.73,
+   "z": 194.93,
+   "foot_on_deck": 20.8,
+   "typed_kg": 0.1125
+  },
+  "Battery_8S": {
+   "cm3": 1224.3,
+   "cm2": 730.7,
+   "cm2_h": 371.0,
+   "bbox": [
+    140.0,
+    132.5,
+    66.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 2.62,
+   "x": -148.0,
+   "z": 172.0
+  },
+  "Battery_Tray": {
+   "cm3": 79.4,
+   "cm2": 552.42,
+   "cm2_h": 417.14,
+   "bbox": [
+    147.0,
+    163.5,
+    13.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1008,
+   "x": -147.98,
+   "z": 138.88,
+   "typed_kg": 0.2
+  },
+  "Bumper": {
+   "cm3": 302.4,
+   "cm2": 330.0,
+   "cm2_h": 86.4,
+   "bbox": [
+    30.0,
+    144.0,
+    70.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.3,
+   "x": 285.0,
+   "z": 95.0
+  },
+  "CasterSwivel_FL": {
+   "cm3": 52.94,
+   "cm2": 276.5,
+   "cm2_h": 100.61,
+   "bbox": [
+    85.5,
+    63.0,
+    94.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.45,
+   "x": 206.42,
+   "z": 104.7
+  },
+  "CasterSwivel_FR": {
+   "cm3": 52.94,
+   "cm2": 276.5,
+   "cm2_h": 100.61,
+   "bbox": [
+    85.5,
+    63.0,
+    94.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.45,
+   "x": 206.42,
+   "z": 104.7
+  },
+  "CasterSwivel_RL": {
+   "cm3": 52.94,
+   "cm2": 276.5,
+   "cm2_h": 100.61,
+   "bbox": [
+    85.5,
+    63.0,
+    94.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.45,
+   "x": -188.58,
+   "z": 104.7
+  },
+  "CasterSwivel_RR": {
+   "cm3": 52.94,
+   "cm2": 276.5,
+   "cm2_h": 100.61,
+   "bbox": [
+    85.5,
+    63.0,
+    94.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.45,
+   "x": -188.58,
+   "z": 104.7
+  },
+  "CasterWheel_FL": {
+   "cm3": 249.72,
+   "cm2": 264.65,
+   "cm2_h": 76.77,
+   "bbox": [
+    100.0,
+    32.0,
+    100.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.2,
+   "x": 175.0,
+   "z": 50.0
+  },
+  "CasterWheel_FR": {
+   "cm3": 249.72,
+   "cm2": 264.65,
+   "cm2_h": 76.77,
+   "bbox": [
+    100.0,
+    32.0,
+    100.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.2,
+   "x": 175.0,
+   "z": 50.0
+  },
+  "CasterWheel_RL": {
+   "cm3": 249.72,
+   "cm2": 264.65,
+   "cm2_h": 76.77,
+   "bbox": [
+    100.0,
+    32.0,
+    100.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.2,
+   "x": -220.0,
+   "z": 50.0
+  },
+  "CasterWheel_RR": {
+   "cm3": 249.72,
+   "cm2": 264.65,
+   "cm2_h": 76.77,
+   "bbox": [
+    100.0,
+    32.0,
+    100.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.2,
+   "x": -220.0,
+   "z": 50.0
+  },
+  "Cliff_L": {
+   "cm3": 3.25,
+   "cm2": 14.1,
+   "cm2_h": 6.5,
+   "bbox": [
+    13.0,
+    25.0,
+    10.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.012,
+   "x": 292.0,
+   "z": 123.0
+  },
+  "Cliff_R": {
+   "cm3": 3.25,
+   "cm2": 14.1,
+   "cm2_h": 6.5,
+   "bbox": [
+    13.0,
+    25.0,
+    10.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.012,
+   "x": 292.0,
+   "z": 123.0
+  },
+  "Column": {
+   "cm3": 278.9,
+   "cm2": 2808.06,
+   "cm2_h": 14.9,
+   "bbox": [
+    40.0,
+    40.0,
+    925.5
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.753,
+   "x": -0.04,
+   "z": 610.91,
+   "typed_kg": 0.7596504000000001
+  },
+  "ColumnBasePlug": {
+   "cm3": 238.64,
+   "cm2": 487.67,
+   "cm2_h": 305.9,
+   "bbox": [
+    120.0,
+    120.0,
+    89.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.6443,
+   "x": -0.0,
+   "z": 158.97
+  },
+  "ColumnTopPlug": {
+   "cm3": 114.48,
+   "cm2": 354.0,
+   "cm2_h": 198.38,
+   "bbox": [
+    100.0,
+    100.0,
+    66.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.3091,
+   "x": -0.02,
+   "z": 1058.19
+  },
+  "ControlShelf": {
+   "cm3": 492.25,
+   "cm2": 443.26,
+   "cm2_h": 275.0,
+   "bbox": [
+    125.0,
+    110.0,
+    35.8
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.57,
+   "x": 168.0,
+   "z": 222.1
+  },
+  "CoverScrew_1": {
+   "cm3": 0.2,
+   "cm2": 3.11,
+   "cm2_h": 1.66,
+   "bbox": [
+    21.65,
+    7.0,
+    7.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0016,
+   "x": -25.52,
+   "z": 390.0
+  },
+  "CoverScrew_2": {
+   "cm3": 0.2,
+   "cm2": 3.11,
+   "cm2_h": 1.66,
+   "bbox": [
+    21.65,
+    7.0,
+    7.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0016,
+   "x": -25.52,
+   "z": 499.83
+  },
+  "CoverScrew_3": {
+   "cm3": 0.2,
+   "cm2": 3.11,
+   "cm2_h": 1.66,
+   "bbox": [
+    21.65,
+    7.0,
+    7.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0016,
+   "x": -25.52,
+   "z": 640.83
+  },
+  "CoverScrew_4": {
+   "cm3": 0.2,
+   "cm2": 3.11,
+   "cm2_h": 1.66,
+   "bbox": [
+    21.65,
+    7.0,
+    7.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0016,
+   "x": -25.52,
+   "z": 750.67
+  },
+  "CoverScrew_5": {
+   "cm3": 0.2,
+   "cm2": 3.11,
+   "cm2_h": 1.66,
+   "bbox": [
+    21.65,
+    7.0,
+    7.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0016,
+   "x": -25.52,
+   "z": 891.67
+  },
+  "CoverScrew_6": {
+   "cm3": 0.2,
+   "cm2": 3.11,
+   "cm2_h": 1.66,
+   "bbox": [
+    21.65,
+    7.0,
+    7.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0016,
+   "x": -25.52,
+   "z": 1001.5
+  },
+  "D435Bolt_1": {
+   "cm3": 0.25,
+   "cm2": 2.96,
+   "cm2_h": 1.54,
+   "bbox": [
+    16.0,
+    8.0,
+    8.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0019,
+   "x": 22.33,
+   "z": 1030.5
+  },
+  "D435Bolt_2": {
+   "cm3": 0.25,
+   "cm2": 2.96,
+   "cm2_h": 1.54,
+   "bbox": [
+    16.0,
+    8.0,
+    8.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0019,
+   "x": 22.33,
+   "z": 1052.5
+  },
+  "D435Bracket": {
+   "cm3": 3.9,
+   "cm2": 33.18,
+   "cm2_h": 4.59,
+   "bbox": [
+    14.5,
+    30.2,
+    38.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0105,
+   "x": 28.49,
+   "z": 1039.8
+  },
+  "D435Pivot_L": {
+   "cm3": 0.32,
+   "cm2": 3.75,
+   "cm2_h": 1.75,
+   "bbox": [
+    9.0,
+    14.0,
+    9.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0025,
+   "x": 35.5,
+   "z": 1031.5
+  },
+  "D435Pivot_R": {
+   "cm3": 0.32,
+   "cm2": 3.75,
+   "cm2_h": 1.75,
+   "bbox": [
+    9.0,
+    14.0,
+    9.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0025,
+   "x": 35.5,
+   "z": 1031.5
+  },
+  "D435Screw_1": {
+   "cm3": 0.96,
+   "cm2": 6.49,
+   "cm2_h": 1.43,
+   "bbox": [
+    9.53,
+    9.53,
+    22.23
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0075,
+   "x": 42.5,
+   "z": 1029.17
+  },
+  "D435Sleeves": {
+   "cm3": 0.41,
+   "cm2": 6.09,
+   "cm2_h": 3.33,
+   "bbox": [
+    6.0,
+    8.0,
+    30.0
+   ],
+   "solids": 2,
+   "tight": true,
+   "kg": 0.0011,
+   "x": 23.0,
+   "z": 1041.5,
+   "pieces": [
+    [
+     6.0,
+     8.0,
+     8.0
+    ],
+    [
+     6.0,
+     8.0,
+     8.0
+    ]
+   ]
+  },
+  "D435Tongue": {
+   "cm3": 5.96,
+   "cm2": 24.9,
+   "cm2_h": 12.49,
+   "bbox": [
+    25.5,
+    24.0,
+    11.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0161,
+   "x": 42.92,
+   "z": 1031.95
+  },
+  "Deck1": {
+   "cm3": 1242.49,
+   "cm2": 4333.33,
+   "cm2_h": 4146.5,
+   "bbox": [
+    540.0,
+    500.0,
+    6.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 3.3547,
+   "x": 36.19,
+   "z": 133.0,
+   "typed_kg": 3.0
+  },
+  "Deck2": {
+   "cm3": 303.66,
+   "cm2": 843.84,
+   "cm2_h": 760.8,
+   "bbox": [
+    199.6,
+    199.6,
+    8.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1957,
+   "x": -0.0,
+   "z": 254.0,
+   "typed_kg": 0.6
+  },
+  "Deck2Screw_1": {
+   "cm3": 0.13,
+   "cm2": 2.17,
+   "cm2_h": 0.77,
+   "bbox": [
+    7.0,
+    7.0,
+    11.65
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.001,
+   "x": 27.0,
+   "z": 251.97
+  },
+  "Deck2Screw_2": {
+   "cm3": 0.13,
+   "cm2": 2.17,
+   "cm2_h": 0.77,
+   "bbox": [
+    7.0,
+    7.0,
+    11.65
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.001,
+   "x": 27.0,
+   "z": 251.97
+  },
+  "Deck2Screw_3": {
+   "cm3": 0.13,
+   "cm2": 2.17,
+   "cm2_h": 0.77,
+   "bbox": [
+    7.0,
+    7.0,
+    11.65
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.001,
+   "x": -27.0,
+   "z": 251.97
+  },
+  "Deck2Screw_4": {
+   "cm3": 0.13,
+   "cm2": 2.17,
+   "cm2_h": 0.77,
+   "bbox": [
+    7.0,
+    7.0,
+    11.65
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.001,
+   "x": -27.0,
+   "z": 251.97
+  },
+  "DeckBolt_1": {
+   "cm3": 1.88,
+   "cm2": 14.19,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    36.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0147,
+   "x": 48.0,
+   "z": 126.52
+  },
+  "DeckBolt_2": {
+   "cm3": 1.88,
+   "cm2": 14.19,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    36.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0147,
+   "x": 48.0,
+   "z": 126.52
+  },
+  "DeckBolt_3": {
+   "cm3": 1.88,
+   "cm2": 14.19,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    36.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0147,
+   "x": -48.0,
+   "z": 126.52
+  },
+  "DeckBolt_4": {
+   "cm3": 1.88,
+   "cm2": 14.19,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    36.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0147,
+   "x": -48.0,
+   "z": 126.52
+  },
+  "DepthCam_D435": {
+   "cm3": 56.14,
+   "cm2": 103.38,
+   "cm2_h": 45.0,
+   "bbox": [
+    25.0,
+    90.0,
+    25.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.072,
+   "x": 42.5,
+   "z": 1050.02
+  },
+  "Display_7in": {
+   "cm3": 310.53,
+   "cm2": 497.57,
+   "cm2_h": 49.96,
+   "bbox": [
+    15.15,
+    164.9,
+    124.3
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.3,
+   "x": 17.42,
+   "z": 1215.0
+  },
+  "DriverBolt_1": {
+   "cm3": 0.28,
+   "cm2": 2.91,
+   "cm2_h": 1.51,
+   "bbox": [
+    7.0,
+    14.0,
+    7.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0022,
+   "x": 134.25,
+   "z": 219.75
+  },
+  "DriverBolt_2": {
+   "cm3": 0.28,
+   "cm2": 2.91,
+   "cm2_h": 1.51,
+   "bbox": [
+    7.0,
+    14.0,
+    7.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0022,
+   "x": 134.25,
+   "z": 154.25
+  },
+  "DriverBolt_3": {
+   "cm3": 0.28,
+   "cm2": 2.91,
+   "cm2_h": 1.51,
+   "bbox": [
+    7.0,
+    14.0,
+    7.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0022,
+   "x": 275.75,
+   "z": 219.75
+  },
+  "DriverBracket": {
+   "cm3": 30.52,
+   "cm2": 167.59,
+   "cm2_h": 42.06,
+   "bbox": [
+    150.0,
+    19.0,
+    90.75
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0824,
+   "x": 198.53,
+   "z": 179.13
+  },
+  "DriverFootBolt_1": {
+   "cm3": 0.3,
+   "cm2": 3.16,
+   "cm2_h": 0.77,
+   "bbox": [
+    7.0,
+    7.0,
+    16.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0024,
+   "x": 140.0,
+   "z": 140.04
+  },
+  "DriverFootBolt_2": {
+   "cm3": 0.3,
+   "cm2": 3.16,
+   "cm2_h": 0.77,
+   "bbox": [
+    7.0,
+    7.0,
+    16.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0024,
+   "x": 170.0,
+   "z": 140.04
+  },
+  "Driver_Terminals": {
+   "cm3": 61.85,
+   "cm2": 141.15,
+   "cm2_h": 93.0,
+   "bbox": [
+    150.0,
+    31.0,
+    13.3
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0,
+   "x": 0.0,
+   "z": 0.0
+  },
+  "Driver_ZLAC8015D": {
+   "cm3": 416.88,
+   "cm2": 461.46,
+   "cm2_h": 101.47,
+   "bbox": [
+    150.0,
+    31.0,
+    97.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.4,
+   "x": 205.12,
+   "z": 184.13
+  },
+  "Dropout_L": {
+   "cm3": 30.77,
+   "cm2": 130.0,
+   "cm2_h": 12.84,
+   "bbox": [
+    80.0,
+    6.0,
+    73.5
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0831,
+   "x": -0.0,
+   "z": 92.11,
+   "typed_kg": 0.22
+  },
+  "Dropout_R": {
+   "cm3": 30.77,
+   "cm2": 130.0,
+   "cm2_h": 12.84,
+   "bbox": [
+    80.0,
+    6.0,
+    73.5
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0831,
+   "x": -0.0,
+   "z": 92.11,
+   "typed_kg": 0.22
+  },
+  "EarBolt_1": {
+   "cm3": 1.27,
+   "cm2": 10.27,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    25.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.01,
+   "x": 115.0,
+   "z": 123.84
+  },
+  "EarBolt_10": {
+   "cm3": 1.27,
+   "cm2": 10.27,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    25.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.01,
+   "x": -115.0,
+   "z": 123.84
+  },
+  "EarBolt_11": {
+   "cm3": 1.27,
+   "cm2": 10.27,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    25.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.01,
+   "x": -115.0,
+   "z": 123.84
+  },
+  "EarBolt_12": {
+   "cm3": 1.27,
+   "cm2": 10.27,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    25.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.01,
+   "x": -115.0,
+   "z": 123.84
+  },
+  "EarBolt_2": {
+   "cm3": 1.27,
+   "cm2": 10.27,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    25.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.01,
+   "x": 115.0,
+   "z": 123.84
+  },
+  "EarBolt_3": {
+   "cm3": 1.27,
+   "cm2": 10.27,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    25.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.01,
+   "x": 115.0,
+   "z": 123.84
+  },
+  "EarBolt_4": {
+   "cm3": 1.27,
+   "cm2": 10.27,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    25.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.01,
+   "x": 115.0,
+   "z": 123.84
+  },
+  "EarBolt_5": {
+   "cm3": 1.27,
+   "cm2": 10.27,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    25.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.01,
+   "x": 115.0,
+   "z": 123.84
+  },
+  "EarBolt_6": {
+   "cm3": 1.27,
+   "cm2": 10.27,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    25.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.01,
+   "x": 115.0,
+   "z": 123.84
+  },
+  "EarBolt_7": {
+   "cm3": 1.27,
+   "cm2": 10.27,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    25.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.01,
+   "x": -115.0,
+   "z": 123.84
+  },
+  "EarBolt_8": {
+   "cm3": 1.27,
+   "cm2": 10.27,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    25.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.01,
+   "x": -115.0,
+   "z": 123.84
+  },
+  "EarBolt_9": {
+   "cm3": 1.27,
+   "cm2": 10.27,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    25.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.01,
+   "x": -115.0,
+   "z": 123.84
+  },
+  "ForkBolt_1": {
+   "cm3": 0.44,
+   "cm2": 5.0,
+   "cm2_h": 1.27,
+   "bbox": [
+    9.0,
+    9.0,
+    24.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0035,
+   "x": 40.0,
+   "z": 1085.29
+  },
+  "ForkBolt_2": {
+   "cm3": 0.44,
+   "cm2": 5.0,
+   "cm2_h": 1.27,
+   "bbox": [
+    9.0,
+    9.0,
+    24.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0035,
+   "x": 40.0,
+   "z": 1085.29
+  },
+  "ForkBolt_3": {
+   "cm3": 0.44,
+   "cm2": 5.0,
+   "cm2_h": 1.27,
+   "bbox": [
+    9.0,
+    9.0,
+    24.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0035,
+   "x": -40.0,
+   "z": 1085.29
+  },
+  "ForkBolt_4": {
+   "cm3": 0.44,
+   "cm2": 5.0,
+   "cm2_h": 1.27,
+   "bbox": [
+    9.0,
+    9.0,
+    24.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0035,
+   "x": -40.0,
+   "z": 1085.29
+  },
+  "ForkCrossBolt_1": {
+   "cm3": 0.2,
+   "cm2": 2.44,
+   "cm2_h": 1.08,
+   "bbox": [
+    10.2,
+    7.6,
+    7.6
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0016,
+   "x": 18.54,
+   "z": 1063.5
+  },
+  "ForkCrossBolt_2": {
+   "cm3": 0.2,
+   "cm2": 2.44,
+   "cm2_h": 1.08,
+   "bbox": [
+    10.2,
+    7.6,
+    7.6
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0016,
+   "x": -18.54,
+   "z": 1063.5
+  },
+  "ForkCrossBolt_3": {
+   "cm3": 0.2,
+   "cm2": 2.44,
+   "cm2_h": 1.08,
+   "bbox": [
+    7.6,
+    10.2,
+    7.6
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0016,
+   "x": 0.0,
+   "z": 1063.5
+  },
+  "ForkCrossBolt_4": {
+   "cm3": 0.2,
+   "cm2": 2.44,
+   "cm2_h": 1.08,
+   "bbox": [
+    7.6,
+    10.2,
+    7.6
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0016,
+   "x": 0.0,
+   "z": 1063.5
+  },
+  "ForkCrossBolt_5": {
+   "cm3": 0.2,
+   "cm2": 2.44,
+   "cm2_h": 1.08,
+   "bbox": [
+    10.2,
+    7.6,
+    7.6
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0016,
+   "x": 18.54,
+   "z": 1019.5
+  },
+  "ForkCrossBolt_6": {
+   "cm3": 0.2,
+   "cm2": 2.44,
+   "cm2_h": 1.08,
+   "bbox": [
+    10.2,
+    7.6,
+    7.6
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0016,
+   "x": -18.54,
+   "z": 1019.5
+  },
+  "ForkCrossBolt_7": {
+   "cm3": 0.2,
+   "cm2": 2.44,
+   "cm2_h": 1.08,
+   "bbox": [
+    7.6,
+    10.2,
+    7.6
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0016,
+   "x": 0.0,
+   "z": 1019.5
+  },
+  "ForkCrossBolt_8": {
+   "cm3": 0.2,
+   "cm2": 2.44,
+   "cm2_h": 1.08,
+   "bbox": [
+    7.6,
+    10.2,
+    7.6
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0016,
+   "x": 0.0,
+   "z": 1019.5
+  },
+  "ForkSleeves": {
+   "cm3": 1.65,
+   "cm2": 21.6,
+   "cm2_h": 2.75,
+   "bbox": [
+    88.0,
+    88.0,
+    12.0
+   ],
+   "solids": 4,
+   "tight": true,
+   "kg": 0.0045,
+   "x": 0.0,
+   "z": 1083.5,
+   "pieces": [
+    [
+     8.0,
+     8.0,
+     12.0
+    ],
+    [
+     8.0,
+     8.0,
+     12.0
+    ],
+    [
+     8.0,
+     8.0,
+     12.0
+    ],
+    [
+     8.0,
+     8.0,
+     12.0
+    ]
+   ]
+  },
+  "HeadCamera": {
+   "cm3": 8.8,
+   "cm2": 25.6,
+   "cm2_h": 8.8,
+   "bbox": [
+    22.0,
+    20.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.15,
+   "x": 14.0,
+   "z": 1292.0
+  },
+  "HeadShell": {
+   "cm3": 241.43,
+   "cm2": 2023.81,
+   "cm2_h": 430.53,
+   "bbox": [
+    55.0,
+    195.0,
+    210.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.3066,
+   "x": -4.99,
+   "z": 1198.1,
+   "typed_kg": 0.38
+  },
+  "HeadSpeaker": {
+   "cm3": 55.22,
+   "cm2": 84.95,
+   "cm2_h": 30.03,
+   "bbox": [
+    26.0,
+    52.0,
+    52.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.35,
+   "x": 12.0,
+   "z": 1125.0
+  },
+  "LidBolt_B1": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": -229.0,
+   "z": 249.36
+  },
+  "LidBolt_B2": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": -229.0,
+   "z": 249.36
+  },
+  "LidBolt_B3": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": -229.0,
+   "z": 249.36
+  },
+  "LidBolt_B4": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": -229.0,
+   "z": 249.36
+  },
+  "LidBolt_BL1": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": -113.8,
+   "z": 249.36
+  },
+  "LidBolt_BL2": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": -160.4,
+   "z": 249.36
+  },
+  "LidBolt_BL3": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": -210.4,
+   "z": 249.36
+  },
+  "LidBolt_BL4": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": -227.1,
+   "z": 249.36
+  },
+  "LidBolt_BR1": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": -113.8,
+   "z": 249.36
+  },
+  "LidBolt_BR2": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": -160.4,
+   "z": 249.36
+  },
+  "LidBolt_BR3": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": -210.4,
+   "z": 249.36
+  },
+  "LidBolt_BR4": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": -227.1,
+   "z": 249.36
+  },
+  "LidBolt_F1": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": 289.0,
+   "z": 249.36
+  },
+  "LidBolt_F2": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": 289.0,
+   "z": 249.36
+  },
+  "LidBolt_FL1": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": 173.8,
+   "z": 249.36
+  },
+  "LidBolt_FL2": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": 220.4,
+   "z": 249.36
+  },
+  "LidBolt_FL3": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": 270.4,
+   "z": 249.36
+  },
+  "LidBolt_FL4": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": 287.1,
+   "z": 249.36
+  },
+  "LidBolt_FR1": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": 173.8,
+   "z": 249.36
+  },
+  "LidBolt_FR2": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": 220.4,
+   "z": 249.36
+  },
+  "LidBolt_FR3": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": 270.4,
+   "z": 249.36
+  },
+  "LidBolt_FR4": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": 287.1,
+   "z": 249.36
+  },
+  "LidBolt_L1": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": 89.3,
+   "z": 249.36
+  },
+  "LidBolt_L2": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": 18.5,
+   "z": 249.36
+  },
+  "LidBolt_L3": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": -52.2,
+   "z": 249.36
+  },
+  "LidBolt_R1": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": 89.3,
+   "z": 249.36
+  },
+  "LidBolt_R2": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": 18.5,
+   "z": 249.36
+  },
+  "LidBolt_R3": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": -52.2,
+   "z": 249.36
+  },
+  "LidSleeves": {
+   "cm3": 5.77,
+   "cm2": 85.22,
+   "cm2_h": 19.24,
+   "bbox": [
+    526.0,
+    486.0,
+    6.0
+   ],
+   "solids": 28,
+   "tight": true,
+   "kg": 0.0156,
+   "x": 9.04,
+   "z": 250.0,
+   "pieces": [
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ]
+   ]
+  },
+  "LidarAdapter": {
+   "cm3": 25.67,
+   "cm2": 187.7,
+   "cm2_h": 171.42,
+   "bbox": [
+    101.0,
+    102.0,
+    3.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0693,
+   "x": 233.47,
+   "z": 254.5
+  },
+  "LidarBolt_1": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": 225.0,
+   "z": 251.46
+  },
+  "LidarBolt_2": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": 225.0,
+   "z": 251.46
+  },
+  "LidarBolt_3": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": 265.0,
+   "z": 251.46
+  },
+  "LidarBolt_4": {
+   "cm3": 0.64,
+   "cm2": 8.57,
+   "cm2_h": 4.27,
+   "bbox": [
+    12.0,
+    12.0,
+    20.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0051,
+   "x": 265.0,
+   "z": 251.46
+  },
+  "LidarPedestal": {
+   "cm3": 125.88,
+   "cm2": 684.68,
+   "cm2_h": 161.27,
+   "bbox": [
+    91.0,
+    102.0,
+    114.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1091,
+   "x": 242.64,
+   "z": 208.79,
+   "typed_kg": 0.15
+  },
+  "LidarSleeves": {
+   "cm3": 1.03,
+   "cm2": 15.9,
+   "cm2_h": 4.12,
+   "bbox": [
+    72.0,
+    94.0,
+    117.0
+   ],
+   "solids": 6,
+   "tight": true,
+   "kg": 0.0028,
+   "x": 236.2,
+   "z": 227.5,
+   "pieces": [
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     6.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ]
+   ]
+  },
+  "Lidar_A1M8": {
+   "cm3": 338.83,
+   "cm2": 289.56,
+   "cm2_h": 124.12,
+   "bbox": [
+    96.17,
+    70.0,
+    54.6
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.19,
+   "x": 228.51,
+   "z": 283.3
+  },
+  "MastBolt_1": {
+   "cm3": 2.02,
+   "cm2": 15.13,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    41.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0158,
+   "x": 45.0,
+   "z": 133.95
+  },
+  "MastBolt_2": {
+   "cm3": 2.02,
+   "cm2": 15.13,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    41.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0158,
+   "x": 45.0,
+   "z": 133.95
+  },
+  "MastBolt_3": {
+   "cm3": 2.02,
+   "cm2": 15.13,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    41.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0158,
+   "x": -45.0,
+   "z": 133.95
+  },
+  "MastBolt_4": {
+   "cm3": 2.02,
+   "cm2": 15.13,
+   "cm2_h": 3.96,
+   "bbox": [
+    12.0,
+    12.0,
+    41.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0158,
+   "x": -45.0,
+   "z": 133.95
+  },
+  "MastChannel_1": {
+   "cm3": 11.23,
+   "cm2": 132.59,
+   "cm2_h": 2.92,
+   "bbox": [
+    6.0,
+    16.0,
+    249.83
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0143,
+   "x": -30.13,
+   "z": 444.92
+  },
+  "MastChannel_2": {
+   "cm3": 11.23,
+   "cm2": 132.59,
+   "cm2_h": 2.92,
+   "bbox": [
+    6.0,
+    16.0,
+    249.83
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0143,
+   "x": -30.13,
+   "z": 695.75
+  },
+  "MastChannel_3": {
+   "cm3": 11.23,
+   "cm2": 132.59,
+   "cm2_h": 2.92,
+   "bbox": [
+    6.0,
+    16.0,
+    249.83
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0143,
+   "x": -30.13,
+   "z": 946.58
+  },
+  "MastCover_1": {
+   "cm3": 120.26,
+   "cm2": 974.76,
+   "cm2_h": 12.73,
+   "bbox": [
+    52.0,
+    52.0,
+    249.83
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1527,
+   "x": 0.01,
+   "z": 444.91
+  },
+  "MastCover_2": {
+   "cm3": 120.26,
+   "cm2": 974.76,
+   "cm2_h": 12.73,
+   "bbox": [
+    52.0,
+    52.0,
+    249.83
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1527,
+   "x": 0.01,
+   "z": 695.75
+  },
+  "MastCover_3": {
+   "cm3": 120.0,
+   "cm2": 973.93,
+   "cm2_h": 13.64,
+   "bbox": [
+    52.0,
+    52.0,
+    249.83
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1524,
+   "x": -0.04,
+   "z": 946.37
+  },
+  "MastRivnuts": {
+   "cm3": 1.01,
+   "cm2": 19.75,
+   "cm2_h": 10.12,
+   "bbox": [
+    9.8,
+    8.0,
+    619.5
+   ],
+   "solids": 6,
+   "tight": true,
+   "kg": 0.008,
+   "x": -16.55,
+   "z": 695.75,
+   "pieces": [
+    [
+     9.8,
+     8.0,
+     8.0
+    ],
+    [
+     9.8,
+     8.0,
+     8.0
+    ],
+    [
+     9.8,
+     8.0,
+     8.0
+    ],
+    [
+     9.8,
+     8.0,
+     8.0
+    ],
+    [
+     9.8,
+     8.0,
+     8.0
+    ],
+    [
+     9.8,
+     8.0,
+     8.0
+    ]
+   ]
+  },
+  "MastShroud": {
+   "cm3": 61.85,
+   "cm2": 444.43,
+   "cm2_h": 76.82,
+   "bbox": [
+    68.0,
+    96.0,
+    104.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0785,
+   "x": -1.31,
+   "z": 207.21
+  },
+  "MiniPCFrame": {
+   "cm3": 14.61,
+   "cm2": 130.92,
+   "cm2_h": 36.52,
+   "bbox": [
+    132.0,
+    142.0,
+    8.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0185,
+   "x": 163.23,
+   "z": 161.0
+  },
+  "MiniPCPads": {
+   "cm3": 1.53,
+   "cm2": 22.08,
+   "cm2_h": 18.0,
+   "bbox": [
+    115.0,
+    100.0,
+    1.7
+   ],
+   "solids": 4,
+   "tight": true,
+   "kg": 0.0019,
+   "x": 168.0,
+   "z": 200.35,
+   "pieces": [
+    [
+     15.0,
+     15.0,
+     1.7
+    ],
+    [
+     15.0,
+     15.0,
+     1.7
+    ],
+    [
+     15.0,
+     15.0,
+     1.7
+    ],
+    [
+     15.0,
+     15.0,
+     1.7
+    ]
+   ]
+  },
+  "MiniPCSpacers": {
+   "cm3": 8.55,
+   "cm2": 103.2,
+   "cm2_h": 5.5,
+   "bbox": [
+    80.0,
+    136.0,
+    65.2
+   ],
+   "solids": 8,
+   "tight": true,
+   "kg": 0.0231,
+   "x": 144.25,
+   "z": 169.23,
+   "pieces": [
+    [
+     8.0,
+     8.0,
+     18.0
+    ],
+    [
+     8.0,
+     8.0,
+     18.0
+    ],
+    [
+     8.0,
+     8.0,
+     18.0
+    ],
+    [
+     8.0,
+     8.0,
+     18.0
+    ],
+    [
+     8.0,
+     8.0,
+     44.2
+    ],
+    [
+     8.0,
+     8.0,
+     44.2
+    ],
+    [
+     8.0,
+     8.0,
+     44.2
+    ],
+    [
+     8.0,
+     8.0,
+     44.2
+    ]
+   ]
+  },
+  "MiniPCTray": {
+   "cm3": 48.31,
+   "cm2": 341.8,
+   "cm2_h": 322.07,
+   "bbox": [
+    132.0,
+    144.0,
+    3.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1304,
+   "x": 167.03,
+   "z": 155.5
+  },
+  "MiniPC_SER5Pro": {
+   "cm3": 584.38,
+   "cm2": 474.75,
+   "cm2_h": 275.0,
+   "bbox": [
+    125.0,
+    110.0,
+    42.5
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.455,
+   "x": 168.0,
+   "z": 178.25
+  },
+  "MotorCan_L": {
+   "cm3": 200.8,
+   "cm2": 280.61,
+   "cm2_h": 48.96,
+   "bbox": [
+    116.0,
+    19.0,
+    116.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0,
+   "x": 0.0,
+   "z": 0.0
+  },
+  "MotorCan_R": {
+   "cm3": 200.8,
+   "cm2": 280.61,
+   "cm2_h": 48.96,
+   "bbox": [
+    116.0,
+    19.0,
+    116.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0,
+   "x": 0.0,
+   "z": 0.0
+  },
+  "PackBars": {
+   "cm3": 19.19,
+   "cm2": 151.4,
+   "cm2_h": 127.93,
+   "bbox": [
+    53.0,
+    161.5,
+    3.0
+   ],
+   "solids": 2,
+   "tight": true,
+   "kg": 0.0518,
+   "x": -146.5,
+   "z": 207.7,
+   "pieces": [
+    [
+     20.0,
+     161.5,
+     3.0
+    ],
+    [
+     20.0,
+     161.5,
+     3.0
+    ]
+   ]
+  },
+  "PackBolt_1": {
+   "cm3": 1.2,
+   "cm2": 12.54,
+   "cm2_h": 1.27,
+   "bbox": [
+    9.0,
+    9.0,
+    84.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0094,
+   "x": -163.0,
+   "z": 176.66
+  },
+  "PackBolt_2": {
+   "cm3": 1.2,
+   "cm2": 12.54,
+   "cm2_h": 1.27,
+   "bbox": [
+    9.0,
+    9.0,
+    84.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0094,
+   "x": -163.0,
+   "z": 176.66
+  },
+  "PackBolt_3": {
+   "cm3": 1.2,
+   "cm2": 12.54,
+   "cm2_h": 1.27,
+   "bbox": [
+    9.0,
+    9.0,
+    84.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0094,
+   "x": -130.0,
+   "z": 176.66
+  },
+  "PackBolt_4": {
+   "cm3": 1.2,
+   "cm2": 12.54,
+   "cm2_h": 1.27,
+   "bbox": [
+    9.0,
+    9.0,
+    84.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0094,
+   "x": -130.0,
+   "z": 176.66
+  },
+  "PackPads": {
+   "cm3": 6.36,
+   "cm2": 113.32,
+   "cm2_h": 106.0,
+   "bbox": [
+    53.0,
+    132.5,
+    1.2
+   ],
+   "solids": 2,
+   "tight": true,
+   "kg": 0.0081,
+   "x": -146.5,
+   "z": 205.6,
+   "pieces": [
+    [
+     20.0,
+     132.5,
+     1.2
+    ],
+    [
+     20.0,
+     132.5,
+     1.2
+    ]
+   ]
+  },
+  "PackPosts": {
+   "cm3": 9.65,
+   "cm2": 113.02,
+   "cm2_h": 2.75,
+   "bbox": [
+    41.0,
+    157.5,
+    70.2
+   ],
+   "solids": 4,
+   "tight": true,
+   "kg": 0.0261,
+   "x": -146.5,
+   "z": 171.1,
+   "pieces": [
+    [
+     8.0,
+     8.0,
+     70.2
+    ],
+    [
+     8.0,
+     8.0,
+     70.2
+    ],
+    [
+     8.0,
+     8.0,
+     70.2
+    ],
+    [
+     8.0,
+     8.0,
+     70.2
+    ]
+   ]
+  },
+  "PedestalBolt_1": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": 201.0,
+   "z": 139.02
+  },
+  "PedestalBolt_2": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": 201.0,
+   "z": 139.02
+  },
+  "PlugCrossBolt_1": {
+   "cm3": 0.81,
+   "cm2": 5.72,
+   "cm2_h": 2.93,
+   "bbox": [
+    18.0,
+    10.0,
+    10.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0064,
+   "x": 19.23,
+   "z": 164.0
+  },
+  "PlugCrossBolt_10": {
+   "cm3": 0.81,
+   "cm2": 5.72,
+   "cm2_h": 2.93,
+   "bbox": [
+    10.0,
+    18.0,
+    10.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0064,
+   "x": -9.0,
+   "z": 156.0
+  },
+  "PlugCrossBolt_11": {
+   "cm3": 0.81,
+   "cm2": 5.72,
+   "cm2_h": 2.93,
+   "bbox": [
+    10.0,
+    18.0,
+    10.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0064,
+   "x": 9.0,
+   "z": 207.0
+  },
+  "PlugCrossBolt_12": {
+   "cm3": 0.81,
+   "cm2": 5.72,
+   "cm2_h": 2.93,
+   "bbox": [
+    10.0,
+    18.0,
+    10.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0064,
+   "x": -9.0,
+   "z": 207.0
+  },
+  "PlugCrossBolt_13": {
+   "cm3": 0.81,
+   "cm2": 5.72,
+   "cm2_h": 2.93,
+   "bbox": [
+    10.0,
+    18.0,
+    10.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0064,
+   "x": 9.0,
+   "z": 156.0
+  },
+  "PlugCrossBolt_14": {
+   "cm3": 0.81,
+   "cm2": 5.72,
+   "cm2_h": 2.93,
+   "bbox": [
+    10.0,
+    18.0,
+    10.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0064,
+   "x": -9.0,
+   "z": 156.0
+  },
+  "PlugCrossBolt_15": {
+   "cm3": 0.81,
+   "cm2": 5.72,
+   "cm2_h": 2.93,
+   "bbox": [
+    10.0,
+    18.0,
+    10.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0064,
+   "x": 9.0,
+   "z": 207.0
+  },
+  "PlugCrossBolt_16": {
+   "cm3": 0.81,
+   "cm2": 5.72,
+   "cm2_h": 2.93,
+   "bbox": [
+    10.0,
+    18.0,
+    10.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0064,
+   "x": -9.0,
+   "z": 207.0
+  },
+  "PlugCrossBolt_2": {
+   "cm3": 0.81,
+   "cm2": 5.72,
+   "cm2_h": 2.93,
+   "bbox": [
+    18.0,
+    10.0,
+    10.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0064,
+   "x": 19.23,
+   "z": 164.0
+  },
+  "PlugCrossBolt_3": {
+   "cm3": 0.81,
+   "cm2": 5.72,
+   "cm2_h": 2.93,
+   "bbox": [
+    18.0,
+    10.0,
+    10.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0064,
+   "x": 19.23,
+   "z": 215.0
+  },
+  "PlugCrossBolt_4": {
+   "cm3": 0.81,
+   "cm2": 5.72,
+   "cm2_h": 2.93,
+   "bbox": [
+    18.0,
+    10.0,
+    10.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0064,
+   "x": 19.23,
+   "z": 215.0
+  },
+  "PlugCrossBolt_5": {
+   "cm3": 0.81,
+   "cm2": 5.72,
+   "cm2_h": 2.93,
+   "bbox": [
+    18.0,
+    10.0,
+    10.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0064,
+   "x": -19.23,
+   "z": 164.0
+  },
+  "PlugCrossBolt_6": {
+   "cm3": 0.81,
+   "cm2": 5.72,
+   "cm2_h": 2.93,
+   "bbox": [
+    18.0,
+    10.0,
+    10.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0064,
+   "x": -19.23,
+   "z": 164.0
+  },
+  "PlugCrossBolt_7": {
+   "cm3": 0.81,
+   "cm2": 5.72,
+   "cm2_h": 2.93,
+   "bbox": [
+    18.0,
+    10.0,
+    10.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0064,
+   "x": -19.23,
+   "z": 215.0
+  },
+  "PlugCrossBolt_8": {
+   "cm3": 0.81,
+   "cm2": 5.72,
+   "cm2_h": 2.93,
+   "bbox": [
+    18.0,
+    10.0,
+    10.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0064,
+   "x": -19.23,
+   "z": 215.0
+  },
+  "PlugCrossBolt_9": {
+   "cm3": 0.81,
+   "cm2": 5.72,
+   "cm2_h": 2.93,
+   "bbox": [
+    10.0,
+    18.0,
+    10.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0064,
+   "x": 9.0,
+   "z": 156.0
+  },
+  "PowerBlock": {
+   "cm3": 904.05,
+   "cm2": 577.5,
+   "cm2_h": 258.3,
+   "bbox": [
+    123.0,
+    105.0,
+    70.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.7885,
+   "x": 166.5,
+   "z": 195.0
+  },
+  "PowerSpacers": {
+   "cm3": 2.89,
+   "cm2": 35.74,
+   "cm2_h": 2.75,
+   "bbox": [
+    63.0,
+    97.0,
+    21.0
+   ],
+   "solids": 4,
+   "tight": true,
+   "kg": 0.0078,
+   "x": 162.5,
+   "z": 146.5,
+   "pieces": [
+    [
+     8.0,
+     8.0,
+     21.0
+    ],
+    [
+     8.0,
+     8.0,
+     21.0
+    ],
+    [
+     8.0,
+     8.0,
+     21.0
+    ],
+    [
+     8.0,
+     8.0,
+     21.0
+    ]
+   ]
+  },
+  "PowerTray": {
+   "cm3": 38.4,
+   "cm2": 271.94,
+   "cm2_h": 257.03,
+   "bbox": [
+    123.0,
+    105.0,
+    3.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1037,
+   "x": 166.54,
+   "z": 158.5
+  },
+  "PowerTrayBolt_1": {
+   "cm3": 0.42,
+   "cm2": 4.72,
+   "cm2_h": 1.01,
+   "bbox": [
+    8.0,
+    8.0,
+    30.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0033,
+   "x": 135.0,
+   "z": 146.52
+  },
+  "PowerTrayBolt_2": {
+   "cm3": 0.42,
+   "cm2": 4.72,
+   "cm2_h": 1.01,
+   "bbox": [
+    8.0,
+    8.0,
+    30.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0033,
+   "x": 135.0,
+   "z": 146.52
+  },
+  "PowerTrayBolt_3": {
+   "cm3": 0.42,
+   "cm2": 4.72,
+   "cm2_h": 1.01,
+   "bbox": [
+    8.0,
+    8.0,
+    30.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0033,
+   "x": 190.0,
+   "z": 146.52
+  },
+  "PowerTrayBolt_4": {
+   "cm3": 0.42,
+   "cm2": 4.72,
+   "cm2_h": 1.01,
+   "bbox": [
+    8.0,
+    8.0,
+    30.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0033,
+   "x": 190.0,
+   "z": 146.52
+  },
+  "Ref_CGBall": {
+   "cm3": 113.1,
+   "cm2": 113.1,
+   "cm2_h": 73.88,
+   "bbox": [
+    60.0,
+    60.0,
+    60.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0,
+   "x": 0.0,
+   "z": 0.0
+  },
+  "Ref_CGPlane": {
+   "cm3": 424.74,
+   "cm2": 4280.11,
+   "cm2_h": 4247.43,
+   "bbox": [
+    520.0,
+    520.0,
+    2.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0,
+   "x": 0.0,
+   "z": 0.0
+  },
+  "ShelfBolt_1": {
+   "cm3": 1.13,
+   "cm2": 11.92,
+   "cm2_h": 1.27,
+   "bbox": [
+    9.0,
+    9.0,
+    79.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0089,
+   "x": 110.0,
+   "z": 174.11
+  },
+  "ShelfBolt_2": {
+   "cm3": 1.13,
+   "cm2": 11.92,
+   "cm2_h": 1.27,
+   "bbox": [
+    9.0,
+    9.0,
+    79.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0089,
+   "x": 175.0,
+   "z": 174.11
+  },
+  "ShelfBolt_3": {
+   "cm3": 1.13,
+   "cm2": 11.92,
+   "cm2_h": 1.27,
+   "bbox": [
+    9.0,
+    9.0,
+    79.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0089,
+   "x": 110.0,
+   "z": 174.11
+  },
+  "ShelfBolt_4": {
+   "cm3": 1.13,
+   "cm2": 11.92,
+   "cm2_h": 1.27,
+   "bbox": [
+    9.0,
+    9.0,
+    79.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0089,
+   "x": 182.0,
+   "z": 174.11
+  },
+  "ShelfPlate": {
+   "cm3": 48.31,
+   "cm2": 341.8,
+   "cm2_h": 322.07,
+   "bbox": [
+    132.0,
+    144.0,
+    3.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.1304,
+   "x": 167.03,
+   "z": 202.7
+  },
+  "ShroudBolt_1": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": 25.0,
+   "z": 149.02
+  },
+  "ShroudBolt_2": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": 25.0,
+   "z": 149.02
+  },
+  "ShroudBolt_3": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": -25.0,
+   "z": 149.02
+  },
+  "ShroudBolt_4": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": -25.0,
+   "z": 149.02
+  },
+  "ShroudInserts": {
+   "cm3": 0.27,
+   "cm2": 6.02,
+   "cm2_h": 0.94,
+   "bbox": [
+    58.6,
+    58.6,
+    5.7
+   ],
+   "solids": 4,
+   "tight": true,
+   "kg": 0.0023,
+   "x": 0.0,
+   "z": 247.15,
+   "pieces": [
+    [
+     4.6,
+     4.6,
+     5.7
+    ],
+    [
+     4.6,
+     4.6,
+     5.7
+    ],
+    [
+     4.6,
+     4.6,
+     5.7
+    ],
+    [
+     4.6,
+     4.6,
+     5.7
+    ]
+   ]
+  },
+  "ShroudSleeves": {
+   "cm3": 0.41,
+   "cm2": 7.46,
+   "cm2_h": 2.75,
+   "bbox": [
+    58.0,
+    90.0,
+    3.0
+   ],
+   "solids": 4,
+   "tight": true,
+   "kg": 0.0011,
+   "x": 0.0,
+   "z": 147.5,
+   "pieces": [
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ]
+   ]
+  },
+  "SkirtBolt_B1": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": -229.0,
+   "z": 139.02
+  },
+  "SkirtBolt_B2": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": -229.0,
+   "z": 139.02
+  },
+  "SkirtBolt_B3": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": -229.0,
+   "z": 139.02
+  },
+  "SkirtBolt_BL1": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": -127.4,
+   "z": 139.02
+  },
+  "SkirtBolt_BL2": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": -188.6,
+   "z": 139.02
+  },
+  "SkirtBolt_BL3": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": -223.9,
+   "z": 139.02
+  },
+  "SkirtBolt_BR1": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": -127.4,
+   "z": 139.02
+  },
+  "SkirtBolt_BR2": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": -188.6,
+   "z": 139.02
+  },
+  "SkirtBolt_BR3": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": -223.9,
+   "z": 139.02
+  },
+  "SkirtBolt_F1": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": 289.0,
+   "z": 139.02
+  },
+  "SkirtBolt_F2": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": 289.0,
+   "z": 139.02
+  },
+  "SkirtBolt_FL1": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": 187.4,
+   "z": 139.02
+  },
+  "SkirtBolt_FL2": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": 248.6,
+   "z": 139.02
+  },
+  "SkirtBolt_FL3": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": 283.9,
+   "z": 139.02
+  },
+  "SkirtBolt_FR1": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": 187.4,
+   "z": 139.02
+  },
+  "SkirtBolt_FR2": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": 248.6,
+   "z": 139.02
+  },
+  "SkirtBolt_FR3": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": 283.9,
+   "z": 139.02
+  },
+  "SkirtBolt_L1": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": 118.1,
+   "z": 139.02
+  },
+  "SkirtBolt_R1": {
+   "cm3": 0.38,
+   "cm2": 4.92,
+   "cm2_h": 2.26,
+   "bbox": [
+    12.0,
+    12.0,
+    14.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.003,
+   "x": 118.1,
+   "z": 139.02
+  },
+  "SkirtSleeves": {
+   "cm3": 1.96,
+   "cm2": 35.44,
+   "cm2_h": 13.06,
+   "bbox": [
+    526.0,
+    486.0,
+    3.0
+   ],
+   "solids": 19,
+   "tight": true,
+   "kg": 0.0053,
+   "x": 25.64,
+   "z": 137.5,
+   "pieces": [
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ],
+    [
+     8.0,
+     8.0,
+     3.0
+    ]
+   ]
+  },
+  "Spine": {
+   "cm3": 317.25,
+   "cm2": 1164.01,
+   "cm2_h": 1057.5,
+   "bbox": [
+    250.0,
+    290.0,
+    6.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.8566,
+   "x": -0.0,
+   "z": 127.0,
+   "typed_kg": 0.13
+  },
+  "TieBolt_1": {
+   "cm3": 1.73,
+   "cm2": 13.25,
+   "cm2_h": 6.33,
+   "bbox": [
+    12.0,
+    31.0,
+    12.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0136,
+   "x": -28.0,
+   "z": 104.0
+  },
+  "TieBolt_2": {
+   "cm3": 1.73,
+   "cm2": 13.25,
+   "cm2_h": 6.33,
+   "bbox": [
+    12.0,
+    31.0,
+    12.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0136,
+   "x": 28.0,
+   "z": 104.0
+  },
+  "TieBolt_3": {
+   "cm3": 1.73,
+   "cm2": 13.25,
+   "cm2_h": 6.33,
+   "bbox": [
+    12.0,
+    31.0,
+    12.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0136,
+   "x": -28.0,
+   "z": 104.0
+  },
+  "TieBolt_4": {
+   "cm3": 1.73,
+   "cm2": 13.25,
+   "cm2_h": 6.33,
+   "bbox": [
+    12.0,
+    31.0,
+    12.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.0136,
+   "x": 28.0,
+   "z": 104.0
+  },
+  "TieBracket_L": {
+   "cm3": 40.73,
+   "cm2": 188.65,
+   "cm2_h": 96.14,
+   "bbox": [
+    120.0,
+    40.0,
+    40.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.11,
+   "x": -0.0,
+   "z": 113.55
+  },
+  "TieBracket_R": {
+   "cm3": 40.73,
+   "cm2": 188.65,
+   "cm2_h": 96.14,
+   "bbox": [
+    120.0,
+    40.0,
+    40.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.11,
+   "x": -0.0,
+   "z": 113.55
+  },
+  "TiltFork": {
+   "cm3": 463.1,
+   "cm2": 962.23,
+   "cm2_h": 612.88,
+   "bbox": [
+    138.0,
+    221.0,
+    139.5
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.5881,
+   "x": -7.11,
+   "z": 1097.88,
+   "typed_kg": 0.15
+  },
+  "TiltServo": {
+   "cm3": 52.8,
+   "cm2": 85.6,
+   "cm2_h": 26.4,
+   "bbox": [
+    30.0,
+    44.0,
+    40.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.3,
+   "x": -10.0,
+   "z": 1200.0
+  },
+  "ToF_B": {
+   "cm3": 2.82,
+   "cm2": 12.88,
+   "cm2_h": 5.85,
+   "bbox": [
+    11.7,
+    25.0,
+    11.66
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.012,
+   "x": -228.2,
+   "z": 190.56
+  },
+  "ToF_F": {
+   "cm3": 2.82,
+   "cm2": 12.88,
+   "cm2_h": 5.85,
+   "bbox": [
+    11.7,
+    25.0,
+    11.66
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 0.012,
+   "x": 288.2,
+   "z": 190.56
+  },
+  "Tyre_L": {
+   "cm3": 1034.27,
+   "cm2": 709.26,
+   "cm2_h": 169.1,
+   "bbox": [
+    173.0,
+    44.0,
+    173.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 3.75,
+   "x": -0.0,
+   "z": 86.5
+  },
+  "Tyre_R": {
+   "cm3": 1034.27,
+   "cm2": 709.26,
+   "cm2_h": 169.1,
+   "bbox": [
+    173.0,
+    44.0,
+    173.0
+   ],
+   "solids": 1,
+   "tight": true,
+   "kg": 3.75,
+   "x": -0.0,
+   "z": 86.5
+  }
+ }
+}

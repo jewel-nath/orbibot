@@ -1,0 +1,37 @@
+(version 1)
+
+# OrbiBot controller — custom design rules
+#
+# Why this file exists
+# --------------------
+# Net-class clearances are ROUTING rules: they say how far apart this design
+# may place copper it controls. They are meaningless inside a purchased
+# package's land pattern, which is fixed by the manufacturer's drawing and
+# cannot be changed without changing the part.
+#
+# Without the rules below, DRC reported 67 violations, every one of them
+# between two pads of the SAME footprint -- the STM32's 0.5 mm LQFP-64 pitch,
+# the DRV8874's HTSSOP, the USB-C receptacle, and so on. None was a design
+# error, and all 67 masked any real one.
+#
+# These rules do not switch the check off. They lower it to 0.15 mm, the
+# tightest gap any land pattern in this design actually uses (the LTC2954's
+# TSOT-23-8 and the INA226's VSSOP-10, both 0.150 mm). A footprint edited
+# below that fires DRC again, which is the point.
+#
+# Scope: "A.Reference == B.Reference" is true only when both pads belong to
+# one footprint -- all 180 references on this board are present and unique.
+# Verified narrow: with an artificial 2 mm pad clearance forced on, these
+# rules removed all 279 same-footprint violations and left all inter-footprint
+# ones standing.
+#
+# NOT settled by this file: whether a 0.15 mm outer-copper gap is inside the
+# fab's capability on 2 oz copper. See circuit/layout-rules.md.
+
+(rule "intra-footprint pad clearance"
+    (constraint clearance (min 0.15mm))
+    (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == B.Reference"))
+
+(rule "intra-footprint pad hole clearance"
+    (constraint hole_clearance (min 0.15mm))
+    (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == B.Reference"))

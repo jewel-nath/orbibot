@@ -1,0 +1,116 @@
+# build/build-layout.py recorded 2026-09-24 by checks/record-build.py
+# inputs build/build-layout.py=5dbf8c37bea4 build/v1/params_v1.py=02c0ac90e2f2 build/v1/part_mass_v1.py=f91d4a5594b5
+  lid plate          2068.37 cm2, 620.512 cm3, 0.788050 kg; Z 250.0..253.0
+  column plug        0.309 kg; CG Z 1058.2 mm
+  plug cross joint   8 M4, Z 1063.50 / 1019.50, thread 6.00 mm
+
+==============================================================
+  chassis-layout-v1
+==============================================================
+  objects            61
+  column             fixed 822 mm, head tilts -20/+10 deg
+  total mass         25.0 kg   (all of it modelled geometry)
+  CG height          262 mm
+
+  where the mass is                    kg   %mass  %moment    its Z
+  drive + running gear              11.03   44.1%    15.0%     89 mm
+      hub motor + tyre    x2         7.50   30.0%     9.9%     87 mm
+      caster + swivel     x4         2.60   10.4%     3.5%     88 mm
+      dropout plate       x2         0.16    0.6%     0.2%     91 mm
+      spine cross-member             0.52    2.1%     1.0%    127 mm
+      dropout tie bracket x2         0.24    1.0%     0.4%    112 mm
+  structure                          4.23   16.9%    11.1%    173 mm
+      deck 1                         1.69    6.8%     3.5%    134 mm
+      base skirt, 4 panels           1.02    4.1%     3.0%    194 mm
+      base lid, 4 plates             0.79    3.1%     3.0%    252 mm
+      front bumper                   0.30    1.2%     0.4%     95 mm
+      mast foot                      0.42    1.7%     1.2%    185 mm
+      mast bolt sleeves  x4          0.01    0.0%     0.0%    145 mm
+  column + mast cover                1.40    5.6%    14.3%    673 mm
+      column tube + brackets         0.90    3.6%     9.1%    660 mm
+      mast cover, 3 segments         0.45    1.8%     4.8%    696 mm
+      rear cable channel, 3 pieces   0.04    0.2%     0.4%    696 mm
+  power + compute                    5.54   22.1%    15.3%    181 mm
+      battery, 8S LiFePO4 + tray     2.82   11.3%     7.4%    172 mm
+      mini PC, SER5 Pro              0.46    1.8%     1.1%    160 mm
+      control shelf, assumed         0.77    3.1%     2.5%    215 mm
+      power block, reserved          0.90    3.6%     2.4%    173 mm
+      deck 2, waist plate            0.20    0.8%     0.8%    254 mm
+      driver ZLAC8015D               0.40    1.6%     1.1%    186 mm
+  sensors + head                     2.82   11.3%    44.2%   1028 mm
+      ToF x2 + cliff pair x2         0.05    0.2%     0.1%    157 mm
+      head shell                     0.31    1.2%     5.6%   1198 mm
+      7in display panel              0.30    1.2%     5.6%   1215 mm
+      speaker                        0.35    1.4%     6.0%   1125 mm
+      camera + mics                  0.15    0.6%     3.0%   1292 mm
+      tilt servo                     0.30    1.2%     5.5%   1200 mm
+      tilt fork + 6061 plug + sleeves x4   0.90    3.6%    14.9%   1084 mm
+      RPLIDAR A1M8 + pedestal        0.32    1.3%     1.2%    247 mm
+      RealSense D435                 0.15    0.6%     2.4%   1050 mm
+
+  A part above Z 262 lowers the CG when lightened; below, it raises it.
+
+  CG fore/aft        X +12.2 mm from the drive axle  -  the support below is measured from it
+
+  tip sideways       35.9 deg   (tips at 7.11 m/s2)
+  tip forward        31.8 deg   (needs 171mm at 6.4 m/s2, has 163) ONLY WITH THE BUMPER
+                     front caster is at 215, but it TRAILS 40
+  tip rearward       31.0 deg
+  swept radius       332 mm  (664 dia)  set by CasterWheel_RL
+  caster reach       366 mm while it swivels to follow  (731 dia)
+  corner radius      150 mm  -  square corners would be 391 (781 dia)
+  bumper             30 mm travel  ->  4.0 m/s2 not 6.4, so it needs 107mm not 171
+
+  axle Z             86.5     wheel top Z 173.0
+  deck top Z         138.0     arch height 43.0
+  ground clearance   130.0 mm
+  width over tyres   424 mm   base 540 x 500
+
+  wheel clashes      none
+  skirt foot flange  15 mm inboard, Z 138..141 - fouls nothing on deck 1
+  flange ON deck 1   L 59%  B 98%  R 56%  F 100%
+  casters            128 mm tall on a 2 mm shim, wheel 100 x 32 trailing 40
+  caster stems       boss + 5 mm under deck 1  FL 100%  FR 100%  RL 100%  RR 100%  OK
+  skirt lid seat     15 mm inboard, Z 247..250 - fouls nothing under the lid
+  the lid lands on   318 cm2 - 54 on the wall top, 263 on the seat
+  nearest to the seat Driver_Terminals at 17.0 mm off the inner face, so 2.0 mm clear of a 15 mm seat
+
+  interference       none
+
+  cliff sensors      X 292, 117mm ahead of the front contact patch
+                     stops in time up to 0.99 m/s (brake 5.0 m/s2, 20ms latency) OK
+
+  lidar A1M8         X 245, scan plane Z 293, waist slot Z 258-320
+  clear arc          349 deg of 360, longest run 349 deg  OK
+  blocked by         Column                 11 deg
+
+  column             Z 250 - 1072  (822 long, 40 sq x 2 wall)
+  column material    6061-T6 aluminium, 0.90 kg
+  head               Z 1200, tilt -20 to +10 deg - the only joint
+  column stiffness   27.4 N/mm, 0.5 mm head sway at 6.4 m/s2, 16.6 Hz first mode
+  depth cam Z        1050  (on the column, fixed)
+  head swept radius  101 mm  (base 332)
+  head sweep         clears TiltFork by 3.00 mm at -20.0 deg
+  head sweep         clears the fork plate by 3.90 mm at -10.5 deg
+
+  head height sweep
+  column + head are 15% of the mass and 55% of the moment.
+  'needs' is the caster geometry that head height demands; we have
+  half-width 190 and front 163 (after 40mm of caster trail and
+  the CG's +12.2; a taller head shifts that a little).
+  head mm   CG mm   side    tips at     needs half  needs front
+  at 1800 the front support spare is -61.8 mm of 163
+  1200      262     35.9    7.11 m/s2   134 mm      171 mm      only with the bumper
+  1300      275     34.6    6.77 m/s2   140 mm      179 mm      only with the bumper
+  1400      288     33.4    6.46 m/s2   147 mm      188 mm      only with the bumper
+  1500      302     32.2    6.17 m/s2   154 mm      197 mm      only with the bumper
+  1600      316     31.0    5.90 m/s2   161 mm      206 mm      only with the bumper
+  1700      330     29.9    5.65 m/s2   168 mm      215 mm      only with the bumper
+  1800      345     28.9    5.41 m/s2   176 mm      225 mm      only with the bumper
+==============================================================
+  data files       out/v1/print-geometry.json and model-volumes.json rewritten
+  CG marker          Ref_CGBall at X +12.2 Z 262, Ref_CGPlane r 260
+
+saved chassis/cad/chassis-layout-v1.FCStd
+  model bbox         X -275..300  Y -260..260  Z 0..1305
+  GuiDocument.xml    written - 63 objects visible, isometric camera framed to 1566 mm

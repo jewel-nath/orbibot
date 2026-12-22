@@ -1,0 +1,16 @@
+as drawn                       sim        CAD
+  mass, kg                  28.587     28.580
+  CG height, mm             245.33     245.32
+  CG ahead of axle, mm       15.50      15.50
+standing, after 3 s
+  lean                       0.045 deg
+  sink into the floor         0.21 mm
+  caster_FL                   12.9 N    4.6 %
+  caster_FR                   12.8 N    4.6 %
+  caster_RL                    0.3 N    0.1 %
+  caster_RR                    0.3 N    0.1 %
+  wheel_L                    127.5 N   45.5 %
+  wheel_R                    126.6 N   45.2 %
+  sum                        280.4 N against a weight of 280.4 N
+  on the drive wheels         90.6 %  (set by the ASSUMED contact stiffness, not a measurement)
+  speed                         70 x real time

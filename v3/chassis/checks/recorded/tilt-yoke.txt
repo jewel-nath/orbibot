@@ -1,0 +1,189 @@
+
+========================================================================
+  WHAT THE TILT YOKE HAS TO DO
+========================================================================
+  ADR-0007 decided it is PETG. It is the last lumped placeholder
+  in the robot, it floats at both ends, and the only moving joint
+  above the wheels hangs on it.
+
+  as drawn                   30 x 120 x 120 solid box
+  its mass                   0.902 kg, DRAWN 2026-09-22
+  what tilts on it           1.407 kg of head
+  tilt range                 -20 to +10 deg
+  joints waiting on it       2 of shell-fixing.py's 5
+
+------------------------------------------------------------------------
+  1. THE HOLDING TORQUE, AND THE COMMENT THAT SAYS THERE IS NONE
+------------------------------------------------------------------------
+  build-layout.py lays the head out about the axis and concludes:
+    "0.3 kg at 15mm is 0.04 N.m of imbalance - nothing to the
+     servo."
+
+  that 15 mm is a Z offset. Gravity acts along Z, so upright it
+  is not a lever at all:
+
+    the display alone at    +0 deg   0.0000 N.m
+    the display alone at   -20 deg   0.0151 N.m
+
+  what DOES make a lever is the offset across X, and nothing
+  computed it. The head's centre of mass is at X +4.97 and the
+  axis is a REAR bracket:
+
+  axis taken at                       X      holding
+  the yoke's mid-depth           -45.0     0.690 N.m
+  the yoke's front face          -30.0     0.483 N.m
+  the head's back face           -27.5     0.448 N.m
+
+  !! 0.690 N.m AGAINST THE COMMENT'S 0.04 - 17 TIMES IT, and
+     it is not the same quantity. The comment balanced the
+     head in the one direction gravity cannot pull it. The
+     head is a 1.41 kg cantilever 50 mm in front of its own
+     pivot, and that is what the drive holds.
+
+------------------------------------------------------------------------
+  2. THROUGH THE TILT RANGE
+------------------------------------------------------------------------
+  the Z offset does become a lever once the head leans - the CG
+  is 6.1 mm below the axis - but it never turns the sign:
+
+  angle               lever      holding
+          -20 deg      49.0 mm     0.677 N.m
+          -10 deg      50.3 mm     0.694 N.m
+           +0 deg      50.0 mm     0.690 N.m
+          +10 deg      48.2 mm     0.665 N.m
+
+  -> it never drops below 0.665 N.m. There is no angle at
+     which the drive can be let go, so whatever holds it holds
+     it the whole time - and NO SERVO IS SELECTED. TiltServo
+     is a 0.30 kg box, 21 % of the head it is supposed to
+     move, and nothing in components.md names a part or a torque.
+
+------------------------------------------------------------------------
+  3. AND A SHOVE BACKDRIVES IT
+------------------------------------------------------------------------
+  params.SHOVE_N is 515 N and it lands at Z 1200, which IS the
+  tilt axis. Where on the head it lands decides everything:
+
+  applied at                        Z about the axis
+  the head's top edge           1305        54.1 N.m
+  the display centre            1215         7.7 N.m
+  the axis itself               1200         0.0 N.m
+  the head's bottom edge        1095        54.1 N.m
+
+  !! 54.1 N.m against 0.690 of holding: 78 TIMES. A shove on the
+     head's edge turns the tilt whatever the drive is, unless the
+     drive is self-locking or braked - and CLAUDE.md forbids
+     assuming a power-off brake. Nothing states one either way.
+     This is not a failure: it may be the RIGHT behaviour, a
+     head that gives rather than breaks. But it is undecided,
+     and a head that gives has to have somewhere to give TO.
+
+------------------------------------------------------------------------
+  4. THE SECTION IS NOT THE PROBLEM
+------------------------------------------------------------------------
+  the shove also has to reach the column. From Z 1200 down to the
+  column top at 1071.5 is 128.5 mm, so the yoke's own section carries
+  66.2 N.m:
+
+  section                            stress      vs PETG
+  solid, 120 x 30                   3.68 MPa       12.2x
+  shelled at 2.5 mm                 8.25 MPa        5.5x
+
+  -> both clear it comfortably. The box is generous for what it
+     carries, which is why the section was never the question.
+
+------------------------------------------------------------------------
+  5. THE JOINT TO THE COLUMN IS
+------------------------------------------------------------------------
+  66.2 N.m into a 40 mm tube. ADR-0007 made this joint PINNED,
+  so the moment is a couple across two bolt rows and what limits
+  each bolt is the printed wall BEARING on it - 45 MPa x d x
+  2.5 mm. Spacing the rows is the only way down:
+
+  bolt     per bolt        2 bolts        4 bolts
+              bears         socket         socket
+  M3          338 N      205 mm NO      107 mm ok
+  M4          450 N      159 mm NO       86 mm ok
+  M5          562 N      133 mm NO       74 mm ok
+  M6          675 N      116 mm ok       67 mm ok
+
+  the yoke is 120 mm tall, so that is the socket it has
+  room for. 1 of 4 sizes fit on two bolts and 4 of 4 on four.
+  -> doubling the bolts halves the spacing, and that is what
+     brings M3, M4, M5 inside the part. This chooses none of them.
+
+------------------------------------------------------------------------
+  6. BUT THE SOCKET LANDS INSIDE THE SHROUD
+------------------------------------------------------------------------
+  A RECORD: ColumnShroud went with the tower on 2026-09-23.
+  a socket reaches DOWN the column, and today the yoke starts
+  exactly AT the column top - the overlap is 0 mm. ColumnShroud
+  is built from Z 960 to Z 1072, which is the column's whole
+  top. So the socket wants space the shroud already has:
+
+  bolt         socket   reaches to Z clash
+  M3            107 mm          964 INSIDE the shroud
+  M4             86 mm          986 INSIDE the shroud
+  M5             74 mm          998 INSIDE the shroud
+  M6             67 mm         1004 INSIDE the shroud
+
+  !! 4 OF 4 CLASH. Every socket deep enough to carry the
+     moment starts inside the shroud, because the shroud
+     covers the column to its very top. Three ways out and
+     this study picks none: end the shroud lower, let the
+     yoke sit OVER the shroud at a bigger diameter, or put a
+     metal insert in the column top and bolt to that instead
+     - which is the mast foot's answer turned upside down.
+     the middle one is not free: it moves the bearing host
+     from a 2.0 mm 6061 tube to a 2.5 mm PRINTED shell, and
+     45 MPa against 276 takes each M4 bolt from 2208 N to
+     450.
+
+------------------------------------------------------------------------
+  7. AND WHAT IT WEIGHS, WHICH THE DRAWING NOW SAYS
+------------------------------------------------------------------------
+  the fork was drawn on 2026-09-22, so this stopped being a
+  range. 579 cm3 across 3 parts, 0.902 kg at Z 1084:
+
+                                 kg   vs the box     robot CG
+  the box, 25 % infill       0.232       0.082        +2.7 mm
+  the box, solid             0.633       0.483       +15.5 mm
+  AS DRAWN                   0.902       0.752       +22.5 mm
+
+  !! THE DRAWN PART IS HEAVIER THAN THIS STUDY'S OWN WORST CASE.
+     The band above priced a PRINTED BOX and the joint needed
+     metal: ColumnTopPlug is 0.309 kg of 6061 on its own, which is
+     34 % of the whole fork and was in no estimate anywhere.
+
+  all of it at Z 1084. The column and head carry most of the
+  robot's moment (build-layout-v3.md has the shares), so this is the
+  worst place on the robot to add any - and the arms print at
+  100 % infill because yoke-fork.py's stresses are taken on the
+  section the CAD shows.
+
+------------------------------------------------------------------------
+  WHAT THIS DOES NOT DO
+------------------------------------------------------------------------
+  - THIS STUDY still draws nothing, but the FORK IS DRAWN: the
+    box became TiltFork, ColumnTopPlug and ForkSleeves on
+    2026-09-22. Sections 1 to 3 below were computed about a REAR
+    BRACKET, which is the axis ADR-0008 replaced, so they are
+    the record of why it was moved rather than live figures.
+  - sections 5 and 6 are SUPERSEDED by yoke-fork.md. Its finding
+    was that a socket outside the tube clashes with the shroud
+    and a spigot INSIDE the bore never meets it, so the three
+    ways past the shroud were answers to the wrong question.
+  - it still selects no servo, no bearing and no drive, and
+    the end stops ADR-0008 made load-bearing are not designed.
+  - the tilt axis's X was not stated anywhere when this was
+    written. ADR-0008 states it: X 0.0, on the column
+    centreline. The holding figures above are for the old one.
+  - the head's mass is the MODELLED one and four of its five
+    parts are assigned masses, not weighed. The servo among
+    them, and it is the part that does not exist.
+  - no dynamics. A head that is accelerated, or stopped, asks
+    more of the drive than a head that is held, and nothing
+    here or anywhere else in this repo computes that.
+  - PETG at 45 MPa is ASSUMED, as it is in every study that
+    touches this material.
+========================================================================

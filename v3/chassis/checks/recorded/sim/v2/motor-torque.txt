@@ -1,0 +1,29 @@
+# sim/motor-torque.py --layout v2 recorded 2026-10-13 by checks/check-figure-drift.py --record sim/v2/motor-torque
+# inputs build/v2/frozen/studies/drive-check.py=ec7909a693fa build/v2/frozen/vendor_specs.py=b50606ef89b7 sim/export-sim-model.py=fb7306f81c7c sim/motor-torque.py=30f137912a3f sim/sim_layout.py=9fea544e3e56 sim/sim_model.py=272370ac7845 sim/sim_run.py=8770500985e3
+# model v2 build/build-layout-v2.py=2bf712a89f36 build/v2/__init__.py=b3a463bd62a3 build/v2/base_shell.py=9d3adeeb78e4 build/v2/bumper.py=0ec72213700f build/v2/casters.py=ee5437e07ad8 build/v2/decks.py=c410cecf2658 build/v2/drive.py=30648652c40d build/v2/dxf.py=7ab5e3f422b6 build/v2/fixings.py=877b2397341b build/v2/flat.py=726ba88f84c4 build/v2/frozen/decisions.py=aceafcb351c3 build/v2/frozen/params.py=21a1d689a70f build/v2/frozen/part_mass.py=be41d75070a5 build/v2/head.py=9949d8141331 build/v2/hold_downs.py=5ec4dee907d6 build/v2/mast.py=db5063c1655f build/v2/mast_foot.py=07bf342a6f68 build/v2/palette.py=d7615cc3b491 build/v2/payload.py=cf5429112c3f build/v2/sensors.py=6794b1c01602 build/v2/shapes.py=ab19897b6f39 build/v2/tilt_fork.py=3177531cddfe build/v2/tool_paths.py=5a427012e610
+# mujoco 3.14.0
+# body e69f790c9874
+Torque per drive wheel on carpet, N.m: the motor is rated 6, peak 18
+                                    as drawn            with the arm allowance
+  case                          28.6 kg: paper  sim   33.6 kg: paper  sim
+  speeding up at 0.5 m/s²              2.80  3.02           3.29  3.51
+  cruising at 0.8 m/s                  2.18  2.21           2.57  2.58
+  5° ramp, cruising                    3.23  3.26           3.80  3.82
+  wheel speed cruising: 87 RPM, 55 % of the rated 160
+  tyres: slip at most 0.001 m/s while cruising (slipping above 0.05)
+  carpet check: towing the robot at 0.8 m/s, motors off, takes 50.96 N against mu 0.18 x its weight, 50.48 N
+
+Into a square step on carpet: how far it gets
+                             5 mm             10 mm            15 mm            20 mm            
+  as built, 0.2 m/s          held: front      held: front      held: front      held: front      
+  as built, 0.8 m/s          held: front      held: front      held: front      held: front      
+  springs 3 mm, 0.2 m/s      all wheels up    held: front      held: front      held: front      
+  springs 6 mm, 0.2 m/s      all wheels up    all wheels up    held: front      held: front      
+  springs 12 mm, 0.2 m/s     all wheels up    all wheels up    all wheels up    all wheels up    
+  springs: each drive wheel on one with this much travel; the model as built has none
+  a rigid chassis lifts the drive axle 56 % of the step's height as the front casters climb: 2.8 mm at 5, 5.6 mm at 10, 8.4 mm at 15, 11.1 mm at 20
+  a lone drive wheel pressed slowly on a square edge climbs it on grip alone at a grip of 0.36 at 5 mm, 0.53 at 10 mm, 0.68 at 15 mm, 0.83 at 20 mm; the tyre's here is 0.8
+  drive-check.py's torque to lift a drive wheel over 20 mm: 3.10-7.76 N.m as drawn, inside the motor's 18
+
+  ASSUMED: carpet rolling mu 0.18, tyre grip 0.8, the driver's speed loop (sim_model.py),
+  a rigid robot on stiff contacts, a square step, the drive wheels' springs

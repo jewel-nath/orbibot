@@ -1,0 +1,215 @@
+
+========================================================================
+  THE TEST THAT SETTLES THE PRELOAD CEILING
+========================================================================
+
+------------------------------------------------------------------------
+  1. WHAT TODAY'S CEILING IS MADE OF
+------------------------------------------------------------------------
+  shell-fixing.py's answer for a 2.5 mm PETG wall, and every
+  assumption standing under it:
+
+  input                    value        comes from
+  PETG tensile strength    45 MPa       ASSUMED, low end of 45-53
+  insert length            5.7-12.7 mm  typical part, not chosen
+  nut factor K             0.20         ASSUMED, dry steel
+  sustained stress         15 MPa       ASSUMED
+
+  bolt          holds       torque of proof
+  M3            697 N      0.42 N.m      24 %
+  M4           1321 N      1.06 N.m      26 %
+  M5           1937 N      1.94 N.m      24 %
+  M6           2447 N      2.94 N.m      21 %
+
+  a PULL test measures past the first two. Only a TORQUE test
+  measures past all three, because the builder's number IS a
+  torque and converting a force into one needs K again.
+
+------------------------------------------------------------------------
+  2. THE COUPON
+------------------------------------------------------------------------
+  no part in the model has a boss for an insert or a sleeve, so
+  the coupon's is ASSUMED:
+  2.0x the insert's outside diameter, the usual rule for a heat-set
+  insert in a printed boss, with 2 mm left under a blind insert:
+
+  bolt    insert od     length    boss od  boss deep
+  M3           4.6       5.7       9.2       7.7
+  M4           6.0       8.1      12.0      10.1
+  M5           7.1       9.5      14.2      11.5
+  M6           8.2      12.7      16.4      14.7
+
+  !! THE BOSS IS THE TEST'S FIRST PROBLEM. No shell in this model
+     has one. The coupon cannot be cut from the robot, it has to
+     be DESIGNED, and the design it needs is a decision nobody has
+     made - so the test either fixes a boss size or measures one
+     that the robot may not end up using.
+
+  print it in the orientation the real part is printed in. A shell
+  wall stands up, so the layers are horizontal and the insert goes
+  in sideways; a coupon printed flat has its layers the other way
+  and is a different test.
+  5 samples per configuration. That is enough to see scatter and
+  not enough to set a design allowable. All of one size in ONE
+  print job if the sizes are being compared, SEPARATE jobs if
+  job-to-job variation is the question - one print cannot give
+  both answers.
+
+------------------------------------------------------------------------
+  3. TEST A - TIGHTEN TO FAILURE
+------------------------------------------------------------------------
+  bolt into the insert, wind it up until something gives, record
+  the torque and WHICH THING gave: the insert spun, the insert
+  pulled, the boss split, or the head sank in. Four modes and the
+  arithmetic only predicts two of them.
+
+  bolt      predicted      tool band
+  M3          0.42 N.m precision driver
+  M4          1.06 N.m precision driver
+  M5          1.94 N.m precision driver
+  M6          2.94 N.m     outside it
+
+  a workshop torque wrench starts near 5 N.m and cannot set any
+  of these. A precision driver covers 0.1 to 2.0 N.m and 3 of
+  the 4 sizes land inside it - so the tool is the cheap part of
+  this test, but it is not the tool most people already own.
+
+------------------------------------------------------------------------
+  4. TEST B - PULL IT STRAIGHT OUT
+------------------------------------------------------------------------
+  what shell-fixing.py actually computed is an axial force, so
+  this is the leg that checks the ARITHMETIC rather than the
+  builder's number. The coupon's boss sits in a hole in a plate,
+  the load goes on the bolt, the plate holds the boss's shoulder.
+
+  bolt        force    hung mass  on a 10:1 lever
+  M3          697 N       71.1 kg           7.1 kg
+  M4         1321 N      134.7 kg          13.5 kg
+  M5         1937 N      197.5 kg          19.7 kg
+  M6         2447 N      249.5 kg          24.9 kg
+
+  hanging the mass directly is honest and needs no calibration -
+  it is also 71 kg at the smallest size and out of reach at the
+  largest. A lever divides it by its ratio and costs a plank, a
+  pivot and a measurement of the two arms. Driving the bolt with
+  the torque driver from test A is easier still and reintroduces
+  K, which is one of the things being measured - so it is the one
+  method that cannot close this.
+
+------------------------------------------------------------------------
+  5. AND NEITHER OF THEM MEASURES CREEP
+------------------------------------------------------------------------
+  mast-foot-fixing.py carries PETG_CREEP = 15 MPa, what a
+  printed part may sit under for years. The same von Mises factor
+  this repo uses for a yield gives
+  8.65 MPa of sustained shear against 25.96 at first tightening:
+
+  bolt    first hour       years   of proof        N.m
+  M3           697 N       232 N      8.0 %      0.14
+  M4          1321 N       440 N      8.6 %      0.35
+  M5          1937 N       646 N      7.8 %      0.65
+  M6          2447 N       816 N      7.0 %      0.98
+
+  !! SUSTAINED IS 0.33 OF SHORT-TERM, so the ceiling is nearer
+     8 % of proof than the 24 % shell-fixing.py printed,
+     and A FIVE-MINUTE PULL CANNOT SEE IT. Test C is the same
+     coupon under a constant load for as long as there is
+     patience for, measuring how far the bolt relaxes. It is
+     the cheapest test on this page in money and the only
+     expensive one in time.
+
+------------------------------------------------------------------------
+  6. WHAT THE LOW PRELOAD DOES AND DOES NOT COST
+------------------------------------------------------------------------
+  shell-fixing.py counted bolts for a 515 N shove on FRICTION.
+  Redone at the sustained preload, and beside the other way a
+  bolted joint takes shear - the shank BEARING on the hole, which
+  needs no preload at all:
+
+  bolt      on friction     on bearing   which wins
+  M3            12 bolts         2 bolts      bearing
+  M4             6 bolts         2 bolts      bearing
+  M5             4 bolts         1 bolt       bearing
+  M6             4 bolts         1 bolt       bearing
+
+  -> FRICTION IS NOT THE MECHANISM HERE, at any size. It
+     wants up to 12 bolts where bearing wants 2, and bearing
+     does not decay. That is the standard answer for a
+     plastic joint, and shell-fixing.py's friction count read
+     worse than the joint really is. What the preload is
+     still FOR is tension - prying lifts the plate off - and
+     keeping the joint from rattling. Neither goes away.
+
+------------------------------------------------------------------------
+  7. AND THE OPTION THAT WOULD MAKE ALL THREE TESTS MOOT
+------------------------------------------------------------------------
+  the tilt fork met this exact problem and did NOT reduce its
+  preload. params.FORK_SLEEVE is a 8 x 4.5 x 12 6061 tube
+  through the fork's plate: bolt head and washer on the sleeve,
+  sleeve on metal, PETG beside the load path instead of in it. Same sleeve
+  proportions at the other sizes, at each bolt's FULL preload:
+
+  bolt    sleeve od       area       stress vs 6061 yield
+  M3           6.0        19       106 MPa       2.59x
+  M4           8.0        34       104 MPa       2.66x
+  M5          10.0        55       105 MPa       2.62x
+  M6          12.0        79       103 MPa       2.67x
+
+  -> a sleeve carries a FULL preload at every size, so the
+     ceiling, the creep and all three tests stop applying to
+     any joint that gets one.
+     IT IS NOT FREE. It needs access to BOTH sides to fit a nut,
+     and it puts a fastener head on the outside of a shell whose
+     appearance ADR-0002 approved. A blind insert keeps the
+     surface clean and costs the preload; a sleeve keeps the
+     preload and costs the surface. That is an owner's choice
+     between two things this study can price and not rank.
+
+------------------------------------------------------------------------
+  8. AND THE OWNER TOOK THE SLEEVE
+------------------------------------------------------------------------
+  decisions.py, ADR-0007: the scheme is a 6061 sleeve. So for
+  every joint that gets one, the ceiling in section 1, the creep
+  in section 5 and tests A, B and C all stop applying - the
+  clamp path is metal and the plastic carries no preload.
+
+  THAT IS NOT ALL OF THEM. A joint that only LOCATES a part - a
+  sensor cover, say - takes a M3 heat-set insert
+  instead (ADR-0015), because a sleeve and a nut there buy a
+  preload nothing asks for. Everything above governs those joints,
+  and their torque, 0.2 N.m, is PROVISIONAL until this coupon, so
+  the test is NARROWED rather than retired: the M3 insert, with its
+  creep leg, instead of a sweep over sizes.
+
+  and the tests do not disappear even where the sleeve wins.
+  Test C measured a joint RELAXING; a sleeved joint cannot relax
+  because the metal carries the preload, but the plastic still
+  bears the bolt in shear, and NOTHING here or anywhere else in
+  this repo has tested PETG in bearing under a steel shank.
+
+------------------------------------------------------------------------
+  WHAT THIS DOES NOT DO
+------------------------------------------------------------------------
+  - IT RUNS NO TEST. Every figure here is a prediction of what a
+    test would find, and the whole point is that a prediction is
+    not evidence. Nothing here is a measured result.
+  - it selects no insert, no bolt, no boss and no scheme, and the
+    coupon's boss is an assumed proportion rather than a part
+    anyone has bought. Redraw it around the real insert.
+  - the creep leg rests on ASSUMED sustained stress carried
+    through an assumed shear factor. It says the effect is large
+    enough to go and look; it does not say how large.
+  - NO TEMPERATURE, and that is the gap most likely to matter.
+    skirt-thermal.py bounds the skirt's inside at 51 to 69
+    deg C with the lid sealing the top, and puts it at 60 with
+    the top open, by the stack alone through the 74 cm2 its
+    wells leave at the top of the axle's slot - a case neither
+    built, the lid being on, nor chosen, ADR-0014's fan blowing
+    in. Each is one lumped air temperature, not the boss's own,
+    against a PETG softening point of 80. Strength and
+    creep both fall long before softening. Every figure here is
+    at room temperature, no test above changes that, and a warm
+    coupon is a different test from a cold one.
+  - no vibration, no thermal cycling, no repeated assembly. An
+    insert that survives one tightening may not survive five.
+========================================================================

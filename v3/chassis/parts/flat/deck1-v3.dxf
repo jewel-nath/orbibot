@@ -1,0 +1,2888 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$ACADVER
+  1
+AC1015
+  9
+$HANDSEED
+  5
+AB
+  9
+$INSUNITS
+ 70
+4
+  9
+$MEASUREMENT
+ 70
+1
+  0
+ENDSEC
+  0
+SECTION
+  2
+CLASSES
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+VPORT
+  5
+91
+330
+0
+100
+AcDbSymbolTable
+ 70
+1
+  0
+VPORT
+  5
+92
+330
+91
+100
+AcDbSymbolTableRecord
+100
+AcDbViewportTableRecord
+  2
+*Active
+ 70
+0
+ 10
+0.000000
+ 20
+0.000000
+ 11
+1.000000
+ 21
+1.000000
+ 12
+0.000000
+ 22
+0.000000
+ 13
+0.000000
+ 23
+0.000000
+ 14
+10.000000
+ 24
+10.000000
+ 15
+10.000000
+ 25
+10.000000
+ 16
+0.000000
+ 26
+0.000000
+ 36
+1.000000
+ 17
+0.000000
+ 27
+0.000000
+ 37
+0.000000
+ 40
+1000.000000
+ 41
+1.500000
+ 42
+50.000000
+ 43
+0.000000
+ 44
+0.000000
+ 50
+0.000000
+ 51
+0.000000
+ 71
+0
+ 72
+100
+ 73
+1
+ 74
+3
+ 75
+0
+ 76
+0
+ 77
+0
+ 78
+0
+  0
+ENDTAB
+  0
+TABLE
+  2
+LTYPE
+  5
+93
+330
+0
+100
+AcDbSymbolTable
+ 70
+3
+  0
+LTYPE
+  5
+94
+330
+93
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+ByBlock
+ 70
+0
+  3
+
+ 72
+65
+ 73
+0
+ 40
+0.000000
+  0
+LTYPE
+  5
+95
+330
+93
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+ByLayer
+ 70
+0
+  3
+
+ 72
+65
+ 73
+0
+ 40
+0.000000
+  0
+LTYPE
+  5
+96
+330
+93
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+Continuous
+ 70
+0
+  3
+Solid line
+ 72
+65
+ 73
+0
+ 40
+0.000000
+  0
+ENDTAB
+  0
+TABLE
+  2
+LAYER
+  5
+97
+330
+0
+100
+AcDbSymbolTable
+ 70
+8
+  0
+LAYER
+  5
+98
+330
+97
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+0
+ 70
+0
+ 62
+7
+  6
+Continuous
+  0
+LAYER
+  5
+99
+330
+97
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+CUT
+ 70
+0
+ 62
+1
+  6
+Continuous
+  0
+LAYER
+  5
+9A
+330
+97
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+DRILL
+ 70
+0
+ 62
+5
+  6
+Continuous
+  0
+LAYER
+  5
+9B
+330
+97
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+PENDING
+ 70
+0
+ 62
+30
+  6
+Continuous
+  0
+LAYER
+  5
+9C
+330
+97
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+PENDING_TAP
+ 70
+0
+ 62
+40
+  6
+Continuous
+  0
+LAYER
+  5
+9D
+330
+97
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+COUNTERSINK
+ 70
+0
+ 62
+3
+  6
+Continuous
+  0
+LAYER
+  5
+9E
+330
+97
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+TAP
+ 70
+0
+ 62
+4
+  6
+Continuous
+  0
+LAYER
+  5
+9F
+330
+97
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+NOTE
+ 70
+0
+ 62
+7
+  6
+Continuous
+  0
+ENDTAB
+  0
+TABLE
+  2
+STYLE
+  5
+A0
+330
+0
+100
+AcDbSymbolTable
+ 70
+1
+  0
+STYLE
+  5
+A1
+330
+A0
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+Standard
+ 70
+0
+ 40
+0.000000
+ 41
+1.000000
+ 50
+0.000000
+ 71
+0
+ 42
+2.500000
+  3
+txt
+  4
+
+  0
+ENDTAB
+  0
+TABLE
+  2
+VIEW
+  5
+A2
+330
+0
+100
+AcDbSymbolTable
+ 70
+0
+  0
+ENDTAB
+  0
+TABLE
+  2
+UCS
+  5
+A3
+330
+0
+100
+AcDbSymbolTable
+ 70
+0
+  0
+ENDTAB
+  0
+TABLE
+  2
+APPID
+  5
+A4
+330
+0
+100
+AcDbSymbolTable
+ 70
+1
+  0
+APPID
+  5
+A5
+330
+A4
+100
+AcDbSymbolTableRecord
+100
+AcDbRegAppTableRecord
+  2
+ACAD
+ 70
+0
+  0
+ENDTAB
+  0
+TABLE
+  2
+DIMSTYLE
+  5
+A6
+330
+0
+100
+AcDbSymbolTable
+ 70
+1
+100
+AcDbDimStyleTable
+  0
+DIMSTYLE
+105
+A7
+330
+A6
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+Standard
+ 70
+0
+  0
+ENDTAB
+  0
+TABLE
+  2
+BLOCK_RECORD
+  5
+A8
+330
+0
+100
+AcDbSymbolTable
+ 70
+2
+  0
+BLOCK_RECORD
+  5
+20
+330
+A8
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*Model_Space
+  0
+BLOCK_RECORD
+  5
+21
+330
+A8
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*Paper_Space
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+BLOCKS
+  0
+BLOCK
+  5
+8D
+330
+20
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+*Model_Space
+ 70
+0
+ 10
+0.000000
+ 20
+0.000000
+ 30
+0.000000
+  3
+*Model_Space
+  1
+
+  0
+ENDBLK
+  5
+8E
+330
+20
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+8F
+330
+21
+100
+AcDbEntity
+ 67
+1
+  8
+0
+100
+AcDbBlockBegin
+  2
+*Paper_Space
+ 70
+0
+ 10
+0.000000
+ 20
+0.000000
+ 30
+0.000000
+  3
+*Paper_Space
+  1
+
+  0
+ENDBLK
+  5
+90
+330
+21
+100
+AcDbEntity
+ 67
+1
+  8
+0
+100
+AcDbBlockEnd
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+LINE
+  5
+22
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbLine
+ 10
+-98.097619
+ 20
+-250.000000
+ 30
+0.000000
+ 11
+-98.097619
+ 21
+-160.000000
+ 31
+0.000000
+  0
+LINE
+  5
+23
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbLine
+ 10
+-98.097619
+ 20
+-250.000000
+ 30
+0.000000
+ 11
+150.000000
+ 21
+-250.000000
+ 31
+0.000000
+  0
+ARC
+  5
+24
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+-113.097619
+ 20
+-160.000000
+ 30
+0.000000
+ 40
+15.000000
+100
+AcDbArc
+ 50
+0.000000
+ 51
+90.000000
+  0
+ARC
+  5
+25
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+150.000000
+ 20
+-100.000000
+ 30
+0.000000
+ 40
+150.000000
+100
+AcDbArc
+ 50
+270.000000
+ 51
+360.000000
+  0
+LINE
+  5
+26
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbLine
+ 10
+-113.097619
+ 20
+-145.000000
+ 30
+0.000000
+ 11
+-246.902381
+ 21
+-145.000000
+ 31
+0.000000
+  0
+LINE
+  5
+27
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbLine
+ 10
+300.000000
+ 20
+-100.000000
+ 30
+0.000000
+ 11
+300.000000
+ 21
+100.000000
+ 31
+0.000000
+  0
+ARC
+  5
+28
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+-246.902381
+ 20
+-160.000000
+ 30
+0.000000
+ 40
+15.000000
+100
+AcDbArc
+ 50
+90.000000
+ 51
+180.000000
+  0
+ARC
+  5
+29
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+150.000000
+ 20
+100.000000
+ 30
+0.000000
+ 40
+150.000000
+100
+AcDbArc
+ 50
+0.000000
+ 51
+90.000000
+  0
+LINE
+  5
+2A
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbLine
+ 10
+-261.902381
+ 20
+-238.499845
+ 30
+0.000000
+ 11
+-261.902381
+ 21
+-160.000000
+ 31
+0.000000
+  0
+LINE
+  5
+2B
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbLine
+ 10
+-98.097619
+ 20
+250.000000
+ 30
+0.000000
+ 11
+150.000000
+ 21
+250.000000
+ 31
+0.000000
+  0
+ARC
+  5
+2C
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+-230.000000
+ 20
+-200.000000
+ 30
+0.000000
+ 40
+50.000000
+100
+AcDbArc
+ 50
+180.000000
+ 51
+230.353611
+  0
+LINE
+  5
+2D
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbLine
+ 10
+-98.097619
+ 20
+160.000000
+ 30
+0.000000
+ 11
+-98.097619
+ 21
+250.000000
+ 31
+0.000000
+  0
+LINE
+  5
+2E
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbLine
+ 10
+-280.000000
+ 20
+-200.000000
+ 30
+0.000000
+ 11
+-280.000000
+ 21
+200.000000
+ 31
+0.000000
+  0
+ARC
+  5
+2F
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+-113.097619
+ 20
+160.000000
+ 30
+0.000000
+ 40
+15.000000
+100
+AcDbArc
+ 50
+270.000000
+ 51
+0.000000
+  0
+ARC
+  5
+30
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+-230.000000
+ 20
+200.000000
+ 30
+0.000000
+ 40
+50.000000
+100
+AcDbArc
+ 50
+129.646389
+ 51
+180.000000
+  0
+LINE
+  5
+31
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbLine
+ 10
+-113.097619
+ 20
+145.000000
+ 30
+0.000000
+ 11
+-246.902381
+ 21
+145.000000
+ 31
+0.000000
+  0
+LINE
+  5
+32
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbLine
+ 10
+-261.902381
+ 20
+160.000000
+ 30
+0.000000
+ 11
+-261.902381
+ 21
+238.499845
+ 31
+0.000000
+  0
+ARC
+  5
+33
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+-246.902381
+ 20
+160.000000
+ 30
+0.000000
+ 40
+15.000000
+100
+AcDbArc
+ 50
+180.000000
+ 51
+270.000000
+  0
+CIRCLE
+  5
+34
+330
+20
+100
+AcDbEntity
+  8
+DRILL
+100
+AcDbCircle
+ 10
+-271.200000
+ 20
+-212.000000
+ 30
+0.000000
+ 40
+1.700000
+  0
+CIRCLE
+  5
+35
+330
+20
+100
+AcDbEntity
+  8
+DRILL
+100
+AcDbCircle
+ 10
+-271.200000
+ 20
+-168.000000
+ 30
+0.000000
+ 40
+1.700000
+  0
+CIRCLE
+  5
+36
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-269.000000
+ 20
+-138.600000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+37
+330
+20
+100
+AcDbEntity
+  8
+DRILL
+100
+AcDbCircle
+ 10
+-87.800000
+ 20
+-212.000000
+ 30
+0.000000
+ 40
+1.700000
+  0
+CIRCLE
+  5
+38
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-53.000000
+ 20
+-239.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+39
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+2.300000
+ 20
+-239.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+3A
+330
+20
+100
+AcDbEntity
+  8
+DRILL
+100
+AcDbCircle
+ 10
+-87.800000
+ 20
+-168.000000
+ 30
+0.000000
+ 40
+1.700000
+  0
+CIRCLE
+  5
+3B
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-269.000000
+ 20
+-97.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+3C
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+-228.000000
+ 20
+-110.000000
+ 30
+0.000000
+ 40
+3.300000
+  0
+CIRCLE
+  5
+3D
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-193.000000
+ 20
+-74.750000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+3E
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-183.000000
+ 20
+-74.750000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+3F
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-173.000000
+ 20
+-74.750000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+40
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-163.000000
+ 20
+-74.750000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+41
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-153.000000
+ 20
+-74.750000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+42
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-143.000000
+ 20
+-74.750000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+43
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-133.000000
+ 20
+-74.750000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+44
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-269.000000
+ 20
+-23.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+45
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+-132.000000
+ 20
+-110.000000
+ 30
+0.000000
+ 40
+3.300000
+  0
+CIRCLE
+  5
+46
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-123.000000
+ 20
+-74.750000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+47
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+-90.000000
+ 20
+-85.000000
+ 30
+0.000000
+ 40
+3.300000
+  0
+CIRCLE
+  5
+48
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+0.000000
+ 20
+-85.000000
+ 30
+0.000000
+ 40
+3.300000
+  0
+CIRCLE
+  5
+49
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+-45.000000
+ 20
+-45.000000
+ 30
+0.000000
+ 40
+3.300000
+  0
+CIRCLE
+  5
+4A
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+57.700000
+ 20
+-239.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+4B
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+113.000000
+ 20
+-239.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+4C
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+110.000000
+ 20
+-176.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+4D
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+186.600000
+ 20
+-234.100000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+4E
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+248.300000
+ 20
+-198.300000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+4F
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+182.000000
+ 20
+-176.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+50
+330
+20
+100
+AcDbEntity
+  8
+PENDING
+100
+AcDbCircle
+ 10
+215.000000
+ 20
+-170.000000
+ 30
+0.000000
+ 40
+6.750000
+  0
+CIRCLE
+  5
+51
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+284.100000
+ 20
+-136.600000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+52
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+42.000000
+ 20
+-72.500000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+53
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+81.917714
+ 20
+-90.000000
+ 30
+0.000000
+ 40
+13.000000
+  0
+CIRCLE
+  5
+54
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+45.000000
+ 20
+-45.000000
+ 30
+0.000000
+ 40
+3.300000
+  0
+CIRCLE
+  5
+55
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+110.000000
+ 20
+-48.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+56
+330
+20
+100
+AcDbEntity
+  8
+PENDING
+100
+AcDbCircle
+ 10
+254.000000
+ 20
+-78.500000
+ 30
+0.000000
+ 40
+4.000000
+  0
+CIRCLE
+  5
+57
+330
+20
+100
+AcDbEntity
+  8
+PENDING_TAP
+100
+AcDbCircle
+ 10
+266.500000
+ 20
+-80.500000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+58
+330
+20
+100
+AcDbEntity
+  8
+PENDING_TAP
+100
+AcDbCircle
+ 10
+276.500000
+ 20
+-88.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+59
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+289.000000
+ 20
+-75.800000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+5A
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+175.000000
+ 20
+-48.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+5B
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+201.000000
+ 20
+-17.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+5C
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-269.000000
+ 20
+23.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+5D
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-269.000000
+ 20
+97.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+5E
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+-228.000000
+ 20
+110.000000
+ 30
+0.000000
+ 40
+3.300000
+  0
+CIRCLE
+  5
+5F
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-193.000000
+ 20
+74.750000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+60
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-183.000000
+ 20
+74.750000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+61
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-173.000000
+ 20
+74.750000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+62
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-163.000000
+ 20
+74.750000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+63
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-153.000000
+ 20
+74.750000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+64
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-143.000000
+ 20
+74.750000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+65
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-133.000000
+ 20
+74.750000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+66
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+-45.000000
+ 20
+45.000000
+ 30
+0.000000
+ 40
+3.300000
+  0
+CIRCLE
+  5
+67
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-123.000000
+ 20
+74.750000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+68
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+-90.000000
+ 20
+85.000000
+ 30
+0.000000
+ 40
+3.300000
+  0
+CIRCLE
+  5
+69
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+-132.000000
+ 20
+110.000000
+ 30
+0.000000
+ 40
+3.300000
+  0
+CIRCLE
+  5
+6A
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+0.000000
+ 20
+85.000000
+ 30
+0.000000
+ 40
+3.300000
+  0
+CIRCLE
+  5
+6B
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-269.000000
+ 20
+138.600000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+6C
+330
+20
+100
+AcDbEntity
+  8
+DRILL
+100
+AcDbCircle
+ 10
+-271.200000
+ 20
+168.000000
+ 30
+0.000000
+ 40
+1.700000
+  0
+CIRCLE
+  5
+6D
+330
+20
+100
+AcDbEntity
+  8
+DRILL
+100
+AcDbCircle
+ 10
+-271.200000
+ 20
+212.000000
+ 30
+0.000000
+ 40
+1.700000
+  0
+CIRCLE
+  5
+6E
+330
+20
+100
+AcDbEntity
+  8
+DRILL
+100
+AcDbCircle
+ 10
+-87.800000
+ 20
+168.000000
+ 30
+0.000000
+ 40
+1.700000
+  0
+CIRCLE
+  5
+6F
+330
+20
+100
+AcDbEntity
+  8
+DRILL
+100
+AcDbCircle
+ 10
+-87.800000
+ 20
+212.000000
+ 30
+0.000000
+ 40
+1.700000
+  0
+CIRCLE
+  5
+70
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+-53.000000
+ 20
+239.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+71
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+2.300000
+ 20
+239.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+72
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+45.000000
+ 20
+45.000000
+ 30
+0.000000
+ 40
+3.300000
+  0
+CIRCLE
+  5
+73
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+42.000000
+ 20
+72.500000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+74
+330
+20
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+81.917714
+ 20
+90.000000
+ 30
+0.000000
+ 40
+13.000000
+  0
+CIRCLE
+  5
+75
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+135.000000
+ 20
+103.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+76
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+201.000000
+ 20
+17.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+77
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+190.000000
+ 20
+103.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+78
+330
+20
+100
+AcDbEntity
+  8
+PENDING
+100
+AcDbCircle
+ 10
+254.000000
+ 20
+78.500000
+ 30
+0.000000
+ 40
+4.000000
+  0
+CIRCLE
+  5
+79
+330
+20
+100
+AcDbEntity
+  8
+PENDING_TAP
+100
+AcDbCircle
+ 10
+266.500000
+ 20
+80.500000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+7A
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+289.000000
+ 20
+75.800000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+7B
+330
+20
+100
+AcDbEntity
+  8
+PENDING_TAP
+100
+AcDbCircle
+ 10
+276.500000
+ 20
+88.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+7C
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+57.700000
+ 20
+239.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+7D
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+135.000000
+ 20
+192.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+7E
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+113.000000
+ 20
+239.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+7F
+330
+20
+100
+AcDbEntity
+  8
+PENDING
+100
+AcDbCircle
+ 10
+215.000000
+ 20
+170.000000
+ 30
+0.000000
+ 40
+6.750000
+  0
+CIRCLE
+  5
+80
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+284.100000
+ 20
+136.600000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+81
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+190.000000
+ 20
+192.000000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+82
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+186.600000
+ 20
+234.100000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+83
+330
+20
+100
+AcDbEntity
+  8
+TAP
+100
+AcDbCircle
+ 10
+248.300000
+ 20
+198.300000
+ 30
+0.000000
+ 40
+1.650000
+  0
+CIRCLE
+  5
+84
+330
+20
+100
+AcDbEntity
+  8
+COUNTERSINK
+100
+AcDbCircle
+ 10
+-271.200000
+ 20
+168.000000
+ 30
+0.000000
+ 40
+3.200000
+  0
+CIRCLE
+  5
+85
+330
+20
+100
+AcDbEntity
+  8
+COUNTERSINK
+100
+AcDbCircle
+ 10
+-271.200000
+ 20
+212.000000
+ 30
+0.000000
+ 40
+3.200000
+  0
+CIRCLE
+  5
+86
+330
+20
+100
+AcDbEntity
+  8
+COUNTERSINK
+100
+AcDbCircle
+ 10
+-87.800000
+ 20
+168.000000
+ 30
+0.000000
+ 40
+3.200000
+  0
+CIRCLE
+  5
+87
+330
+20
+100
+AcDbEntity
+  8
+COUNTERSINK
+100
+AcDbCircle
+ 10
+-87.800000
+ 20
+212.000000
+ 30
+0.000000
+ 40
+3.200000
+  0
+CIRCLE
+  5
+88
+330
+20
+100
+AcDbEntity
+  8
+COUNTERSINK
+100
+AcDbCircle
+ 10
+-271.200000
+ 20
+-168.000000
+ 30
+0.000000
+ 40
+3.200000
+  0
+CIRCLE
+  5
+89
+330
+20
+100
+AcDbEntity
+  8
+COUNTERSINK
+100
+AcDbCircle
+ 10
+-271.200000
+ 20
+-212.000000
+ 30
+0.000000
+ 40
+3.200000
+  0
+CIRCLE
+  5
+8A
+330
+20
+100
+AcDbEntity
+  8
+COUNTERSINK
+100
+AcDbCircle
+ 10
+-87.800000
+ 20
+-168.000000
+ 30
+0.000000
+ 40
+3.200000
+  0
+CIRCLE
+  5
+8B
+330
+20
+100
+AcDbEntity
+  8
+COUNTERSINK
+100
+AcDbCircle
+ 10
+-87.800000
+ 20
+-212.000000
+ 30
+0.000000
+ 40
+3.200000
+  0
+TEXT
+  5
+8C
+330
+20
+100
+AcDbEntity
+  8
+NOTE
+100
+AcDbText
+ 10
+-280.000000
+ 20
+-280.000000
+ 30
+0.000000
+ 40
+8.000000
+  1
+deck1-v3 PREVIEW - DO NOT CUT. Layer PENDING: the caster stem holes, which wait on the seller, and the front cliff sensors' cable holes, which wait on a cliff sensor. Layer PENDING_TAP: the front cliff blocks' taps, which wait on it too, drilled and tapped as layer TAP. Layer COUNTERSINK: after cutting, countersink those holes 90 deg to that diameter on the top face. Layer TAP: drill 3.3 and tap M4 x 0.7 through.
+100
+AcDbText
+  0
+ENDSEC
+  0
+SECTION
+  2
+OBJECTS
+  0
+DICTIONARY
+  5
+A9
+330
+0
+100
+AcDbDictionary
+281
+1
+  3
+ACAD_GROUP
+350
+AA
+  0
+DICTIONARY
+  5
+AA
+330
+A9
+100
+AcDbDictionary
+281
+1
+  0
+ENDSEC
+  0
+EOF

@@ -1,0 +1,46 @@
+Pull away from rest to 0.8 m/s, casters turned in (after a reverse)
+  limit                    reached   tyres     pitch   result
+  0.50 m/s² (design)       0.50    grip      0.00°   stays flat
+  2.71 m/s² (the cap)      2.75    grip      0.35°   stays flat
+  4.00 m/s²                3.26    slip      0.43°   stays flat
+  6.00 m/s²                3.35    slip      0.46°   stays flat
+  no limit                 3.38    slip      0.54°   rocks 0.5°, settles
+  paper: the tyres slip above 3.63 m/s²; on the rear casters alone takes 6.22 m/s²
+
+Stop from 0.8 m/s going forward, casters trailing back
+  limit                    reached   tyres     pitch   stops in  result
+  0.50 m/s² (design)       0.50    grip      0.12°     634 mm  stays flat
+  2.71 m/s² (the cap)      2.81    grip      0.33°     114 mm  stays flat
+  4.00 m/s²                3.09    slip      0.35°     104 mm  stays flat
+  5.00 m/s² (cliff stop)   3.14    slip      0.37°     102 mm  stays flat
+  no limit                 3.21    slip      0.44°     100 mm  stays flat
+  paper: the tyres slip above 3.37 m/s²; on the front casters alone takes 6.38 m/s²
+
+Stop from 0.8 m/s in reverse, casters trailing forward
+  limit                    reached   tyres     pitch   stops in  result
+  0.50 m/s² (design)       0.50    grip      0.00°     634 mm  stays flat
+  2.71 m/s² (the cap)      2.82    grip      0.35°     113 mm  stays flat
+  4.00 m/s²                3.36    slip      0.43°      95 mm  stays flat
+  5.00 m/s² (cliff stop)   3.47    slip      0.45°      92 mm  stays flat
+  no limit                 3.54    slip      0.52°      90 mm  rocks 0.5°, settles
+  paper: the tyres slip above 3.63 m/s²; on the rear casters alone takes 6.22 m/s²
+
+No limit, against the tyres' grip (contacts at MuJoCo's default softness)
+  grip     pull: sim   paper     stop: sim   paper   stops in   worst pitch
+  0.6         3.04      3.19         2.80     2.91     114 mm      0.42°
+  0.8         3.38      3.63         3.21     3.37     100 mm      0.54°
+  1.0         3.71      3.96         3.52     3.72      91 mm      0.56°
+  1.2         3.78      4.21         3.79     4.00      85 mm      0.56°
+No limit, against contact softness (grip 0.8)
+  time constant   pull     stop    worst pitch
+  0.005 s         3.55     3.18      0.09°
+  0.020 s         3.38     3.21      0.54°
+  0.050 s         3.26     3.60      2.29°
+
+The cliff stop (build-layout-v2.py): a 117 mm warning, 20 ms latency
+  assumed brake 5.00 m/s²: stops in time up to 0.99 m/s
+  the sim's hardest stop 3.21 m/s²: up to 0.80 m/s
+  - arithmetic on assumed figures, not a speed limit
+
+  caster-stability.py's backward figure, the CG taken on the axle: 5.598 m/s²
+  ASSUMED: rigid robot, no rolling resistance, the driver's speed loop (sim_model.py)

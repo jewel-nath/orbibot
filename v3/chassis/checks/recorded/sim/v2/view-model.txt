@@ -1,0 +1,21 @@
+# sim/view-model.py --check --layout v2 recorded 2026-10-13 by checks/check-figure-drift.py --record sim/v2/view-model
+# inputs build/v2/frozen/vendor_specs.py=b50606ef89b7 sim/export-sim-model.py=fb7306f81c7c sim/sim_layout.py=9fea544e3e56 sim/sim_model.py=272370ac7845 sim/sim_run.py=8770500985e3 sim/view-model.py=5b90b6b31596
+# model v2 build/build-layout-v2.py=2bf712a89f36 build/v2/__init__.py=b3a463bd62a3 build/v2/base_shell.py=9d3adeeb78e4 build/v2/bumper.py=0ec72213700f build/v2/casters.py=ee5437e07ad8 build/v2/decks.py=c410cecf2658 build/v2/drive.py=30648652c40d build/v2/dxf.py=7ab5e3f422b6 build/v2/fixings.py=877b2397341b build/v2/flat.py=726ba88f84c4 build/v2/frozen/decisions.py=aceafcb351c3 build/v2/frozen/params.py=21a1d689a70f build/v2/frozen/part_mass.py=be41d75070a5 build/v2/head.py=9949d8141331 build/v2/hold_downs.py=5ec4dee907d6 build/v2/mast.py=db5063c1655f build/v2/mast_foot.py=07bf342a6f68 build/v2/palette.py=d7615cc3b491 build/v2/payload.py=cf5429112c3f build/v2/sensors.py=6794b1c01602 build/v2/shapes.py=ab19897b6f39 build/v2/tilt_fork.py=3177531cddfe build/v2/tool_paths.py=5a427012e610
+# mujoco 3.14.0
+# body 8f867ed97a63
+as drawn                       sim        CAD
+  mass, kg                  28.587     28.580
+  CG height, mm             245.33     245.32
+  CG ahead of axle, mm       15.50      15.50
+standing, after 3 s
+  lean                       0.045 deg
+  sink into the floor         0.21 mm
+  caster_FL                   12.9 N    4.6 %
+  caster_FR                   12.8 N    4.6 %
+  caster_RL                    0.3 N    0.1 %
+  caster_RR                    0.3 N    0.1 %
+  wheel_L                    127.5 N   45.5 %
+  wheel_R                    126.6 N   45.2 %
+  sum                        280.4 N against a weight of 280.4 N
+  on the drive wheels         90.6 %  (set by the ASSUMED contact stiffness, not a measurement)
+  speed                         ~ x real time

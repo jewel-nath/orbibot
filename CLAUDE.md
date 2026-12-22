@@ -29,6 +29,7 @@ whole.
 | Setting up and launching | [docs/getting-started.md](docs/getting-started.md), [docs/operations/running.md](docs/operations/running.md) |
 | Bring-up and test procedures | [docs/testing/README.md](docs/testing/README.md) |
 | What has been verified on hardware, and when | `src/orbibot_rosmaster_firmware/test-report.md` |
+| The designs that came after V1, never built | [v2/README.md](v2/README.md), [v3/README.md](v3/README.md): archives, to read and not to change |
 | Learning a subsystem from zero | [docs/learn/README.md](docs/learn/README.md) — 70 lessons |
 
 **Source of truth**: the code. If a note disagrees with it, the note is a bug —

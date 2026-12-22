@@ -1,0 +1,157 @@
+
+========================================================================
+  WHAT IT COSTS TO REOPEN THE LOOP THE LID CLOSED
+========================================================================
+  heat inside        92 W, ambient 25 C assumed (no spec)
+  the box today      inlet 74 cm2 at the foot, outlet ZERO
+                     (74 to 101 over the axle's slot, the top
+                     setting worst for heat and taken here; the
+                     rear guards close 28 cm2 of the 101 the
+                     wells would leave there without them)
+                     -> no stack, bounded by 26 to 44 K
+                     -> 51 to 69 C, and PETG softens at 80
+
+------------------------------------------------------------------------
+  FIRST: THE INLET IS THE BOTTLENECK
+------------------------------------------------------------------------
+  the foot gap is 74 cm2 and the top the lid closes is 2314 -
+  31 times it. Two openings in series can never beat the
+  smaller, so an INFINITE outlet over this inlet gives 34.5 K
+  against the 34.5 K the fully open top gives, by the stack
+  alone. The whole 2314 cm2 is worth under 0.1 K.
+
+  ! SO THE STACK'S VENTILATION IS NOT THE LID'S TO GIVE. It is
+    the foot's, and the lid only has to not block it. Whatever a
+    vent is worth below, the foot caps it, not the vent's own area.
+
+------------------------------------------------------------------------
+  OPTION 1: A VENT IN THE LID
+------------------------------------------------------------------------
+  read against the sealed band, 26 to 44 K, the walls alone
+  with no flow, and the 34.5 K the whole open top gives by the
+  stack alone. Neither bound includes the other path, so each row
+  also carries both at once: the stack, and the walls with the
+  lid less the vent, at the same film band.
+
+      vent   of the    stack  both paths     stack alone
+       cm2  opening  alone K  K              against the band
+        25     1.1%     73.6  22.1 to 31.9   above it
+        50     2.2%     50.7  20.0 to 27.2   above it
+       100     4.3%     39.9  18.4 to 24.0   inside it
+       150     6.5%     37.1  17.9 to 23.1   inside it
+       200     8.6%     36.0  17.7 to 22.8   inside it
+       300    13.0%     35.2  17.7 to 22.6   inside it
+       500    21.6%     34.8  17.9 to 22.7   inside it
+      1000    43.2%     34.6  18.6 to 23.2   inside it
+    no lid     100%     34.5  20.8 to 25.1   inside it
+    sealed     0.0%        -  26.3 to 44.5   the band itself
+
+  ! THE STACK-ONLY BOUND NEVER FALLS BELOW THE WALLS-ONLY LOW
+    END. The inlet's own ceiling, 34.5 K under an infinite
+    outlet, is above the sealed band's 26 K. Stack alone, from
+    69 cm2 a vent beats the band's bad end, 44 K, and past 247
+    the rise is within 1 K of the ceiling.
+  ! NEITHER BOUND INCLUDES THE OTHER PATH. Run in parallel at the
+    same film band, every vent here beats sealing end for end:
+    25 cm2 by 4.3 K at the band's low end and 12.6 at its high.
+    The coolest row is 300 cm2, 17.7 to 22.6 K: past it the lid's
+    conduction lost to a larger vent outweighs what the extra area
+    carries, and with no lid at all it is 20.8 to 25.1 K. One
+    lumped air temperature and the same film band: where the box
+    really sits, only a measurement says.
+
+  The same question the other way round - pick a rise, read the
+  area the stack alone takes:
+
+    44.5 K       69 cm2  (3.0% of the opening)
+    36.5 K      172 cm2  (7.4% of the opening)
+    35.5 K      247 cm2  (10.7% of the opening)
+    35.0 K      351 cm2  (15.2% of the opening)
+    34.3 K   NO AREA REACHES IT
+    26.3 K   NO AREA REACHES IT
+  the inlet's own ceiling is 34.5 K, and no outlet can beat it.
+
+  WHAT IT COSTS: sky in the compartment the lid exists to close.
+  ADR-0009 refused 35 cm2 of it to keep the pedestal's host, so
+  the stack alone's 69 to 247 is 2 to 7 times a cost
+  already refused once - and the lid is the one surface a person
+  looks down onto, which is ADR-0002's subject and not this
+  study's.
+
+------------------------------------------------------------------------
+  OPTION 2: A LOUVRE IN THE SKIRT WALL
+------------------------------------------------------------------------
+  A louvre sits BELOW the top, so the stack is shorter. Rise goes
+  as the cube root of height, which is a weak dependence.
+
+      at Z    stack      200 cm2      300 cm2
+       240     104        37.1 K        36.3 K
+       230      94        38.4 K        37.5 K
+       210      74        41.6 K        40.6 K
+       lid     114        36.0 K        35.2 K
+
+  ! DROPPING THE OUTLET TO Z 210 COSTS 5.6 K at 200 cm2. What
+    rules a louvre is what else is in that wall: the ToF ring's 2
+    windows at Z 190, the LiDAR waist slot, and the seam strips
+    that lap 15 mm past every seam. None is modelled here.
+  AND IT LETS DUST IN AT HEIGHT, onto deck 1, where a vent in a
+  horizontal lid lets it fall in and a louvre can be angled to
+  shed it. Neither is designed and neither is rated.
+
+------------------------------------------------------------------------
+  OPTION 3: A FAN
+------------------------------------------------------------------------
+  Forced flow does not care about the stack. dT = W / (rho cp Q).
+
+    air rise         m3/h        CFM
+        10 K        28.4       16.7
+        15 K        19.0       11.2
+        20 K        14.2        8.4
+        25 K        11.4        6.7
+
+  ! THESE ARE SMALL. A 40 mm fan is rated near 10 CFM and an
+    80 mm near 30, both FREE AIR - through an opening they give
+    less, by an amount their own curve sets and nothing here
+    models. The 1.5 W assumed above is added to the load first,
+    because a fan clears its own heat before anything else.
+  AND A FAN STILL NEEDS THE HOLES. It moves air between two
+  openings; with one of them shut it stirs the box and pumps
+  nothing. Every row above assumes the foot gap stays open.
+  ! BLOWING IN, THE FOOT GAP IS THE FAN'S OUTLET, and with the
+    axle at the top of its slot the rear guards close 28 of
+    the 101 cm2 it would be without them, leaving 74. The flow
+    a rise needs does not change; the outlet's own share of the
+    pressure that pushes it goes as one over its area squared,
+    1.9 times what it would be without them. What that costs in
+    flow only the fan's curve says, and no fan, filter or grille
+    is selected.
+
+------------------------------------------------------------------------
+  AND IF THE FOOT CLOSES TOO
+------------------------------------------------------------------------
+  skirt-loads.md option A grows deck 1 outboard of the tyre and
+  closes the foot. It was proposed for load, not for heat.
+
+  ! IT WOULD TAKE THE INLET, WHICH IS THE ONE THAT MATTERS. A
+    vent in the lid with no inlet is not a loop, a louvre high in
+    the wall with no inlet is not a loop, and a fan across one
+    hole is not a loop. Every option on this page would then need
+    a NEW inlet cut somewhere else, and none is proposed.
+  So the two changes are not independent, which is what
+  skirt-thermal.py found and this does not improve on.
+
+------------------------------------------------------------------------
+  WHAT THIS DOES NOT DO
+------------------------------------------------------------------------
+  This chooses nothing. decisions.py, ADR-0014: the owner chose a
+  filtered intake fan, blowing in so the foot gap is the outlet.
+  Nothing is selected: no fan, no area, no position, no screen, no
+  filter and no ambient.
+  A vent AREA is not a vent. Free-area ratio, louvre pitch and
+  blade angle, a dust screen and an ingress rating all take some
+  of it back, and a screen alone can take half.
+  No component is checked at its own junction. The mini PC's
+  35 C intake in skirt-thermal.py is assumed, not filed.
+  The sealed bound is a BAND, 26 to 44 K, and every
+  verdict above is read against it, not against a number.
+========================================================================

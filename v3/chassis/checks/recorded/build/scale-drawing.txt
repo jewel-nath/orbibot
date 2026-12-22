@@ -1,0 +1,10 @@
+# build/scale-drawing.py recorded 2026-10-13 by checks/record-build.py
+# inputs build/scale-drawing.py=b4921ffbfc35 params.py=8c0b89e566fd
+wrote chassis/out/scale-drawing.svg
+  drive wheel 173 mm, caster 100 mm, ratio 1.73 : 1
+  at 0.33 px/mm that is 57.1 px against 33.0 px
+  body block Z130-250 is 120 mm, all a side view sees
+  measure the wheel by its WIDTH: its top 25% is behind the body
+    wheel width / body block  1.44 : 1
+    visible wheel height      1.08 : 1
+  robot height 1305 mm, base 580 x 500

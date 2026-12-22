@@ -1,0 +1,90 @@
+
+========================================================================
+  HEAT IN THE SKIRT, AND THE TWO HOLES THAT CARRY IT AWAY
+========================================================================
+  heat inside        92 W  =  80 W of hotel load in there
+                     + 12 W of driver loss   (power-block.py)
+  ambient            25 C assumed - nobody has set one
+
+  skirt wall         1988 mm round x 114 tall = 2267 cm2, 4 mm PETG
+  plan inside        2714 cm2
+
+  INLET, at the foot   the wheel wells, X -262..-98 either side:
+                       333 mm of the outline with no deck under
+                       it, open from deck 1's edge to the foot
+                       flange, 87 mm at the axle and less round
+                       the rear corner: 279 cm2 of well, both.
+                       Air must pass the whole well, so it is the
+                       narrowest section from deck 1's underside,
+                       Z 130, to its top, Z 136 (ASSUMED), every
+                       closer cut at the same plane, with the axle
+                       at each slot setting (ASSUMED: where it is
+                       set is not known until the wheel is fitted):
+                         top      73.8 cm2 at Z 130   <- governs
+                         middle   85.2 cm2 at Z 130
+                         bottom  101.4 cm2 at Z 130
+                       closed at the top setting's Z 130, a side:
+                         the 44 mm tyre            68.2 cm2
+                         the motor's inboard end   11.0 cm2
+                         its outboard end cover     9.6 cm2
+                         the rear guard's band     13.8 cm2
+                       -> 74 cm2 at the top, worst for heat, and
+                       every figure below takes it; 101 there
+                       without the guards. Open: the gaps round the
+                       tyre, both motor ends and the guard, and the
+                       pocket's shell round the cover where the
+                       cover does not fill it. The guard's 2 mm
+                       ledge under the foot flange opens its band
+                       only above its top, Z 134, so it never
+                       widens the narrowest plane.
+  OUTLET, at the top   2314 cm2 open to the sky (base-lid.py)
+  stack height         114 mm
+  discharge            0.6, a sharp-edged opening's usual value
+                       (ASSUMED: nothing here measures it)
+
+------------------------------------------------------------------------
+  WITHOUT THE LID: both holes open, so it is a chimney
+------------------------------------------------------------------------
+  air rise           34.5 K  ->  60 C inside a 25 C room
+                     by the stack alone, at the top setting's inlet;
+                     31.3 K at the middle's 85 cm2
+                     27.9 K at the bottom's 101 cm2
+  against            PETG softens at 80 C, a mini PC wants its
+                     intake under about 35 C (assumed)
+
+------------------------------------------------------------------------
+  SEALED: no flow, heat leaves through the walls only
+------------------------------------------------------------------------
+  surfaces           wall 2267 cm2 PETG + deck 2387 cm2 6061
+                     + a lid of 2314 cm2
+  air rise           26 to 44 K  ->  51 to 69 C
+  ! the band is the film coefficients, 5-9 W/m2K inside and
+    8-13 outside. A hand correlation does not do better.
+
+------------------------------------------------------------------------
+  WHAT EACH PROPOSED CHANGE DOES TO THE CHIMNEY
+------------------------------------------------------------------------
+  change                                 inlet / outlet   air rise
+  no lid                                    74 / 2314     34.5 K
+  the lid, as modelled                      74 / 0        no stack - under 26 to 44 K
+  foot closed, skirt-loads.md option A       0 / 2314     no stack - under 26 to 44 K
+  both                                       0 / 0        no stack - under 26 to 44 K
+
+  ! the last three rows are BOUNDED by the sealed case, not equal
+    to it. One opening left still exchanges air, both ways through
+    the same hole - weakly, and by nothing this models.
+    And the open top's 34.5 K is itself inside the sealed band,
+    26-44 K: through the inlet left at the foot, the stack
+    alone is no clear gain on the walls alone. Each bound leaves
+    out the other path. Both at once - the stack, and the walls
+    with no lid on - at the same film band: 21 to 25 K.
+
+  Neither change was proposed for thermal reasons. A chimney needs an
+  opening at BOTH ends, and the modelled lid closes the top one.
+
+  NOT DECIDED HERE, and not a design: no vent is drawn, no fan is
+  selected, no ambient is specified and no component is checked at
+  its own junction. What this says is that the modelled base, lid
+  on, is not a chimney. decisions.py, ADR-0014: the owner chose a
+  filtered intake fan to reopen it; vent-options.md prices the ways out.
+========================================================================

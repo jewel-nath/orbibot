@@ -1,0 +1,34 @@
+# sim/head-push.py recorded 2026-10-13 by checks/check-figure-drift.py --record sim/head-push
+# inputs sim/export-sim-model.py=fb7306f81c7c sim/head-push.py=9d8edc061cc0 sim/sim_layout.py=9fea544e3e56 sim/sim_model.py=272370ac7845 sim/sim_run.py=8770500985e3 studies/caster-stability.py=6cabe9624b15 studies/deck-load.py=b58e076a3cc1 studies/print-plan.py=8a46500ed2d9 vendor_specs.py=07615d02c854
+# model v3 build/build-layout-v3.py=d73f3045e510 build/v3/__init__.py=aad9b60ab72a build/v3/base_shell.py=f0bd9d5bc182 build/v3/bumper.py=b935014b8794 build/v3/casters.py=96ffaa768902 build/v3/decks.py=2bda97f0134e build/v3/drive.py=f69b63c216f4 build/v3/dxf.py=54d9ac22f526 build/v3/fixings.py=4a35a94fcefb build/v3/flat.py=726ba88f84c4 build/v3/head.py=9949d8141331 build/v3/hold_downs.py=8969d8033f98 build/v3/mast.py=fa7023dae530 build/v3/mast_foot.py=25a41a74eb91 build/v3/palette.py=94d0e38beeb9 build/v3/payload.py=590f982c370e build/v3/rear_guard.py=eb487bc8728c build/v3/sensors.py=8e4b85ebfdc9 build/v3/shapes.py=8dd5b2524264 build/v3/tilt_fork.py=3177531cddfe build/v3/tool_paths.py=5a427012e610 decisions.py=681545ec6c03 params.py=8c0b89e566fd part_mass.py=fefda98de6b5
+# mujoco 3.14.0
+# body d5ed6cbd66aa
+A level push at the head, wheels held: the largest the robot stands under
+  pushed         casters               paper      sim    sim - paper   study
+  forward        trailing back         49.5 N   49.4 N     -0.3 %     
+  forward-left   trailing back         57.2 N   57.0 N     -0.4 %     
+  left           trailing back         42.8 N   45.0 N     +5.2 %     
+  back-left      trailing back         47.6 N   47.4 N     -0.3 %     
+  backward       trailing back         33.6 N   33.5 N     -0.4 %      33.6 N
+  back-right     trailing back         47.6 N   47.4 N     -0.3 %     
+  right          trailing back         42.5 N   44.7 N     +5.3 %     
+  forward-right  trailing back         56.9 N   56.6 N     -0.4 %     
+  side-edge      turned in             39.2 N   41.4 N     +5.5 %     
+  most-stable    all trailing out      80.0 N   78.5 N     -1.9 %      80.5 N
+  study: deck-load.py, from point contacts and the packed CG
+
+A shove, backward, over the drive axle: the smallest half-sine peak that tips it
+  lasting    peak     impulse   x the steady push
+  0.10 s    196.3 N    12.5 N.s     5.85
+  0.25 s     93.6 N    14.9 N.s     2.79
+  0.50 s     60.4 N    19.2 N.s     1.80
+  1.00 s     44.5 N    28.4 N.s     1.33
+  a shove counts as a tip once the lean passes 35.12°, 5° past the 30.12° at which the CG crosses the tyres' contacts; on a level floor the held tyres roll as the robot leans, so it goes over by itself only past 41.75°, the CG over the drive axle: each peak reads slightly low, which is conservative
+
+The same, against contact softness
+  time constant   steady push   0.25 s shove
+  0.005 s           33.5 N        94.3 N
+  0.020 s           33.5 N        93.6 N
+  0.050 s           33.4 N        93.9 N
+
+  ASSUMED: rigid robot, wheels held, the floor's grip mu 0.8, the push at the tilt axis

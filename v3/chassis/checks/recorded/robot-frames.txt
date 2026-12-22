@@ -1,0 +1,155 @@
+THE ROBOT'S FRAMES FOR ROS, from params.py, against the model's export
+--------------------------------------------------------------------------
+  out/v3/robot-frames.json, written by build-layout-v3.py on 2026-10-13
+  built from today's params.py, part_mass.py, decisions.py and build
+  scripts (paths.model_fingerprint). In the file m and rad, axes
+  x forward, y left, z up (ROS REP 103); printed here in mm and deg. The
+  origin is base_footprint: the floor under the middle of the drive axle,
+  the dropout slot at its middle setting.
+  every difference is held to 0.05 mm and 0.01 deg.
+
+1. FRAMES - from params.py, and the file's, mm and deg
+--------------------------------------------------------------------------
+  base_link, selected
+    params   X    0.000  Y    0.000  Z   86.500   roll   0.00  pitch   0.00  yaw    0.00
+    file     X    0.000  Y    0.000  Z   86.500   roll   0.00  pitch   0.00  yaw    0.00
+    diff          0.000       0.000       0.000        0.0000        0.0000      0.0000
+  lidar, owned
+    params   X  425.000  Y    0.000  Z  296.000   roll   0.00  pitch   0.00  yaw    0.00
+    file     X  425.000  Y    0.000  Z  296.000   roll   0.00  pitch   0.00  yaw    0.00
+    diff          0.000       0.000       0.000        0.0000        0.0000      0.0000
+  d435, owned
+    params   X  215.500  Y    0.000  Z 1031.500   roll   0.00  pitch   0.00  yaw    0.00
+    file     X  215.500  Y    0.000  Z 1031.500   roll   0.00  pitch   0.00  yaw    0.00
+    diff          0.000       0.000       0.000        0.0000        0.0000      0.0000
+    range    pitch 0.00..40.00, the file's 0.00..40.00, diff 0.0000
+  d435_bottom_screw, owned
+    params   X  222.500  Y    0.000  Z 1037.500   roll   0.00  pitch   0.00  yaw    0.00
+    file     X  222.500  Y    0.000  Z 1037.500   roll   0.00  pitch   0.00  yaw    0.00
+    diff          0.000       0.000       0.000        0.0000        0.0000      0.0000
+    range    pitch 0.00..40.00, the file's 0.00..40.00, diff 0.0000
+  tof_front, selected
+    params   X  473.500  Y    0.000  Z  190.000   roll   0.00  pitch   6.00  yaw    0.00
+    file     X  473.500  Y    0.000  Z  190.000   roll   0.00  pitch   6.00  yaw    0.00
+    diff          0.000       0.000       0.000        0.0000        0.0000      0.0000
+  tof_rear, selected
+    params   X  -93.500  Y    0.000  Z  190.000   roll   0.00  pitch   6.00  yaw  180.00
+    file     X  -93.500  Y    0.000  Z  190.000   roll   0.00  pitch   6.00  yaw  180.00
+    diff          0.000       0.000       0.000        0.0000        0.0000      0.0000
+  cliff_front_l, placeholder
+    params   X  472.588  Y   89.000  Z  114.341   roll   0.00  pitch  75.00  yaw    0.00
+    file     X  472.588  Y   89.000  Z  114.341   roll   0.00  pitch  75.00  yaw    0.00
+    diff          0.000       0.000       0.000        0.0000        0.0000      0.0000
+    range    pitch 70.00..75.00, the file's 70.00..75.00, diff 0.0000
+  cliff_front_r, placeholder
+    params   X  472.588  Y  -89.000  Z  114.341   roll   0.00  pitch  75.00  yaw    0.00
+    file     X  472.588  Y  -89.000  Z  114.341   roll   0.00  pitch  75.00  yaw    0.00
+    diff          0.000       0.000       0.000        0.0000        0.0000      0.0000
+    range    pitch 70.00..75.00, the file's 70.00..75.00, diff 0.0000
+  cliff_rear_l, reserved
+    params   X  -88.588  Y   60.000  Z  117.341   roll   0.00  pitch  75.00  yaw  180.00
+    file     X  -88.588  Y   60.000  Z  117.341   roll   0.00  pitch  75.00  yaw  180.00
+    diff          0.000       0.000       0.000        0.0000        0.0000      0.0000
+    range    pitch 70.00..75.00, the file's 70.00..75.00, diff 0.0000
+  cliff_rear_r, reserved
+    params   X  -88.588  Y  -60.000  Z  117.341   roll   0.00  pitch  75.00  yaw  180.00
+    file     X  -88.588  Y  -60.000  Z  117.341   roll   0.00  pitch  75.00  yaw  180.00
+    diff          0.000       0.000       0.000        0.0000        0.0000      0.0000
+    range    pitch 70.00..75.00, the file's 70.00..75.00, diff 0.0000
+  caster_l, placeholder
+    params   X  395.000  Y  170.000  Z  128.000   roll   0.00  pitch   0.00  yaw    0.00
+    file     X  395.000  Y  170.000  Z  128.000   roll   0.00  pitch   0.00  yaw    0.00
+    diff          0.000       0.000       0.000        0.0000        0.0000      0.0000
+    range    yaw -180.00..180.00, the file's -180.00..180.00, diff 0.0000
+  caster_r, placeholder
+    params   X  395.000  Y -170.000  Z  128.000   roll   0.00  pitch   0.00  yaw    0.00
+    file     X  395.000  Y -170.000  Z  128.000   roll   0.00  pitch   0.00  yaw    0.00
+    diff          0.000       0.000       0.000        0.0000        0.0000      0.0000
+    range    yaw -180.00..180.00, the file's -180.00..180.00, diff 0.0000
+  wheel_l, selected
+    params   X    0.000  Y  190.000  Z   86.500   roll   0.00  pitch   0.00  yaw    0.00
+    file     X    0.000  Y  190.000  Z   86.500   roll   0.00  pitch   0.00  yaw    0.00
+    diff          0.000       0.000       0.000        0.0000        0.0000      0.0000
+  wheel_r, selected
+    params   X    0.000  Y -190.000  Z   86.500   roll   0.00  pitch   0.00  yaw    0.00
+    file     X    0.000  Y -190.000  Z   86.500   roll   0.00  pitch   0.00  yaw    0.00
+    diff          0.000       0.000       0.000        0.0000        0.0000      0.0000
+  head_tilt, placeholder
+    params   X  180.000  Y    0.000  Z 1200.000   roll   0.00  pitch   0.00  yaw    0.00
+    file     X  180.000  Y    0.000  Z 1200.000   roll   0.00  pitch   0.00  yaw    0.00
+    diff          0.000       0.000       0.000        0.0000        0.0000      0.0000
+    range    pitch -20.00..10.00, the file's -20.00..10.00, diff 0.0000
+  imu, not placed
+    params   X  348.000  Y -111.500  Z  222.100   roll   0.00  pitch   0.00  yaw    0.00
+    file     X  348.000  Y -111.500  Z  222.100   roll   0.00  pitch   0.00  yaw    0.00
+    diff          0.000       0.000       0.000        0.0000        0.0000      0.0000
+  every frame's parent is base_footprint, and each status is the one
+  this study expects, a word the file's note defines:
+  owned, selected, placeholder, reserved, not placed.
+  d435_bottom_screw stands 7.0 mm ahead of d435 and 6.0 above it, and
+  swings with the camera's pitch about it.
+
+2. SLOT SETTINGS - the chassis turned about the front contact patches
+--------------------------------------------------------------------------
+  the axle set dz up its slot, the chassis turned about X 175 until
+  the axle stands 86.5 mm over the floor, bisected; base_link's height
+  and the pitch, nose down positive:
+   setting    dz mm   base_link Z mm   file      diff    pitch deg  file     diff
+   top         +5.0        81.500       81.500    0.000    -0.806   -0.806  0.0000
+   middle      +0.0        86.500       86.500    0.000    +0.000   +0.000  0.0000
+   bottom      -5.0        91.500       91.500    0.000    +0.808   +0.808  0.0000
+  each caster's wheel trails its pivot whichever way it last rolled, so
+  its contact patch stands at X 175 / 215 / 255 with the casters
+  trailing / sideways / leading:
+  the top and bottom settings pitch the chassis 0.81 / 0.72 / 0.66 deg.
+  the tyre's diameter, 173 +-2 mm (params.TYRE_D_TOL), puts the axle
+  and base_link at Z 86.5 +-1.0 mm and pitches the chassis +-0.16 deg,
+  the casters trailing.
+
+3. FOOTPRINT - the outline as lines and arcs, against the file's points
+--------------------------------------------------------------------------
+  at rest: the skirt, the band at rest round the front and its tails'
+  travel along each side, back to X 245, then in along each tail's
+  inner face to its guide's back end, X 275, and in to the skirt;
+  16 pieces from params.py, X -100.0..519.0, Y +-289.0 mm.
+  the file's 118 points, counter-clockwise from the front face's right
+  end, X -100.0..519.0, Y +-289.0 mm: every one outside the outline, by
+  0.0495 to 0.0707 mm, the build's plan grown a little, its corners met
+  square, before it is sampled: within 0.05 mm, or 0.0707 at a corner.
+  each corner and arc end has a point within 0.0707 mm. Area 312367 mm2
+  against the points' 312459.
+  at rest the band stands 39 mm proud of the skirt round the front,
+  wrapped to the side; each tail runs on along the side, 55 mm long,
+  its travel stopping at X 245, and its guide stands behind it on the
+  side panel.
+
+  turning radius, from base_footprint's origin, mm:
+    deck 1, the base outline    494.819   the file's  494.819   diff 0.0002
+    the casters' swing          521.440   the file's  521.440   diff 0.0002
+    the band at rest            533.819   the file's  533.819   diff 0.0002
+  the casters' swing, 91.4 mm round each pivot, stays inside the
+  at-rest outline, 2.1 mm off it at its nearest, so the footprint
+  holds a caster swivelling.
+
+4. FOR ROS - params.nav_footprint(), the file's nav
+--------------------------------------------------------------------------
+  20 points, counter-clockwise from the front face's right end, X
+  -101.0..520.0, Y +-290.0 mm: 1.0 mm (params.NAV_PAD) outside the plan at
+  rest, each arc circumscribed by 6 straight pieces at the front and
+  2 at the rear (params.NAV_ARC_SEGMENTS). The file's nav is it. It
+  encloses, the least margin inside its edges:
+    the outline at rest                      1.00 mm
+    the file's points                        0.95 mm
+    the band's tails' travel and guides      1.00 mm
+    the casters' swing                       3.13 mm
+  every part stands inside the outline at rest, the build holds, so
+  inside this too, by 0.95 mm or more.
+
+  footprint: "[[0.52, -0.125014], [0.52, 0.125014], [0.507052, 0.173337], [0.482038, 0.216663], [0.446663, 0.252038], [0.403337, 0.277052], [0.355014, 0.29], [0.244, 0.29], [0.244, 0.251], [-0.071125, 0.251], [-0.101, 0.221125], [-0.101, -0.221125], [-0.071125, -0.251], [0.244, -0.251], [0.244, -0.29], [0.355014, -0.29], [0.403337, -0.277052], [0.446663, -0.252038], [0.482038, -0.216663], [0.507052, -0.173337]]"
+
+RESULT
+--------------------------------------------------------------------------
+  the largest difference: 0.0005 mm and 0.0000 deg, against 0.05 and 0.01;
+  -> robot-frames.json agrees with params.py frame by frame.
+  The LiDAR's yaw is not filed, so its frame's x is the model's +X.
+  Nothing here is measured; it is the model, computed.

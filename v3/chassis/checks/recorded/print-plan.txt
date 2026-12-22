@@ -1,0 +1,148 @@
+Geometry from 2026-10-13. Bed 256 x 256 x 256, 0.4 mm nozzle, 0.42 mm line, 0.20 mm layer.
+
+DOES IT FIT THE BED?
+--------------------------------------------------------------------------
+  0 of 35 printed parts do not fit and must be split or made another way.
+  ! MiniPCPads is not one part. It is 4 disconnected solids, and
+    the 115 x 100 x 2 box is around all 4 of them - a shape nobody
+    prints. The largest piece is 15 x 15 x 2.
+  ! PackPads is not one part. It is 2 disconnected solids, and
+    the 50 x 132 x 1 box is around all 2 of them - a shape nobody
+    prints. The largest piece is 20 x 132 x 1.
+  Deck1 is the hard one - it is the primary structure, 580 mm
+  across a 256 mm bed.
+  No orientation fits, so printing it means tiling, and the
+  joints land in the load path the mast and dropouts share.
+    printed, 8 mm at 4 walls / 8 tops / 35%: 1.545 kg, EI 73353 N.mm
+    6 mm 6061-T6 sheet, one piece:          3.935 kg, EI 1242000 N.mm
+    the sheet is 16.93x stiffer for +2.390 kg, and that mass sits at
+    Z 133, so it LOWERS the CG. PETG also creeps under a load this
+    deck carries permanently; 6061 does not.
+  DECIDED: 6 mm 6061-T6. See docs/adr/0004-aluminium-deck.md.
+
+SHELLS - the wall thickness was the decision, so mass follows
+--------------------------------------------------------------------------
+  part                 cm3  literal  by rule   change  wall
+  BaseLid_B           59.6    0.000    0.076   +0.076  solid PETG lid plate, LID_T; sleeve holes, key pockets
+  BaseLid_BL         108.9    0.000    0.138   +0.138  solid PETG corner plate, LID_T; sleeve holes, key tabs
+  BaseLid_BR         108.9    0.000    0.138   +0.138  solid PETG corner plate, LID_T; sleeve holes, key tabs
+  BaseLid_F          101.7    0.000    0.129   +0.129  solid PETG lid plate with the central strip attached; sleeve holes, key pockets
+  BaseLid_FL          56.6    0.000    0.072   +0.072  solid PETG corner plate, LID_T; sleeve holes, key tabs
+  BaseLid_FR          56.6    0.000    0.072   +0.072  solid PETG corner plate, LID_T; sleeve holes, key tabs
+  BaseLid_L          108.5    0.000    0.138   +0.138  solid PETG lid plate, LID_T; sleeve holes, key pockets
+  BaseLid_R          108.5    0.000    0.138   +0.138  solid PETG lid plate, LID_T; sleeve holes, key pockets
+  BaseSkirt_B         82.1    0.113    0.104   -0.008  4.0 mm wall, SKIRT_T - the rear face
+  BaseSkirt_BL       213.9    0.113    0.272   +0.159  4.0 mm wall, SKIRT_T - the rear-left corner
+  BaseSkirt_BR       213.9    0.113    0.272   +0.159  4.0 mm wall, SKIRT_T - the rear-right corner
+  BaseSkirt_F        123.3    0.113    0.157   +0.044  4.0 mm wall, SKIRT_T - the front face
+  BaseSkirt_FL       145.3    0.113    0.184   +0.072  4.0 mm wall, SKIRT_T - the front-left corner
+  BaseSkirt_FR       145.3    0.113    0.184   +0.072  4.0 mm wall, SKIRT_T - the front-right corner
+  BaseSkirt_L        152.5    0.113    0.194   +0.081  4.0 mm wall, SKIRT_T - the left face
+  BaseSkirt_R        152.5    0.113    0.194   +0.081  4.0 mm wall, SKIRT_T - the right face
+  Battery_Tray        79.4    0.200    0.101   -0.099  3.0 mm floor and lips under and round the cells, which it insulates from deck 1
+  HeadShell          241.4    0.380    0.307   -0.073  2.5 mm wall
+  MastChannel_1       11.2    0.000    0.014   +0.014  2.0 mm plate on two 1.5 mm legs and two posts
+  MastChannel_2       11.2    0.000    0.014   +0.014  2.0 mm plate on two 1.5 mm legs and two posts
+  MastChannel_3       11.2    0.000    0.014   +0.014  2.0 mm plate on two 1.5 mm legs and two posts
+  MastCover_1        120.3    0.000    0.153   +0.153  2.5 mm wall, MAST_COVER_T - the lowest segment; its pads
+  MastCover_2        120.3    0.000    0.153   +0.153  2.5 mm wall, MAST_COVER_T; its pads
+  MastCover_3        120.0    0.000    0.152   +0.152  2.5 mm wall, MAST_COVER_T - the top segment; its pads
+  MastShroud          61.9    0.000    0.079   +0.079  3.0 mm walls and top plate, SHROUD_T, its foot tabs and insert blocks - carries only deck 2
+  MiniPCFrame         14.6    0.000    0.019   +0.019  3.0 mm ring round the PC's feet, on its tray
+  MiniPCPads           1.5    0.000    0.002   +0.002  1.7 mm pads on the PC's top, sized at assembly
+  PackPads             6.4    0.000    0.008   +0.008  1.2 mm strips under the pack's bars, sized at assembly
+
+SOLIDS - walls and infill chosen by what the part has to do
+--------------------------------------------------------------------------
+  part            walls  tops infill   was kg   now kg   change
+  CliffBlock_L        4     5    30%    0.000    0.005   +0.005
+                  skin 3 cm3 + 30% of 1 cm3 core   the left front cliff sensor's block
+  CliffBlock_R        4     5    30%    0.000    0.005   +0.005
+                  skin 3 cm3 + 30% of 1 cm3 core   the right front cliff sensor's block
+  Deck2               4     5    30%    0.600    0.196   -0.404
+                  skin 90 cm3 + 30% of 214 cm3 core   waist tie plate, in bending between column and skirt
+  LidarPedestal       3     4    15%    0.150    0.109   -0.041
+                  skin 79 cm3 + 15% of 47 cm3 core   a tube; it holds the LiDAR's adapter up
+  RearGuard_L         4     5    30%    0.000    0.081   +0.081
+                  skin 37 cm3 + 30% of 88 cm3 core   rear guard round the left drive tyre
+  RearGuard_R         4     5    30%    0.000    0.081   +0.081
+                  skin 37 cm3 + 30% of 88 cm3 core   rear guard round the right drive tyre
+  TiltFork            5     6   100%    0.150    0.588   +0.438
+                  skin 147 cm3 + 100% of 316 cm3 core   the head hangs off two printed arms
+
+METAL - not printed, so it is simply volume x density
+--------------------------------------------------------------------------
+  AxleSpacer_L         3.8 cm3    0.000 ->    0.010   +0.010  6061-T6
+  AxleSpacer_R         3.8 cm3    0.000 ->    0.010   +0.010  6061-T6
+  CliffSleeves         1.2 cm3    0.000 ->    0.003   +0.003  6061-T6
+  Column             279.1 cm3    0.760 ->    0.754   -0.006  6061-T6
+  ColumnBasePlug     238.6 cm3    0.000 ->    0.644   +0.644  6061-T6
+  ColumnTopPlug      114.5 cm3    0.000 ->    0.309   +0.309  6061-T6
+  D435Bracket          3.9 cm3    0.000 ->    0.011   +0.011  6061-T6
+  D435Sleeves          0.4 cm3    0.000 ->    0.001   +0.001  6061-T6
+  D435Tongue           6.0 cm3    0.000 ->    0.016   +0.016  6061-T6
+  Deck1             1457.3 cm3    3.000 ->    3.935   +0.935  6061-T6
+  DriverBracket       35.2 cm3    0.000 ->    0.095   +0.095  6061-T6
+  Dropout_L           47.6 cm3    0.220 ->    0.129   -0.091  6061-T6
+  Dropout_R           47.6 cm3    0.220 ->    0.129   -0.091  6061-T6
+  ForkSleeves          1.6 cm3    0.000 ->    0.004   +0.004  6061-T6
+  LidSleeves           6.8 cm3    0.000 ->    0.018   +0.018  6061-T6
+  LidarAdapter        25.7 cm3    0.000 ->    0.069   +0.069  6061-T6
+  LidarSleeves         1.0 cm3    0.000 ->    0.003   +0.003  6061-T6
+  MastRivnuts          1.0 cm3    0.000 ->    0.008   +0.008  steel
+  MiniPCSpacers        8.6 cm3    0.000 ->    0.023   +0.023  6061-T6
+  MiniPCTray          48.3 cm3    0.000 ->    0.130   +0.130  6061-T6
+  PackBars            19.2 cm3    0.000 ->    0.052   +0.052  6061-T6
+  PackPosts            9.7 cm3    0.000 ->    0.026   +0.026  6061-T6
+  PowerSpacers         2.9 cm3    0.000 ->    0.008   +0.008  6061-T6
+  PowerTray           38.4 cm3    0.000 ->    0.104   +0.104  6061-T6
+  RearGuardInserts      0.5 cm3    0.000 ->    0.005   +0.005  brass
+  ShelfPlate          48.3 cm3    0.000 ->    0.130   +0.130  6061-T6
+  ShroudInserts        0.3 cm3    0.000 ->    0.002   +0.002  brass
+  ShroudSleeves        0.4 cm3    0.000 ->    0.001   +0.001  6061-T6
+  SkirtSleeves         2.3 cm3    0.000 ->    0.006   +0.006  6061-T6
+  Spine              404.1 cm3    0.130 ->    1.091   +0.961  6061-T6
+  TieBracket_L        48.8 cm3    0.000 ->    0.132   +0.132  6061-T6
+  TieBracket_R        48.8 cm3    0.000 ->    0.132   +0.132  6061-T6
+
+WHAT IT DOES TO THE ROBOT
+--------------------------------------------------------------------------
+  mass change              +5.821 kg
+  as modelled               22.83 kg   CG Z 229.2   CG X -43.9
+  with this print plan      28.65 kg   CG Z 247.7   CG X -36.7
+  change                     5.82 kg   CG Z +18.6   CG X +7.2
+  as modelled            rear margin 136.09 mm, tip 30.70 deg
+  with the plan          rear margin 143.31 mm, tip 30.05 deg
+
+  what gains mass, 6.64 kg, sits at Z 317 on average and what loses
+  it, 0.82 kg, at Z 288, so making the masses honest RAISES the CG.
+  New parts are included.
+
+PARTS THAT GET HEAVIER, WHICH THE MASS AUDIT COULD NOT SEE
+--------------------------------------------------------------------------
+  it only tested for masses too heavy for their material. These are
+  too light for the part they describe:
+    none: the model already weighs every part by the rule.
+
+AND WITH THE DECK-1 PACKING ON TOP
+--------------------------------------------------------------------------
+  packed                    28.65 kg   CG Z 247.7   CG X -36.7
+                         rear margin 143.31 mm, tip 30.05 deg
+  since the mast migration on 2026-09-23 the model carries the
+  packing, so this is the model itself until deck1-packing.py
+  proposes a move again. deck1-packing.py once quoted 27.45 kg at
+  CG Z 264.0 here because it started from a typed 26.8.
+
+SENSITIVITY: what if the infill guesses are wrong?
+--------------------------------------------------------------------------
+  infill        printed kg   vs plan
+  x 0.50             4.260    -0.280
+  x 0.75             4.400    -0.140
+  x 1.00             4.540    +0.000
+  x 1.50             4.619    +0.079
+  x 2.00             4.698    +0.158
+  halving every infill takes off 0.28 kg, 6% of the printed mass.
+  So the infill numbers are ASSUMPTIONS that matter, not rounding.
+  They are chosen by role, not measured, and no load case has been
+  run on any of them - printing.md already says structural
+  acceptance comes from a test, not an infill percentage.

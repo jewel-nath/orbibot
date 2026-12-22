@@ -1,0 +1,335 @@
+# build/fea-skirt-v2.py recorded 2026-10-02 by checks/record-build.py
+# inputs build/fea-skirt-v2.py=844dc260b1ee build/v2/__init__.py=f4b34662a0a4 build/v2/base_shell.py=9d3adeeb78e4 build/v2/casters.py=ee5437e07ad8 build/v2/decks.py=c410cecf2658 build/v2/drive.py=30648652c40d build/v2/sensors.py=6794b1c01602 build/v2/shapes.py=ab19897b6f39 decisions.py=aceafcb351c3 fea.py=97eaa4f3bd89 params.py=21a1d689a70f part_mass.py=be41d75070a5 studies/lidar-mount.py=9d863ef50745 studies/mast-foot-fixing.py=07e4b5fb9895 studies/restrained-push.py=3d743294e199 studies/skirt-fixing.py=5c9128ac3b3d studies/skirt-loads.py=443720dffa20 vendor_specs.py=b50606ef89b7
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+						(4
+========================================================================
+  FEA OF THE v2 SKIRT RING AND ITS LID - linear, computed, not tested
+========================================================================
+  the 8 panels as the build draws them, 4 mm walls, in second-order
+  tetrahedra, and the 8 3 mm lid plates in one layer of 15-node
+  wedges, all PETG, E 2000 MPa, Poisson 0.38 ASSUMED, 238330 nodes at
+  6 mm; each panel's end tied to the next panel's strip nose; the lid
+  clamped to the seat by 28 M4 bolts at 100 mm at most, its plates
+  joined by ADR-0023's 16 keys, and in a second model open to each
+  other at their seams; the foot on its 19 M4 bolts, and in a second
+  model bearing on deck 1 as well.
+  the loads: 515 N on a 100 mm square hand, every 50 mm round the ring
+  and at each seam, low and high, on the keyed lid and again on the
+  open one: 122 hands; and a wall's 2703 N on the lid's rear edge,
+  straight back (restrained-push.py), in both lid models.
+  the check: a 114 x 30 x 4 mm strip held at one end, 10 N at the
+  other, in the same tetrahedra: its surface stress along the middle
+  half comes out -1.5 % and -2.3 % of the hand beam's, at 6 and 4.5
+  mm.
+
+PRINTED STANDING, ON THE KEYED LID - across the layers 25 MPa, along them 45 MPa; needs 1.0x
+------------------------------------------------------------------------
+  panel        foot                 across, far         along, far
+  BaseSkirt_FL on its bolts     7.3 MPa  3.41x    3.9 MPa 11.67x
+  BaseSkirt_FL bearing          5.9 MPa  4.21x    4.5 MPa  9.93x
+  BaseSkirt_L  on its bolts    13.8 MPa  1.81x   11.6 MPa  3.89x
+  BaseSkirt_L  bearing         13.3 MPa  1.88x   14.1 MPa  3.18x
+  BaseSkirt_BL on its bolts     8.1 MPa  3.08x    9.4 MPa  4.77x
+  BaseSkirt_BL bearing          6.3 MPa  3.96x   11.1 MPa  4.05x
+  BaseSkirt_B  on its bolts    13.3 MPa  1.88x    6.6 MPa  6.80x
+  BaseSkirt_B  bearing         12.1 MPa  2.07x    6.2 MPa  7.22x
+  BaseSkirt_BR on its bolts     7.4 MPa  3.37x    9.3 MPa  4.86x
+  BaseSkirt_BR bearing          9.1 MPa  2.74x   11.4 MPa  3.94x
+  BaseSkirt_R  on its bolts    13.7 MPa  1.83x   10.8 MPa  4.16x
+  BaseSkirt_R  bearing         15.1 MPa  1.65x   13.6 MPa  3.32x
+  BaseSkirt_FR on its bolts     7.6 MPa  3.27x    3.8 MPa 11.79x
+  BaseSkirt_FR bearing          6.0 MPa  4.19x    4.7 MPa  9.59x
+  BaseSkirt_F  on its bolts    16.6 MPa  1.51x    9.9 MPa  4.56x
+  BaseSkirt_F  bearing         12.1 MPa  2.07x    7.8 MPa  5.78x
+  the least of them 1.51x: HELD without yield.
+
+  BaseSkirt_FL, on its bolts: across the layers worst at X +292, Y
+  +88, Z 196, the hand low at X +300, Y +100; peak at a corner 8 MPa.
+  BaseSkirt_FL, bearing: across the layers worst at X +182, Y +247, Z
+  146, the hand high at X +185, Y +246; peak at a corner 10 MPa.
+  BaseSkirt_L, on its bolts: across the layers worst at X +33, Y +246,
+  Z 186, the hand low at X +36, Y +250; peak at a corner 14 MPa.
+  BaseSkirt_L, bearing: across the layers worst at X +30, Y +246, Z
+  187, the hand high at X +36, Y +250; peak at a corner 25 MPa.
+  BaseSkirt_BL, on its bolts: across the layers worst at X -75, Y
+  +242, Z 193, the hand low at X -90, Y +250; peak at a corner 8 MPa.
+  BaseSkirt_BL, bearing: across the layers worst at X -75, Y +242, Z
+  199, the hand low at X -90, Y +250; peak at a corner 27 MPa.
+  BaseSkirt_B, on its bolts: across the layers worst at X -236, Y +22,
+  Z 193, the hand low at X -240, Y +12; peak at a corner 19 MPa.
+  BaseSkirt_B, bearing: across the layers worst at X -240, Y +11, Z
+  146, the hand high at X -240, Y +12; peak at a corner 17 MPa.
+  BaseSkirt_BR, on its bolts: across the layers worst at X -96, Y
+  -246, Z 191, the hand high at X -90, Y -250; peak at a corner 15
+  MPa.
+  BaseSkirt_BR, bearing: across the layers worst at X -108, Y -249, Z
+  145, the hand low at X -86, Y -250; peak at a corner 17 MPa.
+  BaseSkirt_R, on its bolts: across the layers worst at X +65, Y -246,
+  Z 189, the hand low at X +64, Y -250; peak at a corner 14 MPa.
+  BaseSkirt_R, bearing: across the layers worst at X +108, Y -250, Z
+  146, the hand low at X +64, Y -250; peak at a corner 33 MPa.
+  BaseSkirt_FR, on its bolts: across the layers worst at X +135, Y
+  -242, Z 193, the hand low at X +150, Y -250; peak at a corner 8 MPa.
+  BaseSkirt_FR, bearing: across the layers worst at X +296, Y -132, Z
+  146, the hand high at X +298, Y -122; peak at a corner 10 MPa.
+  BaseSkirt_F, on its bolts: across the layers worst at X +296, Y +21,
+  Z 192, the hand low at X +300, Y -0; peak at a corner 23 MPa.
+  BaseSkirt_F, bearing: across the layers worst at X +296, Y +20, Z
+  197, the hand low at X +300, Y -0; peak at a corner 18 MPa.
+
+THE KEYS' FIT - 0.2 mm all round, printed
+------------------------------------------------------------------------
+  on its bolts: on the open lid, a hand slides the plates past each
+  other at the keys of two seams by 2.2 mm at the least, the hand low
+  at X -201, Y +201, so the fit lets 9 % of that hand in before they
+  bear.
+  bearing: on the open lid, a hand slides the plates past each other
+  at the keys of two seams by 0.3 mm at the least, the hand low at X
+  +253, Y -209, so the fit lets 71 % of that hand in before they bear.
+  adding to each panel's worst on the keyed lid, hand by hand, that
+  hand's share of its worst on the open lid, the least panel is at
+  1.47x, BaseSkirt_F, on its bolts, the hand low at X +300, Y -0,
+  whose share is 2 %: HELD without yield. Open throughout, with no key
+  bearing, the least would be 0.95x.
+
+THE LID UNDER THE HANDS, KEYED - printed flat, along its layers 45 MPa
+------------------------------------------------------------------------
+  on its bolts: the plates' far field at most 9.1 MPa, 4.96x, at X
+  +21, Y -229, the hand low at X +14, Y -250.
+  on its bolts: a lid bolt's shear at most 221 N, at X -52, Y -239;
+  its tension at most 10 N, at X -227, Y -123.
+  bearing: the plates' far field at most 9.0 MPa, 5.01x, at X +21, Y
+  -229, the hand low at X +14, Y -250.
+  bearing: a lid bolt's shear at most 217 N, at X -52, Y -239; its
+  tension at most 10 N, at X -114, Y +237.
+
+THE WALL - 2703 N on the lid's rear edge, straight back
+------------------------------------------------------------------------
+  foot          lid      least panel       lid plates    lid bolt   foot bolt
+                seams                                       shear       shear
+  on its bolts  open         B  0.20x 100.4 MPa  0.45x      1461 N      1329 N
+  on its bolts  keyed       FR  2.74x  16.6 MPa  2.70x       412 N       508 N
+  bearing       open        BR  0.28x  38.7 MPa  1.16x      1618 N      1046 N
+  bearing       keyed        L  2.55x  12.5 MPa  3.59x       354 N       390 N
+  on its bolts, open: BaseSkirt_B worst across the layers at X -240, Y
+  -67, Z 146; the lid's far field at X -113, Y -226; a lid bolt pulls
+  at most 131 N, a foot bolt 3985 N.
+  on its bolts, keyed: BaseSkirt_FR worst across the layers at X +200,
+  Y -237, Z 146; the lid's far field at X -85, Y -212; a lid bolt
+  pulls at most 26 N, a foot bolt 825 N.
+  bearing, open: BaseSkirt_BR worst across the layers at X -101, Y
+  -246, Z 146; the lid's far field at X -220, Y -71; a lid bolt pulls
+  at most 41 N, a foot bolt 69 N.
+  bearing, keyed: BaseSkirt_L worst across the layers at X +102, Y
+  +246, Z 145; the lid's far field at X -213, Y -100; a lid bolt pulls
+  at most 10 N, a foot bolt 8 N.
+  with the plates butted the least panel is at 0.20x and a lid bolt
+  takes 1618 N, 0.67x what its sleeve bears: SHORT, and the keys are
+  what hold it. Keyed, the least panel is at 2.55x and the lid's
+  plates at 2.70x: HELD without yield.
+
+THE KEYS - 16, a 30 mm neck, 40 mm head and 15 mm reach, 2 mm deep; along the layers 45 MPa
+------------------------------------------------------------------------
+  foot          key            across    along      at its neck    flank bearing
+  on its bolts  BL|B -147       345 N    639 N   21.7 MPa  2.07x   21.3 MPa  2.11x
+  on its bolts  BL|B -193      1143 N    640 N   35.0 MPa  1.28x   21.3 MPa  2.11x
+  on its bolts  BL|L +150      1355 N    195 N   27.5 MPa  1.64x    6.5 MPa  6.92x
+  on its bolts  BL|L +200       593 N    148 N   13.6 MPa  3.31x    4.9 MPa  9.14x
+  on its bolts  BR|B -147       340 N    640 N   21.7 MPa  2.08x   21.3 MPa  2.11x
+  on its bolts  BR|B -193      1139 N    635 N   34.9 MPa  1.29x   21.2 MPa  2.13x
+  on its bolts  BR|R -150      1358 N    196 N   27.5 MPa  1.63x    6.5 MPa  6.89x
+  on its bolts  BR|R -200       592 N    148 N   13.6 MPa  3.32x    4.9 MPa  9.14x
+  on its bolts  FL|F +200       381 N     22 N    6.9 MPa  6.52x    0.7 MPa 61.81x
+  on its bolts  FL|F +250       556 N     24 N    9.9 MPa  4.56x    0.8 MPa 55.28x
+  on its bolts  FL|L +150       109 N    156 N    5.7 MPa  7.87x    5.2 MPa  8.65x
+  on its bolts  FL|L +200       588 N    173 N   14.1 MPa  3.19x    5.8 MPa  7.79x
+  on its bolts  FR|F +200       383 N     22 N    6.9 MPa  6.49x    0.7 MPa 60.70x
+  on its bolts  FR|F +250       552 N     25 N    9.8 MPa  4.58x    0.8 MPa 54.90x
+  on its bolts  FR|R -150       108 N    157 N    5.7 MPa  7.87x    5.2 MPa  8.62x
+  on its bolts  FR|R -200       591 N    175 N   14.2 MPa  3.16x    5.8 MPa  7.71x
+  bearing       BL|B -147       396 N    612 N   21.9 MPa  2.06x   20.4 MPa  2.21x
+  bearing       BL|B -193       792 N    649 N   29.4 MPa  1.53x   21.6 MPa  2.08x
+  bearing       BL|L +150      1248 N    183 N   25.4 MPa  1.77x    6.1 MPa  7.39x
+  bearing       BL|L +200       357 N    148 N    9.7 MPa  4.66x    4.9 MPa  9.10x
+  bearing       BR|B -147       354 N    615 N   21.3 MPa  2.12x   20.5 MPa  2.20x
+  bearing       BR|B -193       732 N    653 N   28.5 MPa  1.58x   21.8 MPa  2.07x
+  bearing       BR|R -150      1253 N    185 N   25.5 MPa  1.77x    6.2 MPa  7.31x
+  bearing       BR|R -200       384 N    145 N   10.0 MPa  4.48x    4.8 MPa  9.28x
+  bearing       FL|F +200       327 N      9 N    5.7 MPa  7.95x    0.3 MPa 157.40x
+  bearing       FL|F +250       320 N      3 N    5.4 MPa  8.33x    0.1 MPa 528.38x
+  bearing       FL|L +150       178 N    142 N    6.5 MPa  6.91x    4.7 MPa  9.50x
+  bearing       FL|L +200       413 N    175 N   11.3 MPa  4.00x    5.8 MPa  7.71x
+  bearing       FR|F +200       310 N      4 N    5.3 MPa  8.56x    0.1 MPa 350.65x
+  bearing       FR|F +250       319 N     15 N    5.7 MPa  7.92x    0.5 MPa 93.03x
+  bearing       FR|R -150       145 N    135 N    5.8 MPa  7.75x    4.5 MPa  9.97x
+  bearing       FR|R -200       489 N    180 N   12.6 MPa  3.56x    6.0 MPa  7.51x
+  the least key 1.28x under the wall, BL|B -193, on its bolts, and
+  7.78x under the hands, BR|B -193, on its bolts. A lid bolt's sleeve
+  bears on 3 mm of PETG, 1080 N at 45 MPa; the most a lid bolt takes
+  is 412 N, under the wall, on its bolts, at X -229, Y -77: 2.62x.
+  on its bolts: the lid at the LiDAR's bolts moves 1.368 mm over deck
+  1, forward; the pedestal takes that up to 1.47 mm (lidar-mount.py):
+  1.1x.
+  bearing: the lid at the LiDAR's bolts moves 0.498 mm over deck 1,
+  forward; the pedestal takes that up to 1.47 mm (lidar-mount.py):
+  2.9x.
+  under the wall, the panels, the lid, its keys and its bolts at 1.28x
+  at the least: HELD without yield.
+
+THE SEAMS - each end on the next panel's strip nose
+------------------------------------------------------------------------
+  seam       leans on it, at most        pulls it, at most
+  FL|L                       60 N                     84 N
+  L|BL                      215 N                     20 N
+  BL|B                       69 N                     59 N
+  B|BR                       55 N                     68 N
+  BR|R                       18 N                    220 N
+  R|FR                       77 N                     53 N
+  FR|F                       71 N                     71 N
+  F|FL                       61 N                     66 N
+  a push is the lap in compression, as it is drawn to work. A pull is
+  a hand that draws an end off its nose, which the lap would let go:
+  for that hand the end is freer than modelled.
+
+THE FOOT BOLTS
+------------------------------------------------------------------------
+  on its bolts: the worst pull under a hand 126 N, on the bolt at X
+  -127, Y +234, the hand high at X +292, Y +149.
+  bearing: the worst pull under a hand 48 N, on the bolt at X +118, Y
+  +239, the hand low at X -14, Y +250.
+  on its bolts: the worst pull under the wall, on the keyed lid, 825
+  N, on the bolt at X +187, Y +234.
+  bearing: the worst pull under the wall, on the keyed lid, 8 N, on
+  the bolt at X +249, Y -198.
+  skirt-fixing.py sizes the bolt to the largest, under a hand or the
+  wall, 825 N.
+
+THE MESH CHECK - the foot on its bolts, at 6 then 4.5 mm, 403633 nodes, at the 18
+hands that govern at 6 mm, and the wall
+------------------------------------------------------------------------
+  BaseSkirt_FL across, far       7.3 ->      7.4 MPa   +0.4 %
+  BaseSkirt_FL along, far        3.9 ->      4.1 MPa   +5.4 %
+  BaseSkirt_L  across, far      13.8 ->     13.9 MPa   +0.8 %
+  BaseSkirt_L  along, far       11.6 ->     12.0 MPa   +3.7 %
+  BaseSkirt_BL across, far       8.1 ->      8.2 MPa   +1.1 %
+  BaseSkirt_BL along, far        9.4 ->     10.5 MPa  +11.0 %
+  BaseSkirt_B  across, far      13.3 ->     13.4 MPa   +0.7 %
+  BaseSkirt_B  along, far        6.6 ->      6.7 MPa   +1.0 %
+  BaseSkirt_BR across, far       7.4 ->      7.5 MPa   +1.1 %
+  BaseSkirt_BR along, far        9.3 ->     10.2 MPa  +10.2 %
+  BaseSkirt_R  across, far      13.7 ->     13.7 MPa   +0.5 %
+  BaseSkirt_R  along, far       10.8 ->     10.9 MPa   +0.4 %
+  BaseSkirt_FR across, far       7.6 ->      7.7 MPa   +0.3 %
+  BaseSkirt_FR along, far        3.8 ->      4.2 MPa   +9.3 %
+  BaseSkirt_F  across, far      16.6 ->     16.7 MPa   +0.6 %
+  BaseSkirt_F  along, far        9.9 ->     10.1 MPa   +1.9 %
+  under the hands, then under the wall:
+  the lid, hands                 9.1 ->      9.1 MPa   -0.2 %
+  the worst foot bolt          125.8 ->    125.7 N     -0.1 %
+  the worst lid bolt           221.3 ->    222.4 N     +0.5 %
+  keyed wall, least panel        2.7 ->      2.3 x    -15.9 %
+  keyed wall, the lid           16.6 ->     18.8 MPa  +12.9 %
+  keyed wall, worst key       1371.7 ->   1379.1 N     +0.5 %
+  keyed wall, lid bolt         412.4 ->    400.6 N     -2.9 %
+
+WHAT THIS DOES NOT COVER
+------------------------------------------------------------------------
+  - the seam strips' own give. The tie makes the nose's line and the
+    end's move together; a nose flexing, or the printed fit, lets an
+    end move in further first.
+  - contact. The foot bears on deck 1 only as the two models say, and
+    the lid bears on the seat only at its bolts. Its plates meet only
+    at the keys' ties, not along the rest of a seam, where butting
+    would carry a push; a key's printed fit is closed, and the open
+    lid prices what it lets in as if the keys at two seams then bore
+    at once.
+  - the LiDAR's pedestal, which ties the lid to deck 1: lidar-mount.py
+    holds it to the lid's movement here.
+  - the wall at any heading but straight back, which loads another
+    plate's edge; and the bolts' own strength, prying and preload -
+    skirt-fixing.py sizes the foot's - and the ToF sensors behind
+    their windows.
+  - printed PETG's real anisotropy beyond the two strengths, its
+    creep, and any test.
+5 %)

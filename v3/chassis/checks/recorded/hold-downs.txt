@@ -1,0 +1,169 @@
+
+DECK 1'S HOLD-DOWNS - computed, not tested
+========================================================================
+  every item on deck 1 is held by 6061 parts screwed into the deck's
+  own M4 thread (ADR-0026). A figure is the acceleration, in g, at
+  which the first part of an item's path gives, in the worst
+  direction. There is no criterion for it.
+
+1. THE SCREWS
+------------------------------------------------------------------------
+                  count  thread  effective  strips preload  into
+  DriverBolt          3  5.0 mm  3.95-4.30  3952 N  3565 N  the upright's 6061 web
+  DriverFootBolt      2  6.0 mm  4.95-5.30  4953 N  3565 N  deck 1
+  PackBolt            4  6.0 mm  4.95-5.30  4953 N  3565 N  deck 1, through a post
+  PowerTrayBolt       4  6.0 mm  4.95-5.30  4953 N  3565 N  deck 1, through a spacer
+  ShelfBolt           4  6.0 mm  4.95-5.30  4953 N  3565 N  deck 1, through 2 spacers
+  CliffBolt           4  6.0 mm  4.95-5.30  4953 N  3565 N  deck 1, up through a sleeve
+  each screw stops at its thread's far face, so its tip's chamfer,
+  0.35 to 0.70 mm, half to one pitch, and the hole's entry chamfer,
+  0.35 mm, a 90 deg countersink from the 3.3 mm tap drill to the
+  major diameter, both ASSUMED, stand inside it; at the least
+  engagement each thread in 6061 strips above the 3565 N preload, 70 %
+  of proof. Friction at mu 0.20, ASSUMED.
+
+2. WHAT EACH ITEM HOLDS
+------------------------------------------------------------------------
+  the driver, CG X +78 Z 182:
+    slides on its upright, 3 screws                         545 g
+    the upright slides on deck 1, 2 screws                  294 g
+    the upright tips back off its feet's rear ends          319 g
+    the upright tips forward about the driver's front      1788 g
+    the upright tips sideways about one end                2395 g
+    the web's end strips yield, bent above the feet         211 g
+    a foot yields at its screw hole                         350 g
+  the pack, CG X -148 Z 172:
+    its bars bend, each taking 50 %                          31 g
+    a side lip bends, the cells pushing its top edge         21 g
+    an end lip bends, the cells' ends flat on it             39 g
+  the power block's tray, CG X +166 Z 190:
+    slides, 4 screws                                        323 g
+    tips off its spacers                                    817 g
+  the PC and its shelf, one stack, CG X +167 Z 197:
+    slides, 4 screws                                        219 g
+    tips off its spacers                                    584 g
+  the PC in its stack, CG X +168 Z 178:
+    the shelf plate bends over its pads                     116 g
+    its frame's wall bends, pushed at its top edge          116 g
+  each cliff block's sleeves, clamped, CG X +287 Z 121:
+    slide, 2 screws                                        7964 g
+    pull off deck 1, 2 screws                             39822 g
+    tip fore or aft off their edge                        42160 g
+    tip off their edge, the worst way in plan             18804 g
+  each cliff block, on its washers, CG X +289 Z 121:
+    the PETG under the front washer's ring crushes         9519 g
+    the front washer punches up through the block         30911 g
+    its pockets' walls crush on the sleeves, sideways     40787 g
+    the block bends behind its sensor, across its layers   6896 g
+
+  -> the least is the pack, at 21 g: a side lip bends, the cells pushing
+     its top edge.
+     Lifting the pack is its bars' bending: the cells are captured,
+     not clamped, their pads printed to the measured pack. The PC
+     is the same under the shelf plate.
+
+  the driver's upright: its web stands 2.0 mm in front of the base
+  plug's flange and each foot 2.0 mm beside it, more than the 0.5 mm
+  a foot's screw can slip in its 4.5 mm hole. So a slide brings the
+  screws to bear in their holes before the upright meets the flange:
+  the flange is no stop for it.
+
+  the upright bent fore and aft, in 6061 at its 276 MPa yield: the
+  push at its CG, 46.0 mm up, goes down the web's two end strips
+  from 10 mm up, where the window starts, and into the two feet,
+  each held down by its screw 20 mm behind the web; prying on a
+  foot's rear end gives its screw hole the same moment as its root.
+                                                       first yield  fully plastic
+    the web's end strips, bent above the feet, 16 x 5 mm       211 g          316 g
+    a foot at its screw hole, 8.5 x 10 mm                    350 g          525 g
+    a foot's root, at the web, 13 x 10 mm                    536 g          803 g
+
+  the pack's bars, 55 and 85 mm in from its rear end, at each
+  station deck 1 is tapped for:
+
+   station X         bars at X   cells' CG X  the nearer bar takes
+        -248     -193 /   -163          -178     50 %
+        -238     -183 /   -153          -168     50 %
+        -228     -173 /   -143          -158     50 %
+        -218     -163 /   -133          -148     50 %   drawn
+        -208     -153 /   -123          -138     50 %
+  at every station each bar's posts land on one of deck 1's 8
+  tapped rows, 16 taps in all.
+
+  each front cliff block hangs under deck 1 on 2 M4 x 16, up from
+  below, each on an ISO 7093-1 12 x 1 washer, through a 6061 sleeve
+  8 mm across, flush with both the block's faces, into the deck's
+  thread: 6.0 mm of it, 4.95 to 5.30 past the chamfers, which strips at
+  4953 to 5303 N, 1.39 to 1.49x the 3565 N preload. The screws stand at
+  X 266.5 / 276.5, Y +-80.5 / 88.0.
+  the clamp holds the sleeves, metal to metal, and through them the
+  block: 18.2 g, the block 4.6, the sensor placeholder 12.0 and its
+  two sleeves 1.6, their CG at X 287.0, 8.5 mm under the deck. It tips
+  on the sleeves' edge, 4.0 mm round each screw.
+  the block itself is not clamped: it hangs on the washers, each
+  holding it up by the ring of PETG past its sleeve's 8.2 mm pocket,
+  1.90 mm wide, 60.3 mm2, the block 9.0 mm deep round each screw. They
+  hold up 16.6 g, the block and the sensor, their CG at X 288.6, 8.9 mm
+  under the deck: ahead of both screws, so the block levers about its
+  rear end, X 260.4, on deck 1's underside, and the front washer bears
+  1.75x the load, taken all on it. The PETG under a ring crushes at
+  2713 N, at PETG's 45 MPa; a washer punches up through the block at
+  8810 N, sheared round its edge at 26 MPa; sideways the pockets'
+  walls bear on the sleeves, 8.2 x 9.0 mm each, crushed at 45 MPa;
+  all ASSUMED. The sensor hangs from the block's skin over it; behind
+  it, at the body's top rear corner, the block is, at each aim a
+  reprint may take:
+    15.0 deg   25.0 mm wide, 7.68 thick, the sensor 7.57 mm ahead: 6896 g
+    20.0 deg   25.0 mm wide, 8.22 thick, the sensor 7.82 mm ahead: 7653 g
+  bent across its layers at PETG's 25 MPa, ASSUMED.
+  against the fall, each way it gives over the deceleration the head
+  stopping in 1 mm, the fall case's shortest stop, gives it there:
+    each cliff block's sleeves, clamped:
+      slide, 2 screws                                          32x
+      pull off deck 1, 2 screws                               162x
+      tip fore or aft off their edge                          171x
+      tip off their edge, the worst way in plan                76x, not in a fall
+    each cliff block, on its washers:
+      the PETG under the front washer's ring crushes           39x
+      the front washer punches up through the block           125x
+      its pockets' walls crush on the sleeves, sideways       165x
+      the block bends behind its sensor, across its layers     28x
+
+3. AGAINST THE FALL
+------------------------------------------------------------------------
+  going over backward, the base turns about the drive axle, its rear
+  bottom edge and then the lid's rear edge until the head lands, and
+  it stops as fast as the head does (fall-case.py). The fall stays in
+  the robot's X-Z plane, so only the paths a load in that plane
+  reaches count: the pack's bars and end lip, not its side lips; the
+  driver's flange and its upright's slide, tipping and bending
+  fore-aft, not sideways. Each takes the whole deceleration, which
+  overstates a path it partly loads:
+
+                                          holds   if the head stops in
+  the driver                              211 g     0.7 mm
+  the pack                                 31 g     2.1 mm
+  the power block's tray                  323 g     0.6 mm
+  the PC and its shelf, one stack         219 g     0.9 mm
+  the PC in its stack                     116 g     1.7 mm
+  each cliff block's sleeves, clamped    7964 g   under 0.1 mm
+  each cliff block, on its washers       6896 g   under 0.1 mm
+
+  fall-case.md tabulates the head stopping in 1 to 100 mm and has no
+  figure for how short its stop really is. An item nearer the lid's
+  rear edge, the last pivot, turns slower and stops more gently.
+
+WHAT THIS DOES NOT SETTLE
+------------------------------------------------------------------------
+  - how the power block's parts and the shelf's hold to their tray
+    and plate: nothing in either is selected.
+  - the pads' height, printed to the measured pack and PC at
+    assembly; how hard they press is not priced.
+  - a fall forward or sideways: fall-case.py gives what each costs,
+    but not how hard an item on deck 1 is stopped in it.
+  - how each cliff sensor is screwed to its block, into the skin
+    over it: no sensor is selected. A block hangs, so its own
+    weight adds 1 g to a pull down, which its figures leave out.
+  - the friction and PETG's strength across its layers are ASSUMED,
+    and nothing here is tested.
+========================================================================

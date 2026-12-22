@@ -1,0 +1,126 @@
+THE PLATE AT ADR-0003's FRONT STATION, and why it does not mount
+  deck 580 x 500, corner radius 150 front, 50 rear. Front caster pivots at (265, +-205); the drive axle at X -180 carries the rear.
+  caster trail 40 mm, ASSUMED - every margin and sweep below moves with it.
+  front pivot  clearance to the deck edge:    -5.7 mm
+  a 115 x 85 plate needs its outer corner inside too, so it is worse again:
+    plate across       -90.4 mm
+    plate fore-aft     -91.1 mm
+    stem               -30.7 mm
+  -> the corner radius is what blocks it, not the overall size.
+  a swivelling wheel there clears the bumper by 41.7 mm, the tyres by 267.1 and the
+  cliff sensors' footprint by 13.7.
+
+CANDIDATES.  ! marks a missed target or a wider turn than the model's;
+  the margins are the all-heading worst and the least at an edge the
+  casters set, whose tip angle follows; the last column is the best
+  mounting clearance. The width is the casters' own term: the band,
+  wrapped to the side, makes the robot 578 mm wide wherever they stand
+                             front     Y   worst  front    tip    turn width   mount
+  ------------------------------------------------------------------------------------
+  ADR-0003's front             265   205   143.3  181.6  36.25   1163!  593    -30.7
+  Y in to half-track 190       265   190   143.3  176.3  35.45   1151!  563    -21.0
+  Y in to 160                  265   160   143.3  165.2  33.70   1129!  503     -4.7
+  Y 160, front in to 230       230   160   143.3  162.9  33.33   1063!  503     25.0
+  Y 150, front 215             215   150   143.3  157.4  32.43   1028   500     43.0
+  Y 140, front 200             200   140   143.3  151.3  31.42    993   500     61.0
+  Y 120, front 190             190   120   140.4  140.4  29.55    990   500     80.3
+  the model                    215   170   143.3  166.1  33.85   1043   523     29.5
+
+SEARCH: the casters' own width <= 600, the turn no wider than the
+  model's 1043, the mount 5 mm clear of the deck edge, and a swivelling
+  wheel 5 mm clear of the bumper, the tyres and the cliff sensors'
+  footprint. The band's 578 mm passes wherever the casters stand, so it
+  rules out none. Grid 5 mm over the front pair, the drive axle fixed;
+  ranked by the least margin at an edge the casters set, per mounting
+  style.
+  ! that footprint is the sensor's body, X 283.5..299.5 and Y 76.5..101.5,
+    swept over every aim from straight down to 20 deg forward about its
+    pivot. Its view widens below it and no cliff sensor is selected, so a
+    real one needs more clearance than this: a lower bound on the
+    requirement, not a pass.
+
+  plate fore-aft -- 104 positions qualify
+    front     Y   worst  front    tip    turn width  clear
+      165   165   143.3  159.8  32.83     990   513    6.4
+      170   160   143.3  157.8  32.50     990   503    7.5
+      165   160   143.3  157.3  32.41     990   503   10.5
+      160   170   143.3  156.7  32.31     990   523    5.0
+      160   165   143.3  156.7  32.31     990   513    9.2
+
+  plate across -- 96 positions qualify
+    front     Y   worst  front    tip    turn width  clear
+      165   160   143.3  157.3  32.41     990   503    5.7
+      160   160   143.3  156.7  32.31     990   503    8.0
+      175   155   143.3  155.8  32.17     990   500    5.0
+      170   155   143.3  155.3  32.08     990   500    7.7
+      165   155   143.3  154.7  31.99     990   500   10.1
+
+  stem -- 223 positions qualify
+    front     Y   worst  front    tip    turn width  clear
+      195   205   143.3  180.0  36.00    1038   593   10.8
+      190   205   143.3  179.9  35.98    1029   593   12.6
+      185   205   143.3  179.7  35.96    1020   593   14.3
+      200   200   143.3  178.1  35.71    1042   583   13.2
+      195   200   143.3  177.9  35.68    1033   583   15.3
+
+  the all-heading worst there is 143.3 mm, the backward tip over
+  the drive axle, which no caster position changes: every
+  position that keeps its casters' edges outside it ties on it,
+  and the ranking is the casters' own edges'.
+  best stem position 195 / 205, tip 36.00 deg; the model's 215 / 170
+  is 2.16 deg below it, NOT within 0.1 deg of it, with +20 mm of front
+  support and +18.7 mm of mount clearance against it.
+  with the turn left free, the best is 205 / 205, tip 36.04 deg,
+  turning in 1055 mm.
+
+  a stem beats the best plate by 3.17 deg.
+
+THE STRETCH TARGET, 500 mm gap
+  the base itself is 500 mm wide, so the gap has 0 mm to spare before the casters are even asked about.
+  a caster swivelled sideways reaches Y + 91, so Y <= 159.
+  at Y 159 the half-track is still 190, so the drive tyres, not the casters, hold the width.
+  and the band, wrapped to the side, is 578 mm wide on its own.
+
+FORE-AFT, which no target asked about but which exists anyway
+  at the model's front pair, X 215, Y 170, a caster swivels to pivot
+  +- 91:
+    reversed, driving backward: reaches X 306 against a deck edge at 300 -> 6 mm proud
+    sideways it reaches Y 261, past the 250 deck edge: the casters' own width
+    is 523 mm, not the base's.
+    the band, wrapped 90 deg round each corner, stands out to Y 289.0,
+    so the robot is 578 mm wide, set by the band, inside the 600 target.
+    its wheels clear the bumper by 21.0 mm, the tyres by 217.1 and the cliff
+    sensors' footprint by 5.5.
+    apart from that rule, each cliff body's printed block stands
+    4.21 / 4.33 mm off the whole sweep in plan, printed for 15 / 20 deg,
+    the sweep taken up to the casters' mounting face, Z 128; nearest
+    the shoulder's outboard rear corner. That is a part's clearance: the
+    5 mm rule keeps a wheel from under what looks down, the body,
+    and the view below it clears the sweep by 0.82 mm at the cone
+    params.CLIFF_CONE_MAX allows (cliff-view.py); the block stands
+    above the wheel's Z 100 top, from Z 121, and sees nothing, so the
+    rule is not its. The build holds it clear of the sweep.
+    a stem's 25 mm boss there clears the deck edge by 29.5 mm.
+  in reverse it reaches X 306; the band's front strip, |Y| <= 100
+  from Z 60, stands ahead of it at X 339 at rest, but at the caster's Y 170
+  the band runs above deck 1, from Z 136, so an obstacle lower than
+  that meets the caster first.
+  behind, the drive tyres stand 11.6 mm inside the outline in plan,
+  at X -180 +- 86.5; the base's rear edge is at X -280.
+  turning on the spot about the middle of the drive axle, the robot
+  sweeps 1043 mm: the casters' swing sets it. The deck's own outline sweeps 990.
+  built to its reserved room, the band would sweep 1068 mm; its farthest
+  point is 16.9 deg round each corner, so wrapping it to the side does
+  not change that.
+
+WHAT IT WOULD TAKE TO MOUNT THE PLATE AT ADR-0003's FRONT STATION
+  a fore-aft plate at (265, 205) wants deck out to X +332.5 and Y 257.5.
+  that is 32 mm longer and 15 mm wider than deck 1 - and 515 mm wide breaks the 500 mm gap on the base alone.
+    corner radius 150 -> plate clearance   -91.1 mm
+    corner radius 120 -> plate clearance   -78.8 mm
+    corner radius  90 -> plate clearance   -66.6 mm
+    corner radius  60 -> plate clearance   -54.5 mm
+  no radius rescues it: the plate corner is past the flat edges too.
+  turning is no objection: grown, the deck sweeps 1163 mm against
+    the 1163 it sweeps ungrown, because the casters set the circle, not the
+    deck's corners. The objection is the 515 mm width.

@@ -1,0 +1,138 @@
+THE GEOMETRY, CHECKED AGAINST THE SOLID MODEL
+--------------------------------------------------------------------------
+  the foot flange is 14 mm wide, 4 mm inboard of the outer face.
+  what sits over deck 1, worked out here against what the layout build
+  measured in the solid:
+
+  panel                  here      model    agree
+  BaseSkirt_FL         100.0%     100.0%      yes
+  BaseSkirt_L          100.0%     100.0%      yes
+  BaseSkirt_BL          50.1%      50.1%      yes
+  BaseSkirt_B          100.0%     100.0%      yes
+  BaseSkirt_BR          50.1%      50.1%      yes
+  BaseSkirt_R          100.0%     100.0%      yes
+  BaseSkirt_FR         100.0%     100.0%      yes
+  BaseSkirt_F          100.0%     100.0%      yes
+  -> 8 of 8. The walk here reproduces the solid.
+  !! that is NOT a check that the model is current. Tested 2026-09-19:
+     with SKIRT_T changed 3 -> 6 and build-layout NOT re-run, these
+     four read 58.2 / 97.6 / 56.0 / 100.0 and still agreed, because
+     the footing barely moves with wall thickness. What does say so is
+     check-build-scripts.py, which compares the model's recorded
+     inputs against today's.
+
+THE UNSUPPORTED RUNS
+--------------------------------------------------------------------------
+  A SEAM IS NOT A SUPPORT. It is where two panels meet, so a gap in the
+  deck does not stop at one - the run is measured along the outline and
+  the panels are recorded afterwards.
+
+        run   from .. to               panels     sensors in it
+       169 mm  X -262,-223 .. -98,-239  BR         none
+       169 mm  X -98,239 .. -262,223    BL         none
+
+  every seam lands on deck.
+
+EACH PANEL'S FOOTING AND ITS BOLTS
+--------------------------------------------------------------------------
+  each panel's length on the wall's centre line, how much of it
+  ADR-0020's 100 mm hand covers, how much of its foot has deck 1
+  under it, the longest stretch of that foot over a well, and the
+  bolts the build drew through its foot and through its seat:
+
+  panel            length   hand   on deck  over a well   foot    lid
+  BaseSkirt_FL     232 mm    43%    100.0%         0 mm      3      4
+  BaseSkirt_L      240 mm    42%    100.0%         0 mm      4      5
+  BaseSkirt_BL     355 mm    28%     50.1%       169 mm      2      5
+  BaseSkirt_B      120 mm    83%    100.0%         0 mm      2      3
+  BaseSkirt_BR     355 mm    28%     50.1%       169 mm      2      5
+  BaseSkirt_R      240 mm    42%    100.0%         0 mm      4      5
+  BaseSkirt_FR     232 mm    43%    100.0%         0 mm      3      4
+  BaseSkirt_F      200 mm    50%    100.0%         0 mm      2      2
+  -> 22 foot bolts and 33 lid bolts in all.
+  behind each well deck 1 is a strip 18.1 mm deep at the rear;
+  the foot's bolt line, 11 mm in from the outer face, stands
+  7.1 mm from the well's edge there, inside the 8 mm a foot bolt
+  keeps from every edge, so no foot bolt stands where a rear corner
+  turns behind its well.
+  the panels with a foot over a well stand on these foot bolts:
+    BaseSkirt_BL   2, at X -269 Y +97.0, X -269 Y +138.6
+    BaseSkirt_BR   2, at X -269 Y -97.0, X -269 Y -138.6
+  each on its rear leg, inboard of its well's inner edge at
+  Y +-145, where deck 1 runs on under the foot.
+  their 169 mm over each well has no deck under it. The rear
+  guard's band fills under it, its top 2.0 mm under the flange,
+  so in normal use the foot still stands on the keyed lid, not
+  on the guard (ADR-0032). v3.9's skirt FEA checks the run, with
+  that contact modelled or shown to stay open, and if it fails
+  the guard, the same printed part, grows a rail under the foot.
+
+WHAT THE RUN IS, AS A SECTION
+--------------------------------------------------------------------------
+  a horizontal push is perpendicular to the wall, so the wall's 114 mm
+  of height buys almost nothing - only its own 4 mm cubed.
+
+                                          I mm4      Z mm3
+  bare wall, 4 x 114                        608        304
+  wall + the 14 mm foot flange             4409        289
+  -> the flange makes it 7x stiffer and 1.0x stronger.
+  !! the flange was drawn as a BOLT LAND. On this model it stiffens
+     the unsupported run, and its strength is the wall's own.
+
+WHAT LOAD THE RUN TAKES, AT A 169 mm SPAN
+--------------------------------------------------------------------------
+  a load pushed against the middle of the worst run. Ends fixed and
+  ends pinned bracket the real case: the run joins more wall at both
+  ends, and that wall is bolted down, so the truth is nearer fixed.
+
+                         creep 15 MPa yield 45 MPa     at SHOVE
+  ends fixed, M = PL/8         205 N        615 N        38 MPa
+  ends pinned, M = PL/4        103 N        308 N        75 MPa
+
+  params.SHOVE_N is 515 N - what a 75 kg adult in mu 0.7 shoes can put
+  into the robot before sliding, from restrained-push.py. It is a bound
+  on the PUSHER, and ADR-0020 made it a skirt panel's load, on a
+  100 mm hand, held without yield. The numbers above are a strip
+  model's; build/fea-skirt-v2.py holds the skirt to that load.
+
+  at a 100 N hand: ends fixed deflect 0.3 mm at midspan
+  at a 100 N hand: ends pinned deflect 1.1 mm at midspan
+  ! a sensor that moves changes where it looks. How much of that is
+    translation and how much is tilt needs a plate model, not this.
+
+THE THREE OPTIONS, WITH NUMBERS
+--------------------------------------------------------------------------
+  A. DECK 1 GROWS A STRIP OUTBOARD OF THE TYRE
+     the tyre's outer face is Y 212 and the outline is 250, so a
+     strip keeping 4 mm off a spinning tyre is 34 mm wide.
+     in 6 mm 6061 that is EI 1.36e+09 N.mm2 against the panel's 8.82e+06 -
+     154x, so the strip would carry essentially all of it.
+     against it: it changes the outline of a part ADR-0004 settled,
+     and 4 mm is what stands between it and a moving tyre.
+
+  B. ACCEPT THE CANTILEVER
+     the numbers above are what that buys. Nothing is added and
+     nothing is redecided.
+
+  C. FIX THE RUN SOMEWHERE OTHER THAN THE FOOT
+     nothing reaches it. Deck2 is 200 x 200 at the centre, 150 mm
+     short of the side wall, and the dropout plates are at the axle.
+     Not drawn, and it would be new structure either way.
+
+  D. THE LID, WHICH ADR-0020 CHOSE.
+     A lid fixed to the panel's TOP edge turns the run on its
+     side: the wall would span 114 mm vertically instead of 169 mm
+     horizontally, and span enters deflection cubed - 0.31x.
+     !! that is an ORDER OF MAGNITUDE claim from a strip model. The
+        owner chose it: the lid ties every panel's top edge, and the
+        skirt FEA models the run hanging from it.
+
+WHAT THIS IS NOT
+--------------------------------------------------------------------------
+  - not a plate model. The panel is a curved shell with a FREE top
+    edge and this treats a strip of it as a prismatic beam.
+  - no fastener sizing. It counts the foot and lid bolts the build
+    drew; skirt-fixing.py sizes them.
+  - no test, and no FEA.
+  - PETG at 45 MPa is ASSUMED, the low end of 45-53, and printed
+    parts are weaker across the layers than in them.

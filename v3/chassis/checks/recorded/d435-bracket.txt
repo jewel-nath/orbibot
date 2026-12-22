@@ -1,0 +1,71 @@
+
+THE D435'S BRACKET - computed, not tested
+========================================================================
+  the camera stands on a 6061 tongue by its tripod thread, 1/4-20;
+  the tongue pitches between the bracket's cheeks on two M4,
+  6 mm under the camera's bottom, which lock it when tightened.
+  The bracket's base is bolted by two countersunk M4 through
+  6061 sleeves in the top segment into the top plug's spigot, at
+  Z 1030.5 and 1052.5, between the plug's cross bolts.
+
+1. WHAT EACH SETTING SEES
+------------------------------------------------------------------------
+  the depth view is 58 deg tall, Intel's nominal, half above
+  and half below the camera's axis. Level, the camera's centre is
+  at Z 1050 and its front face at X 55.0; the base's front edge is
+  X 300.
+
+  pitch   floor seen from          the view's top reaches the robot
+  down    past the base's front    1 m / 2 m ahead        in view
+     0        1649 mm               Z 1604 / 2159      no
+     5        1311 mm               Z 1493 / 1939      no
+    10        1050 mm               Z 1391 / 1735      no
+    15         841 mm               Z 1294 / 1543      no
+    20         666 mm               Z 1201 / 1359      no
+    25         517 mm               Z 1110 / 1180      no
+    30         385 mm               Z 1020 / 1003      no
+    35         267 mm               Z  930 /  825      no
+    40         159 mm               Z  839 /  644      no
+    45          58 mm               Z  744 /  457      yes, past the range
+    50         -38 mm               Z  645 /  261      yes, past the range
+    55        -130 mm               Z  538 /   51      yes, past the range
+    60        -221 mm               Z  423 / -178      yes, past the range
+
+  -> the robot's own front enters the view's lower edge at 43.6
+     deg down, the bumper band's room first. The range stops at 40, so no
+     setting in it looks at the robot: true.
+  -> at 40 the floor is in view from 159 mm past the base's
+     front; level, from 1649. The head's top is Z 1305, and the
+     view reaches it 1 m ahead from 0 to 10 deg down.
+
+2. THE LOCK
+------------------------------------------------------------------------
+  each pivot screw is tapped 6.1 mm into the tongue's 6061 and
+  clamps the cheek to it at 3565 N; the tongue slips at its washer
+  and at the cheek, at mu 0.20, ASSUMED:
+
+    the two screws hold          10.41 N.m
+    the camera's own weight      0.012 N.m at most, 854x
+    a push on its front face       534 N, 19.5 mm ahead of the pivot
+
+  the angle is set by hand and held while the screws are
+  tightened; nothing indexes it, so it is recalibrated after.
+
+3. THE BASE
+------------------------------------------------------------------------
+  each countersunk bolt has 4.8 mm of thread in the spigot, no
+  deeper than the plug's cross bolts, and clamps at 3565 N. A push
+  down on the camera's front would pry the base off about its
+  lower edge only at 4671 N, 9x the push that slips the pivot.
+
+WHAT THIS DOES NOT SETTLE
+------------------------------------------------------------------------
+  - the depth field and the camera's 72 g are Intel's published
+    figures, not filed; the tripod thread's 5.5 mm depth is
+    ASSUMED. Measure both on the owned camera.
+  - reliable detection also depends on the stream, the target and
+    the light; this is geometry only, and it sets no speed.
+  - which setting to run is commissioning's choice, and each one
+    moves the camera's calibration.
+  - the friction is ASSUMED and nothing here is tested.
+========================================================================

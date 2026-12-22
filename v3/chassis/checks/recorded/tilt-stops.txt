@@ -1,0 +1,298 @@
+
+========================================================================
+  WHAT STOPS THE HEAD, AND WHAT ARRIVES THERE
+========================================================================
+  ADR-0008 made the drive back-drivable so a shove turns the head
+  instead of loading a gearbox. That moved the load rather than
+  removing it, and nothing has sized what it moved it to.
+
+------------------------------------------------------------------------
+  1. THE ENERGY IS BOUNDED, AND THE BOUND IS THE HAND'S OWN WORK
+------------------------------------------------------------------------
+  515 N at the head's edge, 105 mm from the axis, is 54.1 N.m.
+  A hand can push it through the tilt range and no further:
+
+  tilt range                     -20 to +10 deg
+  the arc its edge travels                55 mm
+  work if the push is held               28.3 J
+
+  that is a TRUE ceiling. A fall or a collision can carry any
+  energy the geometry allows; this one cannot exceed what one
+  person's hand does over one short arc.
+
+------------------------------------------------------------------------
+  2. AND THE TWO ASSUMPTIONS BEHIND IT DO NOT FIT TOGETHER
+------------------------------------------------------------------------
+  params.SHOVE_N's own comment says it is a person pushing a
+  robot whose base is HELD DOWN, so it cannot tip at all. Hold
+  that against a head free to turn, on 0.00528 kg.m2 of inertia:
+
+  angular acceleration             10234 rad/s2
+  speed at the end of travel        103.5 rad/s
+    at the head's edge                 10.9 m/s
+  time to get there                       10 ms
+
+  !! NO HAND FOLLOWS A SURFACE AT 10.9 m/s WHILE PUSHING
+     515 N. The ceiling is real and unreachable at the same
+     time: a restrained-push force cannot be maintained on
+     something that is no longer restrained. The true figure
+     is lower and NOBODY HAS SET HOW MUCH LOWER - which is
+     SHOVE_N's own question one level on.
+     Everything below uses the unreachable ceiling, because
+     designing to a number nobody has set is worse.
+
+------------------------------------------------------------------------
+  3. A HARD STOP, AND WHERE TO PUT IT
+------------------------------------------------------------------------
+  the only free choice in a hard stop is its RADIUS: the moment
+  is fixed, so the force is the moment over the arm.
+
+  stop at                 force 
+           30 mm        1802 N 
+           50 mm        1082 N 
+           70 mm         772 N 
+           90 mm         601 N 
+          105 mm         515 N <- the head's own edge
+
+  far out is cheaper, and the fork's arms run beside the head all
+  the way to the axis, so a stop at 90 mm is available without a
+  new part - but read section 7 before putting it there. And the
+  54.1 N.m passes down the load path either way: the radius
+  changes the local force, not the moment.
+
+------------------------------------------------------------------------
+  4. AND A STOP THAT DECELERATES RAISES THAT MOMENT
+------------------------------------------------------------------------
+  a stop that merely HOLDS takes 54.1 N.m at the stop; section 7
+  is what that does to everything below it. One that swallows the
+  energy in less travel has to resist more. Section 2 says the
+  push has ended by the time the head arrives, so the fork passes
+  the stop's moment down as a pure couple:
+
+  resisting          x   flange bolt   cross bolt       verdict
+       54.1 N.m   1.00x         338 N        614 N            ok
+      108.2 N.m   2.00x         676 N       1229 N            ok
+      216.3 N.m   4.00x        1352 N       2458 N   cross bolts
+      270.4 N.m   5.00x        1690 N       3072 N   cross bolts
+      540.8 N.m  10.00x        3380 N       6145 N   cross bolts
+
+  an M4 at a full preload is 3565 N; an M4 bearing in the 2.0 mm
+  column wall is 2208 N. yoke-fork.py's drawn joint puts 8 M4
+  through that wall into the spigot, at two levels 44 mm apart,
+  2 of them bearing at each level for either load direction.
+
+  !! THE CROSS BOLTS RUN OUT FIRST, at 194.3 N.m - 3.59x the shove.
+     Not the stop, not the flange, not the arms: M4s bearing
+     in the 2.0 mm wall of the column tube.
+     THE STOP CANNOT BE MADE STIFFER THAN THE THING BEHIND IT.
+
+------------------------------------------------------------------------
+  5. SO HOW MUCH GIVE DOES IT NEED?
+------------------------------------------------------------------------
+  the stop has to absorb 28.3 J at no more than 194.3 N.m:
+
+  resisting            give        at r=90 of the range
+       54.1 N.m      30.0 deg          47 mm        100 %
+      108.2 N.m      15.0 deg          24 mm         50 %
+      194.3 N.m       8.3 deg          13 mm         28 %
+      270.4 N.m       6.0 deg           9 mm         20 %
+      540.8 N.m       3.0 deg           5 mm         10 %
+
+  !! AT THE JOINT'S CAP THE STOP WANTS 8.3 DEG, WHICH IS
+     28 % OF THE WHOLE TILT RANGE - 13 mm of squash at
+     r=90. A rubber bumper does not do that; a spring or a
+     long crush feature does, and both cost the range they
+     use. The head would spend 28 % of its travel on a
+     part that exists only for the case that never happens.
+
+  !! THAT IS IF THE PUSH HAS ENDED. Held through the give as
+     well, it also goes through the pivot - 66.2 N.m at the
+     column top and 515 N of shear - so the cross bolts cap the
+     stop at 116.8 N.m, and the stop has to out-resist the push
+     itself: 25.9 deg of give, 86 % of the range. The
+     unreachable ceiling, taken one step further, cannot be
+     designed to at all.
+
+------------------------------------------------------------------------
+  6. THREE WAYS PAST IT, AND THIS PICKS NONE
+------------------------------------------------------------------------
+  a. MAKE THE JOINT CARRY MORE. The cross bolts are the cap, and
+     they are metal on metal - the cheapest thing here to improve.
+     The spigot's own contact on the tube wall is not credited, so
+     every cap here is a floor:
+
+     depth  level     caps at       binding   shove       give
+     60 mm      2   194.3 N.m   cross bolts   3.59x    8.3 deg  <- drawn
+    100 mm      2   370.9 N.m   cross bolts   6.86x    4.4 deg
+     60 mm      4   388.6 N.m   cross bolts   7.19x    4.2 deg
+    100 mm      4   570.3 N.m        flange  10.55x    2.8 deg
+  'level' is how many bolts bear at each of the two levels.
+
+  b. TAKE LESS TRAVEL. The energy IS the sweep, so a narrower
+     range is a smaller stop - and the range is a human-factors
+     choice nobody has held to a requirement:
+
+  range                 sweep       energy         give
+      -25..  +15      40 deg      37.8 J      11.1 deg
+      -20..  +10      30 deg      28.3 J       8.3 deg  <- chosen
+      -15..  +10      25 deg      23.6 J       7.0 deg
+      -15..   +5      20 deg      18.9 J       5.6 deg
+     -> TAKEN, ADR-0010: the range is -20..+10. params.py
+        puts a seated face at -17 and a standing one at +9, and
+        both are inside it. It cost a part NOTHING and cost reach
+        nobody was using.
+
+  c. SET A SMALLER DESIGN SHOVE FOR THIS CASE. Section 2 shows
+     the ceiling cannot be reached. A figure for what a hand can
+     do to something that moves away would shrink every number
+     here - and it is a decision, not a computation.
+
+------------------------------------------------------------------------
+  7. AND A STOP THAT ONLY HOLDS IS A CASE NOTHING WAS SIZED FOR
+------------------------------------------------------------------------
+  the head resting on its stop at a range limit, with the design
+  push at its edge. Nothing moves, so SHOVE_N applies as it
+  stands - the head IS restrained - and every section below the
+  head takes the push's whole lever. yoke-fork.py sized a head
+  that TURNS, where the push goes through the pivot and the
+  head's own inertia takes the rest:
+
+                                turning         held      held margin
+  column top, Z 1071.5         66.2 N.m    120.3 N.m
+    worst cross bolt              881 N       1495 N     1.48x on 2208
+    worst plug bolt               394 N        732 N     4.87x on 3565
+
+  the arms depend on where the stop's force lands. Per arm, at
+  the plate top, Z 1089.5, with the head held:
+
+  stop                       per arm        arm     root, Kt 1.356
+  bears on the arms         55.5 N.m      2.16x              1.59x
+  bears on the plate        28.5 N.m      4.22x              3.11x
+
+  !! A STOP ON THE ARMS TAKES THE PRINTED ROOT TO 1.59x, against
+     the 3x the arms were sized to, so section 3's free 90 mm
+     position is the wrong one. Bearing on the plate, the arms
+     keep exactly what yoke-fork.py sized - and the plate takes
+     the stop's force instead, which nothing here checks.
+  !! AND THE CROSS BOLTS FALL TO 1.48x WHEREVER THE STOP IS.
+     They were 2.51x on the turning head. It is the push's lever
+     to the column top, and the joint is below everything.
+
+------------------------------------------------------------------------
+  8. WHERE ON THE PLATE A STOP CAN CATCH THE HEAD
+------------------------------------------------------------------------
+  ADR-0010 puts the stops on the plate. The head is only 55 mm
+  deep, so a block under its BOTTOM gets at most a 27.5 mm lever:
+  1966 N held, 7066 N at the joint's cap - on a 2.5 mm shell. An
+  upright post beside it does better. At a limit the face LEANS,
+  so the head's rounded bottom edge, 10 mm radius, reaches out
+  furthest and meets the post first, pushing it level; the lever
+  is how far below the axis that happens. Plate top Z 1089.5:
+
+  limit    face         X    lever     post     held   at cap      over
+   -20 deg   rear  -58.9 mm  83.3 mm  27.2 mm    649 N   2333 N     grown
+   +10 deg  front   43.7 mm  90.5 mm  20.0 mm    597 N   2147 N    flange
+
+  'over' is where the CONTACT lands: the 100 mm 6061 plug flange,
+  the plate's 110 mm square core, the part grown past it for the
+  stops in section 9, or 'OFF' past the plate.
+
+  -> AT +10 deg THE FRONT meets a post at X +43.7, 20 mm up.
+  !! AT -20 deg THE REAR reaches X -58.9 - past the square's -55.0
+     edge before the post has any thickness at all.
+  a post shaped to catch the face higher up does not help: its
+  root still has to stand beyond this point, and the lever falls.
+
+------------------------------------------------------------------------
+  9. WHAT THE PLATE HAS TO GROW BY
+------------------------------------------------------------------------
+  the post's peak force is the stop's own choice: at least the
+  held push, 649 N, and at most what the joint's cap lets it
+  resist, 2333 N - section 5's 8.3 deg of give - taken here on the
+  shorter of the two levers. Screening thickness: plain root
+  bending, 3x on PETG's 45 MPa, printed with the plate.
+
+  peak      wide  rear t    reach front t    reach    PETG    6061
+    649 N  50 mm 11.9 mm  70.8 mm 10.2 mm  53.9 mm    87 g    40 g
+    649 N  80 mm  9.4 mm  68.3 mm  8.1 mm  51.8 mm    87 g    33 g
+    649 N 120 mm  7.7 mm  66.6 mm  6.6 mm  50.3 mm    91 g    27 g
+   2333 N  50 mm 22.5 mm  81.5 mm 19.3 mm  63.0 mm   180 g    72 g
+   2333 N  80 mm 17.8 mm  76.8 mm 15.3 mm  59.0 mm   167 g    58 g
+   2333 N 120 mm 14.5 mm  73.5 mm 12.5 mm  56.2 mm   165 g    48 g
+
+  'reach' is how far from the axis the plate must run; the square
+  runs 55.0 and the flange 50.0. PETG is the plate's full-width
+  strips past the square plus both posts; 6061 is the flange grown
+  to reach under both posts, which only matters if they are to
+  stand on metal.
+
+  -> THE REAR ALWAYS GROWS, by 12 to 26 mm with the peak and
+     the width. The front fits inside the square for a held-push
+     post; sized to the joint's cap it outgrows it too.
+  -> THE PRICE: 87 to 252 g, high up; a tab under each post
+     instead of a full-width strip is less.
+
+  CHOSEN, decisions.py: posts 80 mm wide, built for the joint cap.
+  They need 76.8 mm behind the axis and 59.0 ahead; the plate runs
+  to 78.0 and 60.0 (params), and the CAD builds it. The flange is
+  unchanged, so the posts stand on PETG past its 50.0 edge.
+
+------------------------------------------------------------------------
+  10. THE PLATE UNDER THE CHOSEN POSTS
+------------------------------------------------------------------------
+  Peak 2333 N on each post; width 80, plate 12 mm.
+  sigma = F/(w*t) + 6*F*(h+t/2)/(w*t^2); no spreading.
+  Horizontal force: overhang does NOT add F*X to the moment.
+  In-plane PETG 45 MPa; target 3x. Layers remain unvalidated.
+  rear: root 63.49 N.m, centroid 77.49 N.m
+    plate 42.79 MPa, 1.05x: FAIL
+    local M4 couple 484 N/bolt; direct shear 583 N/bolt
+    full-footprint flange reach 76.75 mm: +26.75 mm, +43.3 g
+  front: root 46.62 N.m, centroid 60.62 N.m
+    plate 34.00 MPa, 1.32x: FAIL
+    local M4 couple 379 N/bolt; direct shear 583 N/bolt
+    full-footprint flange reach 59.00 mm: +9.00 mm, +14.6 g
+  Full-footprint 6061 growth totals 57.9 g; geometry unchanged.
+  These are support-envelope proposals, NOT a demonstrated 3x fix.
+  An underside flange bears compression, not post-root uplift.
+  Existing M4 rows must take uplift through PETG; prying, washer
+  pull-through and layer tension are not resolved by edge growth.
+  No finite flange growth alone establishes 3x with this model.
+  Bonded/clamped support or a metal stop load path needs design.
+  The local bolt figures exclude the opposing pivot reaction;
+  section 4 gives the whole assembly's pure-couple bolt load.
+  -> THE PLATE ALONE carries 818 N per post at 3x: a stop
+     resisting 68.1 N.m, which needs 23.8 deg of give - 79 %
+     of the range. A PETG plate cannot carry a stop built for
+     the joint's cap; that needs a metal load path.
+
+------------------------------------------------------------------------
+  WHAT THIS DOES NOT DO
+------------------------------------------------------------------------
+  - it DESIGNS NO STOP. No feature, no material and no travel is
+    chosen, and the stop's own structure is not sized. Section 7
+    says where it should not go.
+  - the cross bolts are credited in BEARING ONLY. The spigot's
+    contact on the tube wall carries load too and is not counted,
+    so every joint cap here is a floor.
+  - the plate is screened in sections 8 and 9 for where a stop can
+    land and how far it must grow, not sized: the post's root
+    fillet, layer direction and joint to the plate are not designed.
+  - section 10 fails the unsupported plate; flange growth alone
+    does not establish a clamped load path or a 3x repair.
+  - the shell where a post meets it - a line contact on its 10 mm
+    edge radius, 2.5 mm thick - is not checked.
+  - the 28.3 J ceiling is unreachable and this study says so in
+    section 2, then uses it anyway. Designing to an unreachable
+    bound is conservative; designing to a number nobody set is
+    not conservative, it is arbitrary.
+  - the stop is taken as CONSTANT-FORCE over its give. A rubber
+    bumper is nothing of the kind - it stiffens as it crushes, so
+    a real one needs more travel than these figures for the same
+    peak, not less.
+  - the inertia is of the MODELLED head, and four of its five
+    parts carry assigned masses. It affects only how FAST the
+    head arrives, not how much energy it brings.
+  - nothing here covers the head being pulled, hung on, or
+    struck by something that is not a hand.
+========================================================================

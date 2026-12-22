@@ -1,0 +1,7 @@
+{
+  "design_rules": [],
+  "fab_constraints": {
+    "layer_count": 4
+  },
+  "naming_conventions": {}
+}

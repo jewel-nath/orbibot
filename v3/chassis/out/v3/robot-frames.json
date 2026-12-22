@@ -1,0 +1,917 @@
+{
+ "_source": "build-layout-v3.py",
+ "_built": "2026-10-13",
+ "_inputs": {
+  "params.py": "8c0b89e566fd",
+  "part_mass.py": "fefda98de6b5",
+  "decisions.py": "681545ec6c03",
+  "build/build-layout-v3.py": "d73f3045e510",
+  "build/v3/__init__.py": "aad9b60ab72a",
+  "build/v3/base_shell.py": "f0bd9d5bc182",
+  "build/v3/bumper.py": "b935014b8794",
+  "build/v3/casters.py": "96ffaa768902",
+  "build/v3/decks.py": "2bda97f0134e",
+  "build/v3/drive.py": "f69b63c216f4",
+  "build/v3/dxf.py": "54d9ac22f526",
+  "build/v3/fixings.py": "4a35a94fcefb",
+  "build/v3/flat.py": "726ba88f84c4",
+  "build/v3/head.py": "9949d8141331",
+  "build/v3/hold_downs.py": "8969d8033f98",
+  "build/v3/mast.py": "fa7023dae530",
+  "build/v3/mast_foot.py": "25a41a74eb91",
+  "build/v3/palette.py": "94d0e38beeb9",
+  "build/v3/payload.py": "590f982c370e",
+  "build/v3/rear_guard.py": "eb487bc8728c",
+  "build/v3/sensors.py": "8e4b85ebfdc9",
+  "build/v3/shapes.py": "8dd5b2524264",
+  "build/v3/tilt_fork.py": "3177531cddfe",
+  "build/v3/tool_paths.py": "5a427012e610"
+ },
+ "_note": "Computed from the model, not measured. Every frame is in base_footprint with the slot at its middle setting; rpy is roll, pitch and yaw about the fixed axes, REP 103's, so pitch is nose down positive. A sensor's x is the way it looks: the ToF's out of its face, a cliff sensor's down its axis. A range is what its mount lets that rpy take: a cliff block reprinted, the D435 pitched at commissioning, a caster swivelling. d435_bottom_screw, the camera's mount, is drawn level and swings with that pitch about d435, its pivot. status: owned is in hand; selected is chosen and not yet bought; placeholder is drawn but not chosen, or chosen and drawn at an assumed station; reserved is room kept for a part; not placed is a part with no place yet. The LiDAR's yaw is not filed, so its x is the model's. head_tilt's range is params.HEAD_TILT as the build turns the head about +Y; which end looks up is the tilt drive's to fix. slot_settings: the chassis turned about the front casters' contact patches with the casters trailing, params.FRONT_SUPPORT_X, until the drive axle, set that far up its slot, stands its wheel's radius over the floor; base_link's height and the chassis's pitch there. The casters trailing / sideways / leading, the top and bottom settings pitch it 0.81 / 0.72 / 0.66 deg. footprint: at_rest is the plan of every part and of the bumper band's reserved rooms, the band at rest with its tails' travel and its guides, the casters' swing inside it, at a 0.05 mm chord outside every arc; nav is params.nav_footprint(), a coarse polygon 1.0 mm outside it, for a navigation stack; turning_radius is how far each reaches from the drive axle's middle.",
+ "units": {
+  "length": "m",
+  "angle": "rad"
+ },
+ "axes": "x forward, y left, z up (ROS REP 103)",
+ "origin": "base_footprint: the floor under the middle of the drive axle, the dropout slot at its middle setting",
+ "slot_settings": {
+  "top": {
+   "base_link_z": 0.0815,
+   "pitch": -0.014059
+  },
+  "middle": {
+   "base_link_z": 0.0865,
+   "pitch": 0.0
+  },
+  "bottom": {
+   "base_link_z": 0.0915,
+   "pitch": 0.014108
+  }
+ },
+ "frames": {
+  "base_link": {
+   "parent": "base_footprint",
+   "xyz": [
+    0.0,
+    0.0,
+    0.0865
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "status": "selected",
+   "range": null,
+   "from": "Tyre_L and Tyre_R: the middle of their axle"
+  },
+  "lidar": {
+   "parent": "base_footprint",
+   "xyz": [
+    0.425,
+    0.0,
+    0.296
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "status": "owned",
+   "range": null,
+   "from": "Lidar_A1M8: its head's axis on the scan plane, params.LIDAR_BEAM over its feet"
+  },
+  "d435": {
+   "parent": "base_footprint",
+   "xyz": [
+    0.2155,
+    0.0,
+    1.0315
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "status": "owned",
+   "range": {
+    "pitch": [
+     0.0,
+     0.698132
+    ]
+   },
+   "from": "D435Bracket: its pivot's bore; drawn level"
+  },
+  "d435_bottom_screw": {
+   "parent": "base_footprint",
+   "xyz": [
+    0.2225,
+    0.0,
+    1.0375
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "status": "owned",
+   "range": {
+    "pitch": [
+     0.0,
+     0.698132
+    ]
+   },
+   "from": "DepthCam_D435: its tripod thread's axis on its bottom face, drawn level; it swings with the pitch about d435, its pivot"
+  },
+  "tof_front": {
+   "parent": "base_footprint",
+   "xyz": [
+    0.4735,
+    0.0,
+    0.19
+   ],
+   "rpy": [
+    0.0,
+    0.10472,
+    0.0
+   ],
+   "status": "selected",
+   "range": null,
+   "from": "ToF_F: its outward face"
+  },
+  "tof_rear": {
+   "parent": "base_footprint",
+   "xyz": [
+    -0.0935,
+    0.0,
+    0.19
+   ],
+   "rpy": [
+    0.0,
+    0.10472,
+    3.141593
+   ],
+   "status": "selected",
+   "range": null,
+   "from": "ToF_B: its outward face"
+  },
+  "cliff_front_l": {
+   "parent": "base_footprint",
+   "xyz": [
+    0.472588,
+    0.089,
+    0.114341
+   ],
+   "rpy": [
+    0.0,
+    1.308997,
+    0.0
+   ],
+   "status": "placeholder",
+   "range": {
+    "pitch": [
+     1.22173,
+     1.308997
+    ]
+   },
+   "from": "Cliff_L: its face, turned params.CLIFF_AIM_SET forward"
+  },
+  "cliff_front_r": {
+   "parent": "base_footprint",
+   "xyz": [
+    0.472588,
+    -0.089,
+    0.114341
+   ],
+   "rpy": [
+    0.0,
+    1.308997,
+    0.0
+   ],
+   "status": "placeholder",
+   "range": {
+    "pitch": [
+     1.22173,
+     1.308997
+    ]
+   },
+   "from": "Cliff_R: its face, turned params.CLIFF_AIM_SET forward"
+  },
+  "cliff_rear_l": {
+   "parent": "base_footprint",
+   "xyz": [
+    -0.088588,
+    0.06,
+    0.117341
+   ],
+   "rpy": [
+    0.0,
+    1.308997,
+    3.141593
+   ],
+   "status": "reserved",
+   "range": {
+    "pitch": [
+     1.22173,
+     1.308997
+    ]
+   },
+   "from": "Res_CliffRear_L: the front pair's body hung in it, its face turned params.CLIFF_AIM_SET backward"
+  },
+  "cliff_rear_r": {
+   "parent": "base_footprint",
+   "xyz": [
+    -0.088588,
+    -0.06,
+    0.117341
+   ],
+   "rpy": [
+    0.0,
+    1.308997,
+    3.141593
+   ],
+   "status": "reserved",
+   "range": {
+    "pitch": [
+     1.22173,
+     1.308997
+    ]
+   },
+   "from": "Res_CliffRear_R: the front pair's body hung in it, its face turned params.CLIFF_AIM_SET backward"
+  },
+  "caster_l": {
+   "parent": "base_footprint",
+   "xyz": [
+    0.395,
+    0.17,
+    0.128
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "status": "placeholder",
+   "range": {
+    "yaw": [
+     -3.141593,
+     3.141593
+    ]
+   },
+   "from": "CasterSwivel_FL: its stem's bore, at its mounting face; the stem version and its station are ASSUMED"
+  },
+  "caster_r": {
+   "parent": "base_footprint",
+   "xyz": [
+    0.395,
+    -0.17,
+    0.128
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "status": "placeholder",
+   "range": {
+    "yaw": [
+     -3.141593,
+     3.141593
+    ]
+   },
+   "from": "CasterSwivel_FR: its stem's bore, at its mounting face; the stem version and its station are ASSUMED"
+  },
+  "wheel_l": {
+   "parent": "base_footprint",
+   "xyz": [
+    0.0,
+    0.19,
+    0.0865
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "status": "selected",
+   "range": null,
+   "from": "Tyre_L: its axle"
+  },
+  "wheel_r": {
+   "parent": "base_footprint",
+   "xyz": [
+    0.0,
+    -0.19,
+    0.0865
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "status": "selected",
+   "range": null,
+   "from": "Tyre_R: its axle"
+  },
+  "head_tilt": {
+   "parent": "base_footprint",
+   "xyz": [
+    0.18,
+    0.0,
+    1.2
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "status": "placeholder",
+   "range": {
+    "pitch": [
+     -0.349066,
+     0.174533
+    ]
+   },
+   "from": "TiltFork: its bearing's bore; the range params.HEAD_TILT as the build turns the head"
+  },
+  "imu": {
+   "parent": "base_footprint",
+   "xyz": [
+    0.348,
+    -0.1115,
+    0.2221
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "status": "not placed",
+   "range": null,
+   "from": "ControlShelf: the reserved box params.SHELF_Z1 lists it in"
+  }
+ },
+ "footprint": {
+  "at_rest": [
+   [
+    0.51905,
+    -0.1
+   ],
+   [
+    0.51905,
+    0.1
+   ],
+   [
+    0.51886,
+    0.108482
+   ],
+   [
+    0.518289,
+    0.116946
+   ],
+   [
+    0.517339,
+    0.125377
+   ],
+   [
+    0.516012,
+    0.133756
+   ],
+   [
+    0.51431,
+    0.142068
+   ],
+   [
+    0.512237,
+    0.150294
+   ],
+   [
+    0.509797,
+    0.15842
+   ],
+   [
+    0.506995,
+    0.166427
+   ],
+   [
+    0.503837,
+    0.174301
+   ],
+   [
+    0.500328,
+    0.182026
+   ],
+   [
+    0.496477,
+    0.189585
+   ],
+   [
+    0.49229,
+    0.196964
+   ],
+   [
+    0.487776,
+    0.204147
+   ],
+   [
+    0.482945,
+    0.211121
+   ],
+   [
+    0.477805,
+    0.217871
+   ],
+   [
+    0.472368,
+    0.224383
+   ],
+   [
+    0.466644,
+    0.230645
+   ],
+   [
+    0.460645,
+    0.236644
+   ],
+   [
+    0.454383,
+    0.242368
+   ],
+   [
+    0.447871,
+    0.247805
+   ],
+   [
+    0.441121,
+    0.252945
+   ],
+   [
+    0.434147,
+    0.257776
+   ],
+   [
+    0.426964,
+    0.26229
+   ],
+   [
+    0.419585,
+    0.266477
+   ],
+   [
+    0.412026,
+    0.270328
+   ],
+   [
+    0.404301,
+    0.273837
+   ],
+   [
+    0.396427,
+    0.276995
+   ],
+   [
+    0.38842,
+    0.279797
+   ],
+   [
+    0.380294,
+    0.282237
+   ],
+   [
+    0.372068,
+    0.28431
+   ],
+   [
+    0.363756,
+    0.286012
+   ],
+   [
+    0.355377,
+    0.287339
+   ],
+   [
+    0.346946,
+    0.288289
+   ],
+   [
+    0.338482,
+    0.28886
+   ],
+   [
+    0.33,
+    0.28905
+   ],
+   [
+    0.24495,
+    0.28905
+   ],
+   [
+    0.24495,
+    0.28495
+   ],
+   [
+    0.27495,
+    0.28495
+   ],
+   [
+    0.27495,
+    0.25005
+   ],
+   [
+    -0.05,
+    0.25005
+   ],
+   [
+    -0.054362,
+    0.24986
+   ],
+   [
+    -0.058691,
+    0.24929
+   ],
+   [
+    -0.062954,
+    0.248345
+   ],
+   [
+    -0.067118,
+    0.247032
+   ],
+   [
+    -0.071152,
+    0.245361
+   ],
+   [
+    -0.075025,
+    0.243345
+   ],
+   [
+    -0.078708,
+    0.240999
+   ],
+   [
+    -0.082172,
+    0.238341
+   ],
+   [
+    -0.085391,
+    0.235391
+   ],
+   [
+    -0.088341,
+    0.232172
+   ],
+   [
+    -0.090999,
+    0.228708
+   ],
+   [
+    -0.093345,
+    0.225025
+   ],
+   [
+    -0.095361,
+    0.221152
+   ],
+   [
+    -0.097032,
+    0.217118
+   ],
+   [
+    -0.098345,
+    0.212954
+   ],
+   [
+    -0.09929,
+    0.208691
+   ],
+   [
+    -0.09986,
+    0.204362
+   ],
+   [
+    -0.10005,
+    0.2
+   ],
+   [
+    -0.10005,
+    -0.2
+   ],
+   [
+    -0.09986,
+    -0.204362
+   ],
+   [
+    -0.09929,
+    -0.208691
+   ],
+   [
+    -0.098345,
+    -0.212954
+   ],
+   [
+    -0.097032,
+    -0.217118
+   ],
+   [
+    -0.095361,
+    -0.221152
+   ],
+   [
+    -0.093345,
+    -0.225025
+   ],
+   [
+    -0.090999,
+    -0.228708
+   ],
+   [
+    -0.088341,
+    -0.232172
+   ],
+   [
+    -0.085391,
+    -0.235391
+   ],
+   [
+    -0.082172,
+    -0.238341
+   ],
+   [
+    -0.078708,
+    -0.240999
+   ],
+   [
+    -0.075025,
+    -0.243345
+   ],
+   [
+    -0.071152,
+    -0.245361
+   ],
+   [
+    -0.067118,
+    -0.247032
+   ],
+   [
+    -0.062954,
+    -0.248345
+   ],
+   [
+    -0.058691,
+    -0.24929
+   ],
+   [
+    -0.054362,
+    -0.24986
+   ],
+   [
+    -0.05,
+    -0.25005
+   ],
+   [
+    0.27495,
+    -0.25005
+   ],
+   [
+    0.27495,
+    -0.28495
+   ],
+   [
+    0.24495,
+    -0.28495
+   ],
+   [
+    0.24495,
+    -0.28905
+   ],
+   [
+    0.33,
+    -0.28905
+   ],
+   [
+    0.338482,
+    -0.28886
+   ],
+   [
+    0.346946,
+    -0.288289
+   ],
+   [
+    0.355377,
+    -0.287339
+   ],
+   [
+    0.363756,
+    -0.286012
+   ],
+   [
+    0.372068,
+    -0.28431
+   ],
+   [
+    0.380294,
+    -0.282237
+   ],
+   [
+    0.38842,
+    -0.279797
+   ],
+   [
+    0.396427,
+    -0.276995
+   ],
+   [
+    0.404301,
+    -0.273837
+   ],
+   [
+    0.412026,
+    -0.270328
+   ],
+   [
+    0.419585,
+    -0.266477
+   ],
+   [
+    0.426964,
+    -0.26229
+   ],
+   [
+    0.434147,
+    -0.257776
+   ],
+   [
+    0.441121,
+    -0.252945
+   ],
+   [
+    0.447871,
+    -0.247805
+   ],
+   [
+    0.454383,
+    -0.242368
+   ],
+   [
+    0.460645,
+    -0.236644
+   ],
+   [
+    0.466644,
+    -0.230645
+   ],
+   [
+    0.472368,
+    -0.224383
+   ],
+   [
+    0.477805,
+    -0.217871
+   ],
+   [
+    0.482945,
+    -0.211121
+   ],
+   [
+    0.487776,
+    -0.204147
+   ],
+   [
+    0.49229,
+    -0.196964
+   ],
+   [
+    0.496477,
+    -0.189585
+   ],
+   [
+    0.500328,
+    -0.182026
+   ],
+   [
+    0.503837,
+    -0.174301
+   ],
+   [
+    0.506995,
+    -0.166427
+   ],
+   [
+    0.509797,
+    -0.15842
+   ],
+   [
+    0.512237,
+    -0.150294
+   ],
+   [
+    0.51431,
+    -0.142068
+   ],
+   [
+    0.516012,
+    -0.133756
+   ],
+   [
+    0.517339,
+    -0.125377
+   ],
+   [
+    0.518289,
+    -0.116946
+   ],
+   [
+    0.51886,
+    -0.108482
+   ]
+  ],
+  "nav": [
+   [
+    0.52,
+    -0.125014
+   ],
+   [
+    0.52,
+    0.125014
+   ],
+   [
+    0.507052,
+    0.173337
+   ],
+   [
+    0.482038,
+    0.216663
+   ],
+   [
+    0.446663,
+    0.252038
+   ],
+   [
+    0.403337,
+    0.277052
+   ],
+   [
+    0.355014,
+    0.29
+   ],
+   [
+    0.244,
+    0.29
+   ],
+   [
+    0.244,
+    0.251
+   ],
+   [
+    -0.071125,
+    0.251
+   ],
+   [
+    -0.101,
+    0.221125
+   ],
+   [
+    -0.101,
+    -0.221125
+   ],
+   [
+    -0.071125,
+    -0.251
+   ],
+   [
+    0.244,
+    -0.251
+   ],
+   [
+    0.244,
+    -0.29
+   ],
+   [
+    0.355014,
+    -0.29
+   ],
+   [
+    0.403337,
+    -0.277052
+   ],
+   [
+    0.446663,
+    -0.252038
+   ],
+   [
+    0.482038,
+    -0.216663
+   ],
+   [
+    0.507052,
+    -0.173337
+   ]
+  ],
+  "turning_radius": {
+   "deck": 0.494819,
+   "casters": 0.52144,
+   "band": 0.533819
+  }
+ }
+}

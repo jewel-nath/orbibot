@@ -1,0 +1,259 @@
+PART A - THE CASTERS, INTO BARE 6 mm SHEET
+========================================================================
+  the two casters sit at the deck's front corners with NOTHING under
+  them - no spine, no rib, just the sheet. So this is the case
+  ADR-0004 was really asking about.
+
+1. WHAT ONE CASTER ACTUALLY CARRIES
+------------------------------------------------------------------------
+  the robot weighs 281 N, on two drive tyres on the axle line and
+  2 casters ahead of it, so the split is statics: the casters carry
+  the CG's 143.3 mm lead over the axle against their contacts' reach,
+  which the trail moves with the way each caster last rolled:
+
+    caster contact                    both per caster   climb push on the mount
+                                                    N   N at 20 mm          N.m
+    behind its pivot, X +175           40%       56.7         75.6         9.83
+    ahead of it, X +255                33%       46.3         61.7         8.02
+
+  the climb push is 1.33x the caster's load, from rolling a 100 mm
+  wheel over a 20 mm step, and it acts at the floor - so the mount
+  sees it x the 130 mm mounting height.
+
+2. WHAT THE ONE STEM BOLT SEES
+------------------------------------------------------------------------
+  worst case above: 56.7 N down and 9.83 N.m of overturning, held
+  by one M12 through a 50 mm boss that tips about its edge.
+
+  tension in the bolt, from the moment      393.3 N
+  shear in the bolt, from the climb push       75.6 N
+  an M12 8.8 proofs at                    48894 N  the bolt is at 0.80% of it
+
+  the shove held down at the drive wheels, swept over headings from
+  ahead, the weight's share included, each caster's contact at X +175:
+
+    heading      rigid base, shared   near caster alone, bound
+       0 deg      927 N  0.79x rated        927 N  0.79x rated
+      15 deg      897 N  0.76x rated       1368 N  1.16x rated
+      30 deg      811 N  0.69x rated       1621 N  1.38x rated
+      45 deg      672 N  0.57x rated       1344 N  1.14x rated
+      60 deg      492 N  0.42x rated        984 N  0.84x rated
+      75 deg      282 N  0.24x rated        564 N  0.48x rated
+      90 deg       57 N  0.05x rated        113 N  0.10x rated
+  on the catalogue row's own 80 kg every ratio here is 1.50x higher.
+
+  the rigid base's most is 927 N, at 0 deg; the bound's is 1658 N
+  at 27.5 deg, both held at the drive wheels. Pushed backward a base
+  held there tips; pinned at its casters, they pull instead.
+
+  over every heading, each trail state and every restraint of the
+  held shove (deck-load.py, Case 5), a caster is pressed hardest,
+  2135 N, at 61 deg, toward the push:
+  pinned at all four, the casters taking the twist; the far one is then
+  pulled down with 1230 N. A caster is pulled hardest, 2006 N, at
+  119 deg, away from the push: pinned at its casters,
+  the casters taking the twist.
+
+  the load cases load a near caster far harder than a step. Its
+  contact trails 40 mm off the stem, so a load up tips the boss
+  about its edge nearer the contact, 15 mm in, and a load across
+  bends it over the height it acts below the mount; a pull down
+  tips it about its far edge, 65 mm out, and the bolt holds the
+  pull too:
+
+                                                  up   across   tension   proof
+    the design case, one caster at the tip     562 N    161 N    1174 N    2.4%
+    the shove held, rigid base, 0 deg          927 N      0 N     556 N    1.1%
+    the shove held, caster alone, 28 deg      1658 N      0 N     995 N    2.0%
+    the shove held, every heading, 61 deg     2135 N      0 N    1281 N    2.6%
+    a caster pinned and pulled, 119 deg      -2006 N      0 N    5216 N   10.7%
+    the shove, a stop behind it at a wall      141 N   1055 N    3459 N    7.1%
+  the design case puts the robot's whole weight, doubled, on the
+  caster it tips about, with the push at its contact should the
+  wheels not take it; the held-down shove's casters carry its
+  couple about the axle line (deck-load.py, Cases 4 and 5), and a
+  base pinned at its casters pulls one down; at a wall ahead a stop
+  holds the casters back (restrained-push.py).
+
+  the caster's filed rating, 120 kg - its catalogue page's own row
+  says less (vendor_specs.py) - against what it carries up:
+    the design case, one caster at the tip     57.3 kg, 0.48x it
+    the shove held, rigid base, 0 deg          94.5 kg, 0.79x it
+    the shove held, caster alone, 28 deg      169.0 kg, 1.41x it  OVER
+    the shove held, every heading, 61 deg     217.7 kg, 1.81x it  OVER
+    a caster pinned and pulled, 119 deg      pulled 204.5 kg: in no rating
+    the shove, a stop behind it at a wall      14.3 kg, 0.12x it
+  on the catalogue row's own 80 kg each is 1.50x higher: the rigid
+  base's at 1.18x, over it, and the worst at 2.72x. A stop's push
+  across its wheel is in no rating, nor a swivel pulled apart by a
+  pinned caster.
+
+  -> the bolt is far from its proof load in every case, so this
+     fixing is not strength-limited. The caster itself may be:
+     2 of the held shove's cases put more on it than its rating,
+     the rigid base not among them. How the twist splits between the
+     casters and the wheels is the v3.9 FEA's to find.
+
+3. BUT CAN 6 mm SHEET BE TAPPED?
+------------------------------------------------------------------------
+  6 mm of engagement is 0.50 x D. Thread shear area 113.1 mm2,
+  stripping at 18.01 kN against a 34.23 kN preload - 0.53x.
+
+  -> you cannot even TIGHTEN a bolt into a tapped 6 mm hole.
+     The thread goes before the bolt is preloaded: a nut and washer
+     on top of the deck, or a doubler.
+
+  what the alternatives hold, against the largest bolt tension
+  above, 5216 N:
+
+    nut + 24 mm washer               72.0 kN      14x  sheet pull-through
+    bearing on the hole              22.4 kN       4x  if it slips into contact
+
+  -> 4x to spare at the least. The sheet holds a fastening
+     easily; what it cannot do is hold a THREAD.
+
+4. EDGE DISTANCE AND THE BOSS
+------------------------------------------------------------------------
+  a bolt wants 20.2 mm to any free edge (1.5 x hole). The worst
+  stem centre is 54.5 mm inside deck 1's rounded outline - ok -
+  and its 50 mm boss clears the edge by 29.5 mm.
+
+  ! the stem version, its M12 bolt and its 50 mm boss are ASSUMED.
+    The owner has asked the seller for it; nothing here is a
+    drawing yet, and one delivered caster settles it.
+
+PART B - THE DROPOUTS
+========================================================================
+  the dropout plates do not bolt to deck 1 directly. Each has 2
+  tabs 20 mm wide on top, which pass UP through slots in the
+  T-spine's cross-bar on the drive axle; the cross-bar then bolts to
+  deck 1, and its stem runs forward to the pad under the base plug.
+  So the load path is dropout -> tab -> cross-bar -> stem and deck.
+
+5. WHAT SECURES THE TAB JOINT
+------------------------------------------------------------------------
+  the slots are cut 0.3 mm oversize, so the tabs are a SLIP FIT, and
+  a slip fit carries shear and nothing else. A tie bracket carries
+  the rest.
+
+  what the joint has to carry:
+    the dropout tie load, sideways              240 N per side
+    uplift, mast couple 171.3 N.m               508 N per side
+    uplift, restrained shove 548.0 N.m         1626 N per side
+    pull, the shove held, pushed forward        787 N per side
+    the shove held, at its worst heading       1798 N per side
+    and its moment about X, at the joint      111.8 N.m per side
+  the last two over every heading, the weight in (deck-load.py,
+  Case 5), the motor's own weight hanging on a dropout whose tyre is
+  held down:
+    the pull   at 62 deg, trailing back, held at its drive wheels,
+               the wheels taking the twist
+    the moment at 118 deg, trailing back, pinned at all four,
+               the wheels taking the twist
+  the uplift is the side couple, carried back from the base plug by
+  the T-spine's stem and reaching the floor at the tyres, 380 mm
+  apart (spine-loads.py). Fore-aft the drive axle is the support's
+  rear edge: a backward tip presses the dropouts down, and a base held
+  down at its wheels and pushed forward pulls them up, its casters
+  carrying the couple about the axle line from their contacts behind
+  their pivots. Each tyre's centre plane stands 58 mm outboard of
+  its plate's mid-plane, so whatever it carries up or down turns the
+  joint about X as well. The v3.9 FEA computes the tie brackets for
+  these.
+
+  the TABS take the shear: 2 x 20 x 6 = 240 mm2 at 159 MPa is
+  38.2 kN, 159x the tie load, and they locate the two plates against
+  each other.
+
+  THE TIE BRACKET: one 40 x 40 x 6 6061 angle per dropout, 120
+  long, in the open space under the cross-bar. Its vertical leg bolts
+  to the plate, spot-faced down to 5 mm under each bolt's head;
+  its horizontal leg is threaded onto the two
+  deck-to-spine bolts that already pass through there, so the SPINE
+  gets no new hole and the deck pattern does not move. spine-loads.py
+  checks it:
+
+                                      uplift at the heel   margin
+    mast couple, design                508 N     13.4 MPa   20.6x
+    restrained shove                  1626 N     42.9 MPa    6.4x
+    the shove held, worst heading     1798 N     47.4 MPa    5.8x
+
+  the joint's moment goes into the tabs, bearing in the cross-bar's
+  notches, and the bracket's two M6 into the plate, 23 mm below,
+  as a couple. One way round the plate's foot bears on the bracket's
+  leg; the other it pulls on the two bolts, each to:
+
+                                      moment   couple  per bolt   proof
+    mast couple, design             29.5 N.m   1282 N     641 N    5.5%
+    restrained shove                94.3 N.m   4101 N    2051 N   17.6%
+    the shove held, worst heading  111.8 N.m   4863 N    2431 N   20.9%
+  of an M6 8.8's 11658 N proof, each case's whole moment taken
+  either way round. The tabs' bearing and the leg's bending under
+  it are spine-loads.py's.
+  against their 8.16 kN preload, the worse of these two bolts and
+  the deck bolts through the leg, each pair taking half the pull,
+  holds the shove at 3.4x from separating, at 118 deg, and the
+  design case at 11.5x, at 127 deg. Prying and slip need contact, which
+  only the push test has (docs/validation-plan.md).
+
+  -> the legs' width is set by bolt edge distance and by what is
+     stock, and their 6 mm by the stop at one tyre at a wall behind
+     (restrained-push.py). It costs 0.144 kg per side at Z 104 - below
+     the CG, so it lowers it.
+
+6. THE BRACKET'S BOLTS
+------------------------------------------------------------------------
+  two 6.6 mm holes per plate, at X +-28 about the axle, inboard of
+  the deck bolts above them so a socket reaches past, and at Z 104
+  from the bracket's vertical leg, their axis along Y - horizontal,
+  through the plate's thickness, for bolts into that leg. The leg
+  is notched up from its foot round the axle's nut, R14.86, and the
+  notch is each bolt's nearest edge.
+
+  bolt to the axle slot                    19.8 mm  3.00 x hole  ok
+  bolt to the bracket leg's free end       20.0 mm  3.03 x hole  ok
+  bolt to the leg's notch round the nut    15.8 mm  2.40 x hole  ok
+  its spot-face's rim to the free end      13.5 mm  the leg's whole 6 mm beyond
+  its spot-face's rim to the notch          9.3 mm  the leg's whole 6 mm beyond
+
+  each bolt's head sits on its washer in a spot-face, R6.5, the leg
+  5 mm thick under it, so the bolt grips 11 mm: the leg there and
+  the 6 mm plate. The rim reaches no edge, so each edge distance
+  above stands on the leg's whole 6 mm (spine-loads.py).
+
+WHAT THIS MEANS
+------------------------------------------------------------------------
+  1. The CASTER fixing is comfortable on strength and cannot be
+     tapped. One stem bolt with a nut and washer, or a doubler,
+     and its boss lands on the deck - on an ASSUMED stem caster.
+     The caster itself may be over its rating under the held-down
+     shove: the bound says so, and the v3.9 FEA decides it.
+  2. The DROPOUT fixing is the tab joint for shear and the tie
+     bracket for uplift, bolted through the two horizontal M6 holes
+     in each plate; the tabs and the bracket take the joint's moment
+     between them as a couple.
+
+WHAT THIS DOES NOT COVER
+------------------------------------------------------------------------
+  - the caster as delivered. The stem version, its bolt and its boss are
+    assumed until the seller's drawing arrives; resize this then.
+  - how the uplift really splits. Section 5 puts the WHOLE mast couple
+    into the two dropouts, sideways, and section 2 brackets the casters'
+    share of a held shove. The v3.9 FEA computes the split: the casters
+    take part of a sideways couple through deck 1, so taking all of it
+    on either side is the conservative end, not the true one.
+  - getting a spanner to the tie bracket's nuts, under the T-spine's
+    cross-bar at the drive axle.
+  - the load share between tyres and casters, which rests on the
+    modelled CG until the robot is weighed.
+  - a dynamic obstacle strike. The climb ratio is the STATIC force to
+    roll over a step, not what hitting one at speed does.
+    threshold-crossing.py takes a threshold crossed at the cruise cap
+    both ways, and the strike of reversing over a step on the dropouts.
+  - the caster's fork and swivel under a stop's push across its wheel,
+    which only the seller can rate.
+  - local plate bending of the sheet under the caster's footprint.
+    deck-load.py checks the span; this is the patch.
+  - the dropout-to-motor interface and the axle flats, which
+    spine-loads.py does check.
+  - any test.

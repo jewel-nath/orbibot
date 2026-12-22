@@ -1,0 +1,157 @@
+WHAT IS OPEN
+--------------------------------------------------------------------------
+  the base outline at Z 250 is 580 x 500, R150 front, R50 rear: 2714 cm2 inside the
+  skirt wall. Deck2 is a 200 x 200 waist plate and covers 400 cm2.
+  -> 2314 cm2, 85% of the compartment, is open to the sky.
+  Deck2's size is params.py's DECK2_XY; it is a WAIST TIE between
+  the column and the skirt, not a cover, and print-plan.py says so.
+
+WHAT REACHES THE LID PLANE
+--------------------------------------------------------------------------
+  anything whose top is within 5 mm of Z 250 has to be gone round,
+  stood on, or let through:
+
+  item                     X / Y it occupies         top Z   what the lid does
+  mast shroud              -34..34 / -34..34           250   stops under it
+  LiDAR pedestal           189..280 / -51..51          250   stops under it
+  driver ZLAC8015D         67..98 / -75..75            246   clears by 3.7 mm
+  everything else on deck 1 stops at Z 240 or below.
+
+AND WHAT STANDS ON WHAT GOES THROUGH
+--------------------------------------------------------------------------
+  a hole big enough for the part that REACHES the lid is not big
+  enough for whatever that part CARRIES. deck1-packing.py lists deck
+  1 only, so anything above it is invisible here unless named in
+  above_deck():
+
+  LiDAR adapter            Z 253..256 - clear of the lid band.
+  LiDAR A1M8 body          Z 256..311 - clear of the lid band.
+
+ON TOP OF THE SKIRT, OR INSET INTO IT
+--------------------------------------------------------------------------
+  an INSET lid sits in the band Z 247..250, taking the top 3 mm of
+  the compartment. It is the flush look ADR-0002 draws and it is what
+  the skirt's own top edge wants.
+  -> nothing is in that band; an inset lid is geometrically free.
+
+  a PROUD lid sits at Z 250..253, on the skirt's top edge, and clears
+  everything on deck 1. It shows a 3 mm line all the way round that
+  the flush one does not.
+  ! but Deck2 stands Z 250..258 over its own 400 cm2, so a proud lid
+    wants 3 mm that are already full. The lid is cut AROUND Deck2 -
+    which the mass below already assumes and the table above never
+    said, because Deck2 is not a deck 1 item and load_deck() only
+    reads deck 1.
+  -> PROUD is ADR-0009's choice, made while the driver stood in the
+     inset band. With deck 1 at its own 6 mm it stands 3.70 mm
+     under the skirt line, so the flush lid is open again: the
+     owner's to reopen, not this study's.
+
+WHAT THE LID SITS ON
+--------------------------------------------------------------------------
+  the skirt is a 4 mm wall, so a lid laid on its top edge has a
+  4 mm land all the way round. params.py already refuses that at
+  the skirt's FOOT - "a thin wall standing on a deck edge offers a
+  land only as wide as itself - a line, not a joint" - which is why
+  every panel turns a 14 mm inboard flange and is screwed down
+  through it.
+
+  the same answer at the TOP is a ring 14 mm inboard:
+    269 cm2, 0.102 kg in 3 mm PETG, and it lands in the band
+    Z 247..250 - the band an inset lid would itself take.
+
+  what is already in that band, and how far it is from the wall:
+    driver ZLAC8015D          171.0 mm -> a 14 mm flange CLEARS it by 157.0
+  ! measured to the straight faces, not the corner arcs.
+  -> ADR-0009 put this flange on the skirt, and the model draws it;
+     each plate is bolted to it through sleeves (ADR-0020), and the
+     plates are keyed to each other across their seams (ADR-0023).
+
+DOES IT FIT THE BED?
+--------------------------------------------------------------------------
+  one piece is 580 x 500: DOES NOT FIT the 256 x 256 bed at any yaw
+
+  the skirt is already 8 panels, cut on params.SKIRT_SEAMS: each
+  corner and each flat face, every seam on a flat at or beside a
+  tangent point. A lid cut on the SAME planes has its seams where the
+  eye already expects them, and each panel keeps its own lid:
+
+  panel    lid piece      on the bed                   vs the skirt panel
+  FL       150 x 150      fits, 106 mm spare at 0 deg  150 x 165, + the 15 mm spigot
+  L        240 x 190      fits, 16 mm spare at 0 deg   255 x 18, its length + the 15 mm spigot
+  BL       190 x 190      fits, 66 mm spare at 0 deg   205 x 190, + the 15 mm spigot
+  B        190 x 120      fits, 66 mm spare at 0 deg   18 x 135, its length + the 15 mm spigot
+  BR       190 x 190      fits, 66 mm spare at 0 deg   190 x 205, + the 15 mm spigot
+  R        240 x 190      fits, 16 mm spare at 0 deg   255 x 18, its length + the 15 mm spigot
+  FR       150 x 150      fits, 106 mm spare at 0 deg  165 x 150, + the 15 mm spigot
+  F        150 x 200      fits, 56 mm spare at 0 deg   18 x 215, its length + the 15 mm spigot
+  -> the lid's pieces and the skirt's panels agree on 8 of 8.
+
+  as built, which is what goes on the bed:
+  FL       165 x 165      fits, 91 mm spare at 0 deg   with its key tabs
+  L        240 x 190      fits, 16 mm spare at 0 deg
+  BL       205 x 205      fits, 51 mm spare at 0 deg   with its key tabs
+  B        180 x 120      fits, 76 mm spare at 0 deg
+  BR       205 x 205      fits, 51 mm spare at 0 deg   with its key tabs
+  R        240 x 190      fits, 16 mm spare at 0 deg
+  FR       165 x 165      fits, 91 mm spare at 0 deg   with its key tabs
+  F        200 x 200      fits, 56 mm spare at 0 deg   with the strip beside Deck2
+  -> all of the 8 plates fit the bed.
+
+AND DO THE 8 PIECES MEET EACH OTHER?
+--------------------------------------------------------------------------
+  the table above holds each piece against the BED and against its own
+  skirt panel. Neither check can see two pieces at once. Each piece is
+  two or three half-spaces, and they cut a RING - the skirt is a wall
+  with no middle, so the pieces tile it exactly. A lid is a plate.
+
+  open between the pieces          288 cm2  X -90..150 / Y -60..60
+  Deck2 lies under                 228 cm2  (a 200 x 200 tie plate)
+  X STILL OPEN                      60 cm2  X 100..150 / Y -60..60
+     nothing spans it. Under its edge:
+       control shelf            3.5 mm in
+       mini PC, SER5 Pro        3.5 mm in
+  the seams are the SKIRT's cut. Carrying them onto a plate needs
+  another piece, a piece extended past its seam, or a cut that is
+  not the skirt's. Only the middle one is priced here.
+
+  WHICH PIECE COULD TAKE IT. A piece may only take a region it
+  TOUCHES, and the whole of this one's border is already a seam
+  line or the Deck2 opening - so no NEW seam is drawn either
+  way. What changes is the piece's size on the bed:
+
+  piece    was          would become   on the bed
+  FL       150 x 150    -              does not touch it
+  L        240 x 190    240 x 310      DOES NOT FIT
+  BL       190 x 190    -              does not touch it
+  B        190 x 120    -              does not touch it
+  BR       190 x 190    -              does not touch it
+  R        240 x 190    240 x 310      DOES NOT FIT
+  FR       150 x 150    -              does not touch it
+  F        150 x 200    200 x 200      fits, 56 mm spare at 0 deg
+  -> this study still picks none of them.
+
+WHAT IT WEIGHS
+--------------------------------------------------------------------------
+  plan area to cover               2314 cm2  (less Deck2 and 0 hole(s),
+                                          overlap counted once)
+  printed PETG, 3 mm solid       0.882 kg  (694 cm3)
+  6 mm 6061-T6 sheet              3.748 kg
+  either way it sits at Z 252, above the CG at 248, so it raises it.
+  0.882 kg is 3.1% of the 28.65 kg model.
+  ! neither figure includes a fastener, a boss, a seal or a stiffener,
+    and a 3 mm PETG plate 580 mm across is not stiff - deck 1 was
+    3 mm PETG once and became 6061 sheet for exactly that reason.
+
+WHAT THIS DOES NOT SETTLE
+--------------------------------------------------------------------------
+  - HEAT. power-block.md puts ~92 W inside this compartment and says
+    the skirt is closed. It is not closed yet, and closing it is what
+    makes that number a question. No vent, no fan and no computed rise
+    exist, and this study does not invent one.
+  - SEALING and ingress: not a requirement anyone has stated.
+  - The mast shroud reaches Z 250, the lid's underside, with deck 2
+    on it, so the lid is cut around deck 2. The LiDAR's pedestal stops
+    there too, under BaseLid_F, whose adapter bolts down into its
+    flange (ADR-0024). Nothing asks for the lid to stand on the shroud:
+    its structural tie is to the skirt.

@@ -1,0 +1,67 @@
+# build/build-spine.py recorded 2026-09-24 by checks/record-build.py
+# inputs build/build-spine.py=f5c932139e64 build/v1/params_v1.py=02c0ac90e2f2 build/v1/spine_loads_v1.py=d9de51dbf454
+
+==================================================================
+  spine assembly
+==================================================================
+  dropout plate      80 x 68 x 6 mm, 2 off
+  spine plate        120 x 270 x 6 mm
+  axle slot          12.30 wide x 20 travel  (flats are 12 across)
+  joint              2 tabs per plate, 20 wide, through the spine
+
+  torque reaction    1500 N peak / 500 N continuous, across the flats
+  bearing area       63.5 mm2  (10.58 chord x 6 plate)
+  cantilever moment  8.5 N.m  (155 N at 55 mm outboard)
+
+  material             bearing    bending    tip defl  both plates verdict
+  6061-T6 aluminium    23.6 MPa   17.8 MPa   0.060 mm  0.70 kg   OK, 12x margin
+  mild steel S275      23.6 MPa   17.8 MPa   0.021 mm  2.03 kg   OK, 12x margin
+
+  spine, which nothing used to check
+  --------------------------------------------------------------
+  tie load           227 N per side, 0.32 MPa over 120 x 6 mm
+  mast couple, fore-aft  183.8 MPa over a 60 mm strip, 1.5x margin
+  mast couple, sideways   61.2 MPa over a 120 mm strip, 4.5x margin
+
+  fore-aft is the thinnest margin anywhere in the chassis. What moves it
+                                       stress   margin      cost
+  as built, 6 mm, bolts at +-45       183.8 MPa    1.5x   +0.000 kg
+  8 mm spine, same bolts              103.4 MPa    2.7x   +0.175 kg
+  6 mm, bolts at +-55 on a wider foot  150.3 MPa    1.8x   +0.000 kg
+  8 mm and +-55 together               84.6 MPa    3.3x   +0.175 kg
+  the cost is 6061 at Z 127, below the CG, so it lowers it. Neither
+  option is adopted: 8 mm moves BRK_T, which the dropouts share.
+
+  132.3 N.m is the design case: the robot tips at 32.2 N of push in its
+  least stable heading but resists 62.3 N in its most stable one, and
+  the structure has to survive the second. x2 for a shove. It is NOT a
+  ceiling if the robot cannot tip - a wall, a sill, a jammed caster or
+  a pull DOWN on the head are all outside it. See chassis/studies/deck-load.md.
+  At the old 60 mm width the foot's bolts at +-45 would not have
+  landed on the spine at all, and the 3 mm sheet would have carried the
+  couple alone - deck-load.py prices that margin.
+
+  the tie bracket, which is what now holds the tab joint down
+  --------------------------------------------------------------
+                                   uplift  per bolt      heel   margin
+  mast couple, 132.3 N.m design     490 N     245 N   18.6 MPa   14.8x
+  restrained shove, 546.9 N.m      2026 N    1013 N   77.0 MPa    3.6x
+  lifted by the mast, per side       38 N      19 N      -       -
+
+  40 x 40 x 5 angle, 120 long, 0.120 kg each. The section is set
+  by BOLT EDGE DISTANCE and by what is stock, not by stress:
+    spine bolt to the leg's free edge   21.0 mm  3.18 x hole  ok
+    plate bolt to the leg's free end    20.0 mm  3.03 x hole  ok
+    plate bolt to the AXLE SLOT         19.5 mm  2.96 x hole  ok
+
+  it takes NO new hole in the spine: the two deck-to-spine bolts on
+  each side get longer and pass through the horizontal leg to their
+  nuts. The TABS are unchanged and still carry the 227 N tie load in
+  bearing - the bracket adds the uplift path they never had.
+
+  PETG for comparison: ~50 MPa yield but it CREEPS - the continuous
+  7.9 MPa bearing is the number that rules it out, not the peak.
+==================================================================
+saved chassis/cad/spine-assembly-v1.FCStd
+  DXF chassis/parts/flat/dropout-v1.dxf  (4889 mm2)
+  DXF chassis/parts/flat/spine-v1.dxf  (31627 mm2)

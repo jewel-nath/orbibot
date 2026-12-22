@@ -1,0 +1,98 @@
+EVIDENCE - two web pages read 2026-09-23, and neither is the datasheet
+--------------------------------------------------------------------------
+  ST's page: 65 deg diagonal square field, 16 or 64 zones, 60 Hz
+    capability in a mode it does not name, up to 4000 mm, 940 nm, a
+    6.4 x 3.0 x 1.5 mm module, AVDD 2.8 or 3.3 V with IOVDD down
+    to 1.8 V, and immune to cover-glass crosstalk beyond 600 mm.
+  the listing, RBD-3100: 63 deg diagonal, up to 60 Hz, 3.0 to 5.0 V,
+    I2C. No board size and no mounting.
+  one side of the square field, from each diagonal:
+    63 deg diagonal: 44.5 deg in quadrature, 46.9 deg as a flat square
+    65 deg diagonal: 46.0 deg in quadrature, 48.5 deg as a flat square
+  coverage below uses 44.5 deg, self-view and the window 48.5 deg.
+  the model's body 10.65 x 25.00 x 10.60 mm is the filed STEP's 25.00 x 10.60 x 10.65 mm.
+
+1. VERTICAL - the centre of the view, at Z 190, facing the floor
+--------------------------------------------------------------------------
+  distances in mm ahead of the skirt, which is 6.5 mm ahead of the
+  sensor's face; the 44.5 deg view
+   tilt   floor from   top reaches Z 296   whole band beyond
+      0          457                  252                 457
+      1          435                  266                 435
+      2          415                  280                 415
+      3          396                  297                 396
+      4          378                  314                 378
+      5          362                  334                 362
+      6          347                  357                 357
+      7          332                  382                 382
+      8          319                  410                 410
+      9          306                  443                 443
+     10          294                  481                 481
+     11          283                  525                 525
+     12          272                  578                 578
+     13          262                  643                 643
+     14          252                  722                 722
+     15          243                  824                 824
+     16          234                  958                 958
+     17          226                 1142                1142
+     18          218                 1412                1412
+     19          210                 1847                1847
+     20          202                 2663                2663
+  the least is at 6 deg: the whole band from 357 mm.
+  params.TOF_TILT is 6 deg, that tilt.
+  the 48.5 deg view at the same tilt sees it from 319 mm.
+
+2. PLAN - the two against the old six, at 6 deg
+--------------------------------------------------------------------------
+  the front view spans the whole 500 mm lane at the sensor's own
+  height from 608 mm ahead of the skirt, and floor to Z 296 across it
+  from 619 mm.
+  the on-the-spot turning sweep, 1043 mm across, leaves 5717 cm2
+  outside the base. Below Z 296:
+    share of it seen                  two    six
+    at some height                  13.3%  21.9%
+    whole, floor to Z 296            3.0%   3.0%
+  it reaches at most 421 mm beyond the skirt, at 180 deg - behind the rear face -
+  and past 319 mm even the wide view sees the whole band, so only
+  that far rim is seen whole, never the sides.
+  its rim, seen at no height by the two: 3..160, 200..357 deg
+  its rim, seen at no height by the six: 3..24, 30..56, 80..160, 200..280, 304..330, 336..357 deg
+  bearings from the drive axle, 0 ahead and 90 to the left.
+
+3. SELF-VIEW - the 48.5 deg view, from each corner of the module
+--------------------------------------------------------------------------
+  degrees outside the view; zero or less means the sensor sees it
+  F  its casters                    55.3 deg
+  F  the bumper band's room          9.9 deg
+  F  the cliff pair at 15 deg       55.6 deg
+     the band's room: across the front from Z 60, round each
+     corner above deck 1 from Z 136, both to Z 150; nearest the
+     view at X 339, Z 150, its top front edge at rest
+  B  the drive tyres                61.8 deg
+  B  the rear cliff room            57.1 deg
+  the window each needs at the skirt's outer face, from the module:
+    F  6.5 mm out: 12.7 wide, Z -5.4 to +3.6 about TOF_Z;
+       the 28 x 16 window leaves 7.6 each side, 4.4 above, 2.6 below
+    B  6.5 mm out: 12.7 wide, Z -5.4 to +3.6 about TOF_Z;
+       the 28 x 16 window leaves 7.6 each side, 4.4 above, 2.6 below
+  -> neither sensor sees the robot, and both windows pass the view
+     so each still sees its band, floor to Z 296, from 357 mm out;
+     the band's room wrapped 90 deg round each corner, at rest and
+     pushed in, included.
+
+WHAT THIS DOES NOT COVER
+--------------------------------------------------------------------------
+  - the sides below the LiDAR plane during a turn. Section 2 is the size
+    of that gap, not a way to close it.
+  - the rear has no bumper and no cliff sensor, so reversing rests on
+    the rear ToF and the LiDAR alone.
+  - seeing the floor is not cliff detection. Whether the lower zone rows
+    can tell a drop from a dark floor is unvalidated, so the cliff pair
+    stays.
+  - frame rate is reported, not turned into a speed: the page gives 60
+    Hz in a mode it does not name, and the rate in each zone mode is in
+    the datasheet, which is not filed.
+  - a cover over the window, and crosstalk from its edges or its glass
+    inside 600 mm - both are bench tests.
+  - black, thin and shiny targets, and the floor's own return at this
+    tilt.

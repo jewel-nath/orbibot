@@ -1,0 +1,164 @@
+
+========================================================================
+  EVERY JOINT IN THE MODEL: WHAT HOLDS IT, AND WHAT IT WEIGHS
+========================================================================
+  the model's joints         27, 161 fasteners
+  drawn                      25 joints, 155 fasteners
+  not drawn, a product's own LidarScrew, CasterStem
+  weighed                    153 fasteners; the motor's axle nuts
+                             are drawn, and in its own mass
+  each checked by a study    25 of 27
+    DeckBolt       waits on fea-base-v3, not written yet
+    LidBolt        waits on fea-skirt-v3, not written yet
+  parts no joint holds       10, listed at the end
+
+------------------------------------------------------------------------
+  THE JOINTS, as build-layout-v3.py records them
+------------------------------------------------------------------------
+  joint            n size   kind        g  checked by
+  MastBolt         4 M6     nut        63  mast-foot-fixing
+  DeckBolt         4 M6     nut        59  fea-base-v3, pending
+  StemBolt         4 M6     nut        54  spine-loads
+  RearGuardScrew   8 M3     tapped      6  shell-fixing
+  SkirtBolt       22 M4     tapped     66  skirt-fixing
+  LidBolt         33 M4     captive   168  fea-skirt-v3, pending
+  LidarBolt        4 M4     captive    20  lidar-mount
+  PedestalBolt     2 M4     tapped      6  lidar-mount
+  LidarScrew       4 M2.5   tapped      -  lidar-mount
+  TieBolt          4 M6     nut        50  caster-dropout-fixing
+  PlugCrossBolt   16 M6     tapped    102  mast-foot-fixing
+  ForkCrossBolt    8 M4     tapped     13  yoke-fork
+  D435Bolt         2 M4     tapped      4  d435-bracket
+  D435Pivot        2 M4     tapped      5  d435-bracket
+  D435Screw        1 1/4-20 tapped      8  d435-bracket
+  CoverScrew       6 M3     tapped     10  shell-fixing
+  ForkBolt         4 M4     tapped     14  yoke-fork
+  Axle             2 M16    axle        -  caster-dropout-fixing
+  CasterStem       2 M12    stem        -  caster-dropout-fixing
+  DriverFootBolt   2 M4     tapped      6  hold-downs
+  DriverBolt       3 M4     tapped      7  hold-downs
+  PackBolt         4 M4     tapped     38  hold-downs
+  PowerTrayBolt    4 M4     tapped     13  hold-downs
+  ShelfBolt        4 M4     tapped     36  hold-downs
+  CliffBolt        4 M4     tapped     14  hold-downs
+  ShroudBolt       4 M4     tapped     12  deck2-fixing
+  Deck2Screw       4 M3     tapped      4  deck2-fixing
+
+------------------------------------------------------------------------
+  THE THREAD EACH TAPPED JOINT GIVES, at its own size
+------------------------------------------------------------------------
+  a thread in the robot's own 6061 must not strip before its screw
+  is preloaded to 70 % of its class 8.8 proof: mast-foot-fixing's
+  expression, on every tapped joint in the model.
+
+  joint          size    engages  into            strips at, vs preload
+  RearGuardScrew M3       5.7 mm  RearGuardInserts the insert's own
+  SkirtBolt      M4       6.0 mm  Deck1            6.00 kN, 1.68x
+  PedestalBolt   M4       6.0 mm  Deck1            6.00 kN, 1.68x
+  LidarScrew     M2.5     3.0 mm  Lidar_A1M8      the product's own
+  PlugCrossBolt  M6       9.8 mm  ColumnBasePlug  14.71 kN, 1.80x
+  ForkCrossBolt  M4       5.8 mm  ColumnTopPlug    5.80 kN, 1.63x
+  D435Bolt       M4       4.8 mm  ColumnTopPlug    4.80 kN, 1.35x
+  D435Pivot      M4       6.1 mm  D435Tongue       6.10 kN, 1.71x
+  D435Screw      1/4-20   4.9 mm  DepthCam_D435   the product's own
+  CoverScrew     M3       8.3 mm  MastRivnuts     the rivnut's own
+  ForkBolt       M4       6.0 mm  ColumnTopPlug    6.00 kN, 1.68x
+  DriverFootBolt M4       6.0 mm  Deck1            6.00 kN, 1.68x
+  DriverBolt     M4       5.0 mm  DriverBracket    5.00 kN, 1.40x
+  PackBolt       M4       6.0 mm  Deck1            6.00 kN, 1.68x
+  PowerTrayBolt  M4       6.0 mm  Deck1            6.00 kN, 1.68x
+  ShelfBolt      M4       6.0 mm  Deck1            6.00 kN, 1.68x
+  CliffBolt      M4       6.0 mm  Deck1            6.00 kN, 1.68x
+  ShroudBolt     M4       6.0 mm  ColumnBasePlug   6.00 kN, 1.68x
+  Deck2Screw     M3       5.5 mm  ShroudInserts   the insert's own
+
+  the least is D435Bolt, at 1.35x: every thread in 6061 holds
+  its screw's full preload
+
+------------------------------------------------------------------------
+  WHAT A HOST COULD GIVE A NEW JOINT, at M6
+------------------------------------------------------------------------
+  a tapped thread must not strip before the bolt is preloaded to
+  70 % of proof, which is 8.16 kN at M6.
+
+  host                    mm     x D strips at  vs load  what works
+  spine plate            6.0   1.00x    9.01 kN    1.10x  tap it, nut + washer
+  dropout plate          6.0   1.00x    9.01 kN    1.10x  tap it, nut + washer
+  tie bracket leg        6.0   1.00x    9.01 kN    1.10x  tap it, nut + washer
+  base plug flange      10.0   1.67x   15.01 kN    1.84x  tap it, nut + washer
+  deck 1 sheet           6.0   1.00x    9.01 kN    1.10x  tap it, nut + washer
+  column wall            2.0   0.33x    3.00 kN    0.37x  nut + washer, rivnut
+  skirt panel wall       4.0   0.67x    0.98 kN    0.12x  nut + washer, heat-set insert
+  skirt foot flange      3.0   0.50x    0.73 kN    0.09x  nut + washer, heat-set insert
+  base lid plate         3.0   0.50x    0.73 kN    0.09x  nut + washer, heat-set insert
+  skirt lid seat         3.0   0.50x    0.73 kN    0.09x  nut + washer, heat-set insert
+  mast cover wall        2.5   0.42x    0.61 kN    0.07x  nut + washer, heat-set insert
+  head shell wall        2.5   0.42x    0.61 kN    0.07x  nut + washer, heat-set insert
+  fork column plug       6.0   1.00x    9.01 kN    1.10x  tap it, nut + washer
+  plug spigot            6.0   1.00x    9.01 kN    1.10x  tap it, nut + washer
+  base plug spigot      10.0   1.67x   15.01 kN    1.84x  tap it, nut + washer
+  D435 tongue           12.0   2.00x   18.01 kN    2.21x  tap it, nut + washer
+  driver upright web     5.0   0.83x    7.50 kN    0.92x  nut + washer
+
+  !! 8 OF 17 HOSTS CANNOT BE TAPPED AT M6.
+     column wall, skirt panel wall, skirt foot flange, base lid
+     plate, skirt lid seat, mast cover wall, head shell wall, driver
+     upright web.
+     It is not one part's problem: EVERY printed wall in the robot
+     and the column tube are in the same position, and a thin
+     6061 host can take a rivnut where the PETG ones want a
+     heat-set insert - a different part, a different tool and a
+     different failure mode.
+     A rivnut gives 9 mm of engagement and an insert 12.7:
+       rivnut in 6061     13.51 kN, 1.66x the preload  clears it
+       insert in PETG     3.11 kN, 0.38x the preload  STILL SHORT
+
+  !! AND AN INSERT DOES NOT RESCUE PETG.
+       insert in PETG reaches 0.38x. A full M6 preload would want
+       33 mm of engagement in PETG, against the 12.7 an
+       insert gives and the 2.5 mm the wall even is.
+     SO A BIGGER THREAD IS NOT THE ANSWER FOR PETG, and nor
+     is a smaller one: shell-fixing.py finds a smaller bolt buys
+     exactly 2x where the wall is 13x short. skirt-fixing.py's
+     M4 works because its thread is in METAL, deck 1's.
+
+------------------------------------------------------------------------
+  WHAT THE FASTENERS WEIGH, AND WHERE
+------------------------------------------------------------------------
+  the build weighs every drawn fastener as steel at 7.85 g/cm3,
+  by its own solid, where it stands; a shank drawn at its full
+  diameter overstates a thread a little.
+  153 fasteners weigh 0.777 kg, 2.7 % of the 28.65 kg robot,
+  their CG at Z 230 mm and X -13 mm.
+  heaviest: LidBolt 168 g, PlugCrossBolt 102 g, SkirtBolt 66 g,
+  MastBolt 63 g.
+  without them the robot would be 27.87 kg, CG Z 248.2, X -37.35:
+  they take the CG 0.5 mm down and 0.65 mm forward.
+
+------------------------------------------------------------------------
+  PARTS NO JOINT HOLDS
+------------------------------------------------------------------------
+  a part is held by a joint that passes it, by one that carries
+  it (a product's own pieces, the pads a hold-down clamps), or by
+  deck 1's hold-downs. These have none yet:
+    sensors      ToF_F, ToF_B, Cliff_L, Cliff_R
+    bumper       Bumper
+    head         HeadShell, Display_7in, HeadSpeaker, HeadCamera,
+                 TiltServo
+  the build counts 10 too, and records what waits:
+    Cliff_L and Cliff_R, each: its screws to its block wait on the
+      sensor
+  !! Their fixings are open, and so is what those fixings weigh.
+
+------------------------------------------------------------------------
+  WHAT THIS DOES NOT DO
+------------------------------------------------------------------------
+  it selects no grade beyond the class 8.8 the studies assume and
+  no torque, and checks no joint's load: the study each row
+  names does. The joints are the model's, so one the model does
+  not make is not here; the open list catches a part with no
+  joint at all, not one that needs a second. PETG at 45 MPa is
+  ASSUMED, the low end of 45-53, and every PETG figure moves
+  with it. The rivnut and insert engagements are typical parts,
+  not chosen ones.
+========================================================================

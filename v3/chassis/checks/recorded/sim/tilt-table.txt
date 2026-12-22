@@ -1,0 +1,19 @@
+# sim/tilt-table.py recorded 2026-10-13 by checks/check-figure-drift.py --record sim/tilt-table
+# inputs sim/export-sim-model.py=fb7306f81c7c sim/sim_layout.py=9fea544e3e56 sim/sim_model.py=272370ac7845 sim/sim_run.py=8770500985e3 sim/tilt-table.py=7b9fa0c8c94d studies/caster-stability.py=6cabe9624b15 vendor_specs.py=07615d02c854
+# model v3 build/build-layout-v3.py=d73f3045e510 build/v3/__init__.py=aad9b60ab72a build/v3/base_shell.py=f0bd9d5bc182 build/v3/bumper.py=b935014b8794 build/v3/casters.py=96ffaa768902 build/v3/decks.py=2bda97f0134e build/v3/drive.py=f69b63c216f4 build/v3/dxf.py=54d9ac22f526 build/v3/fixings.py=4a35a94fcefb build/v3/flat.py=726ba88f84c4 build/v3/head.py=9949d8141331 build/v3/hold_downs.py=8969d8033f98 build/v3/mast.py=fa7023dae530 build/v3/mast_foot.py=25a41a74eb91 build/v3/palette.py=94d0e38beeb9 build/v3/payload.py=590f982c370e build/v3/rear_guard.py=eb487bc8728c build/v3/sensors.py=8e4b85ebfdc9 build/v3/shapes.py=8dd5b2524264 build/v3/tilt_fork.py=3177531cddfe build/v3/tool_paths.py=5a427012e610 decisions.py=681545ec6c03 params.py=8c0b89e566fd part_mass.py=fefda98de6b5
+# mujoco 3.14.0
+# body 5f1d37aa6854
+Tilt table, brakes on: the steepest table the robot stands on
+  tips           casters                paper     sim    sim - paper
+  forward        trailing back          40.52°   40.40°   -0.12°
+  forward-left   trailing back          44.66°   43.88°   -0.77°
+  left           trailing back          36.43°   37.77°   +1.34°
+  back-left      trailing back          39.39°   39.37°   -0.02°
+  backward       trailing back          30.14°   30.03°   -0.12°
+  back-right     trailing back          39.39°   39.32°   -0.07°
+  right          trailing back          36.25°   37.58°   +1.34°
+  forward-right  trailing back          44.47°   43.69°   -0.77°
+  side edge      turned in              34.09°   35.56°   +1.48°
+  caster-stability.py's bound, backward over the drive axle, which no caster changes: 30.05°
+  its bound at the side edge, the normal 81.3° round to the left with every caster turned in along it, the sideways tip base-envelope.py and build-layout-v3.py print: 33.85°
+  ASSUMED: rigid robot, brakes holding, the table's grip mu 1.5

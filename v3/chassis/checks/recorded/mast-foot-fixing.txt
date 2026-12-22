@@ -1,0 +1,229 @@
+THE JOINT
+------------------------------------------------------------------------
+  column             40 x 40 x 2 6061 tube from Z 146
+  cable window       a round hole, 20 mm across, in its front face,
+                     Z 227 - 247
+  base plug, 6061    120 square x 10 flange on deck 1, Z 136 - 146;
+                     a solid 35.6 spigot up to Z 225
+  cross bolts        16 x M6, two a face: front and rear at Z 164, 215;
+                     sides at Z 156, 207; 9.8 mm of thread in the spigot
+  mast bolts         4 x M6 at X, Y +-45, through deck 1 and the
+                     T-spine's pad to a nut (through-bolt + nut, ADR-0012)
+
+  targets, decisions.py: the weakest link at 3.0x in the design
+  case and 1.0x under the restrained shove, from any heading.
+
+1. WHAT THE JOINT CARRIES
+------------------------------------------------------------------------
+  design   161.0 N at the head, Z 1200:  171.3 N.m at deck 1,  158.6 at the upper cross bolts
+  shove    515.0 N at the head, Z 1200:  548.0 N.m at deck 1,  507.3 at the upper cross bolts
+  the design case is deck-load.py's 171.3 N.m, a push at its most stable
+  heading doubled for a shove; the shove is restrained-push.py's 515 N,
+  what a 75 kg adult's shoes can hold against a robot that cannot
+  tip. Either can come from any side.
+
+2. THE CROSS BOLTS - bearing in the tube's 2 mm wall
+------------------------------------------------------------------------
+  one M6 bears 3312 N on 2 mm of 6061 at yield. Bearing only: the
+  spigot's own contact with the bore, and the clamp's friction, carry
+  load too and are not credited, so every figure here is a floor.
+
+                                levels, Z           design            shove
+  a fore-aft push, sides       156,  207      824 N   4.0x     2636 N  1.26x
+  a sideways push, front+rear   164,  215      818 N   4.1x     2615 N  1.27x
+
+  the bolt itself, in shear at its thread: 9.6 kN against 2636 N, 3.7x.
+  its thread in the spigot, 9.8 mm: strips at 14.7 kN, 1.80x a full
+  8.16 kN preload, so the cross bolts take a full preload.
+
+3. THE TUBE - where it is cut
+------------------------------------------------------------------------
+  the tube's own section falls to the cross-bolt holes and to the
+  cable window, and the worst heading is across the diagonal, where
+  the corners are furthest out.
+
+  section                             Z           design            shove
+  the tube itself, above the plug    215    61.1 MPa   4.5x   195.6 MPa  1.41x  at 45 deg
+  front and rear holes              215    74.4 MPa   3.7x   237.9 MPa  1.16x  at 142 deg
+  side holes                        207    75.0 MPa   3.7x   239.9 MPa  1.15x  at 52 deg
+  the cable window                  227    76.7 MPa   3.6x   245.4 MPa  1.12x  at 35 deg
+
+  the window is a round hole, R10: across its middle, Z 237, it cuts
+  the front face its whole 20 mm, where the moment is 1.0 % less
+  than at its foot, and below that it cuts less. Its worst section,
+  at Z 236.7, is at 75.9 MPa, 3.6x, in the design case and 242.9 MPa,
+  1.14x, under the shove. The table takes its whole width at its
+  foot, Z 227, a bound on it, as restrained-push.py and
+  threshold-crossing.py take it.
+
+  ! along an axis the plain tube is at 138 MPa under the shove, 2.00x;
+    across the diagonal it is 1.41x. The column's own section, not the
+    joint, is what the shove comes closest to.
+
+4. THE SPIGOT, where it meets the flange
+------------------------------------------------------------------------
+  design    31.9 MPa   8.65x
+  shove    102.1 MPa   2.70x
+  solid 35.6 square, bent across its diagonal, carrying the whole moment
+  at Z 146.
+
+5. THE MAST BOLTS - through-bolt and nut, ADR-0012
+------------------------------------------------------------------------
+  the moment at deck 1 becomes tension in the bolts on one side and
+  bearing on the other. Row to row it is shared by two bolts; across
+  the diagonal ONE corner bolt takes it, which is the worst heading:
+
+    design    1346 N on the worst bolt, at 45 deg
+    shove     4305 N on the worst bolt, at 45 deg
+
+  an M6 grade 8.8 proofs at 11.7 kN and takes a 8.16 kN preload.
+
+  PRYING - the flange as a 6061 T-stub, the spigot its stem
+  the bolt sits off the spigot's corner, so the clear distance to it
+  is diagonal, 38.5 mm, paired with the NEAREST free edge, 15 mm.
+
+                                            t mm  t_c mm    alpha   factor
+  half the edge per bolt                    10.0    6.07     0.00    1.000
+  p = 2b                                    10.0    5.36     0.00    1.000
+  a strip two washers wide                  10.0    9.60     0.00    1.000
+
+  on half the edge, t_c is 6.07 mm against a 10 mm flange, so alpha
+  clips to zero: the bolt sees the tension and nothing more. The narrow
+  strip is a bound, not the flange; the ceiling is 1 + delta.rho = 2.754.
+  the flange's own bending, (t / t_c)^2: design 8.7x, shove 2.71x.
+
+  SEPARATION, at a full preload and prying 1.000:
+    design 6.1x, shove 1.90x
+  SLIP: 4 bolts x 8.16 kN x mu 0.20 = 6.5 kN of friction, against the
+    push itself as shear: design 41x, shove 12.7x
+  the usual preload takes 9.8 N.m of torque.
+
+6. DOES THE 6 mm SHEET CARRY A BEARING LOAD? - ADR-0004's question
+------------------------------------------------------------------------
+  No: the deck is CLAMPED between the flange and the pad, not hung
+  off the bolts. Under the moment it sees compression through its
+  thickness, which 6061 does not care about. Bearing appears only if
+  the joint SLIPS - and section 5 has it held by friction - but even
+  then:
+
+    design     40 N per bolt ->   1.0 MPa on the sheet, 272x
+    shove     129 N per bolt ->   3.3 MPa on the sheet, 85x
+
+7. EDGE DISTANCES
+------------------------------------------------------------------------
+                                      to edge   x hole 
+  mast bolt to the flange's edge       15.0 mm    2.27  ok
+  mast bolt to the pad's front edge    15.0 mm    2.27  ok
+  mast bolt to the pad's side edge     55.0 mm    8.33  ok
+  cross-bar deck bolt to its X edge    12.0 mm    1.82  ok
+  cross bolt to the tube's corner      11.0 mm    1.67  ok
+  cross bolt to the tube's foot        10.0 mm    1.52  ok
+
+  tear-out toward the pad's nearer free edge - its rear runs on into
+  the stem: 140 mm2 at 159 MPa gives 22.4 kN against 129 N of shove
+  shear per bolt - 174x.
+
+8. THE SHROUD - deck 2's support
+------------------------------------------------------------------------
+  printed PETG, 68 square in 3 mm walls, standing on the flange
+  on four feet screwed into its thread, with deck 2 screwed onto its
+  top at Z 250 (ADR-0027). Nothing else loads it. deck2-fixing.py
+  holds both to a 515 N hand pressing down anywhere on deck 2.
+
+THE MARGINS AGAINST THE TARGETS - every link to the floor
+------------------------------------------------------------------------
+  each link at its worst heading, 0 straight ahead: the plug's in the
+  design moment from that heading, the plates in that heading's own
+  free-standing tip, doubled, and under the held shove on the
+  restraint that reaches it (deck-load.py, Case 5).
+
+  link                                              design, at       shove, at
+  cross bolts, fore-aft push                       4.0x   0 deg    1.26x   0 deg  test
+  cross bolts, sideways push                       4.1x  90 deg    1.27x  90 deg  test
+  tube, above the plug                             4.5x  45 deg    1.41x  45 deg  -
+  tube, front and rear holes                       3.7x 142 deg    1.16x 142 deg  -
+  tube, side holes                                 3.7x  52 deg    1.15x  52 deg  -
+  tube, the cable window                           3.6x  35 deg    1.12x  35 deg  -
+  spigot at the flange                             8.6x  45 deg    2.70x  45 deg  -
+  flange, as a T-stub                              8.7x  45 deg    2.71x  45 deg  FEA
+  mast bolts, separation                           6.1x  45 deg    1.90x  45 deg  test
+  mast bolts, slip                                40.6x     any   12.68x     any  test
+
+  weakest in the design case: tube, the cable window, 3.6x - target 3.0x, met
+  weakest under the shove:    tube, the cable window, 1.12x - target 1.0x, met
+
+  below the flange, each base plate on the couple's way to the floor,
+  against the base plates' own pair (ADR-0019), 3x and 1.0x:
+
+  deck 1 at the pad's edge, nominal               5.84x  34 deg    1.53x  89 deg  FEA
+  deck 1 at the pad's edge, near half             3.79x  30 deg    1.06x  69 deg  FEA
+  the pad and stem with deck 1                    7.98x 127 deg    1.51x  90 deg  FEA
+  the cross-bar at the stem's edge                3.93x 127 deg    1.14x 118 deg  FEA
+  the dropout plates, at their bracket's bolts    5.43x 127 deg    1.58x 118 deg  FEA
+  the tabs, in bearing                           46.75x 127 deg   13.62x 118 deg  FEA
+  the tie bracket's heel                        142.15x   0 deg    5.82x  62 deg  FEA
+  the tie bracket's upright leg                   7.01x 127 deg    2.04x 118 deg  FEA
+  the tie bracket's bolts, separation            11.52x 127 deg    3.36x 118 deg  test
+  the cross-bar along the pack's rows            2.81 to 5.94x   0.88 to 1.87x  FEA
+
+  at a wall behind, the tyres held by a stop too tall to climb
+  (restrained-push.py, 4e), each base plate a tyre's share crosses
+  to the cross-bar: in the design case the free-standing robot
+  sliding out from the wall, its tyres gripping, x2, the worse of
+  straight back and across; under the shove the stop's push on one
+  tyre alone, at every heading of the rear half:
+
+  the dropout's slot                             77.94x 180 deg    6.52x 180 deg  FEA
+  the dropout, twisted                           15.11x 180 deg    1.26x 180 deg  FEA
+  the dropout beside its slot                    19.73x 180 deg    1.65x 180 deg  FEA
+  the dropout, bent out of its plane              6.74x  90 deg    1.85x  90 deg  FEA
+  the tabs on their notches' ends                88.38x 180 deg    7.39x 180 deg  FEA
+  the tabs on their notches' sides               41.78x  90 deg    8.69x  90 deg  FEA
+  the tie bracket's upright leg                   7.54x  90 deg    1.36x 141 deg  FEA
+  the cross-bar, in its plane                   196.40x 180 deg   16.43x 180 deg  FEA
+  the cross-bar, out of its plane                 4.84x  90 deg    1.65x  90 deg  FEA
+  forward of the cross-bar the stop's couple goes on through the
+  stem and deck 1, straight back at 1.54x, at X -120, above the pad
+  and stem's own row under the held shove, 1.51x.
+
+  weakest in the design case: deck 1 at the pad's edge, near half, 3.79x - target 3x, met
+  weakest under the shove:    deck 1 at the pad's edge, near half, 1.06x - target 1.0x, met
+  unsettled by hand: the cross-bar along the pack's rows, whose
+  three readings straddle both targets (spine-loads.py); the v3.9
+  FEA, which models its holes, decides it.
+
+  FEA   a hand floor with no stress raiser, which the v3.9 base FEA's
+        far field replaces
+  test  contact, slip or prying, which only the push test settles
+  -     a closed-form section of the column, which no planned FEA
+        meshes
+
+WHAT THIS DOES NOT COVER
+------------------------------------------------------------------------
+  - contact. The cross bolts are credited in bearing only: the spigot
+    bearing on the bore and the clamp's friction are not, and in
+    clearance holes the bolts need not share the load evenly, which the
+    elastic group assumes.
+  - the joint's give. The column's stiffness is taken from a fixed base
+    at its upper cross bolts; the bolts' clearance, the spigot's fit and
+    the flange all add some.
+  - the plates below the flange as plates. The table above carries them
+    by hand, as floors: deck-load.py deck 1's statics, spine-loads.py
+    the T-spine's, the dropouts' and the tie brackets',
+    caster-dropout-fixing.py the brackets' bolts, restrained-push.py a
+    tyre's share at a wall behind. The v3.9 FEA computes them.
+  - the tube's corner radius. Sharp corners are taken, which puts the
+    diagonal's extreme fibre furthest out - the conservative end.
+  - the cable window's edge, round which the hole gathers the stress
+    above its net section. A static check of a ductile tube takes the
+    net section.
+  - fatigue, but for the column's foot: threshold-crossing.py checks its
+    window and its cross-bolt holes under a threshold crossing; the plug
+    and its bolts have none. Nor thread galling, loosening, or whether a
+    thread lock or a locking nut is wanted.
+  - assembly access, beyond the build's own check: it draws the four
+    bolts and their nuts under the pad and finds a socket's room from
+    below clear of every part. The cross bolts are reached through the
+    shroud's windows.
+  - any test. The thread shear area is an approximation, the torque
+    coefficient is assumed, and nothing has been built.

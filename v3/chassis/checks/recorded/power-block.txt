@@ -1,0 +1,222 @@
+WHAT THE BLOCK HAS TO CARRY
+------------------------------------------------------------------------
+  pack 8S: 25.6 V nominal, 29.2 V full, 20.0 V at the LiFePO4 knee
+  drive, continuous   2 x 6.0 N.m off the filed 24 V curve:
+    152.0 W in per motor at 66% and 159 RPM = 304 W for two
+    (an assumed 80% would have said 251 W - 17% low, and above
+     the 69.5% this motor reaches at its very best point)
+
+  drive, peak        !! 18 N.m at 205 RPM IS NOT ON THAT CURVE.
+    at 24 V the motor makes 57 RPM at 18.7 N.m, and its most
+    mechanical output ANYWHERE is 144 W at 13.5 N.m / 102 RPM.
+    18 N.m x 205 RPM would be 386 W out of a motor that has
+    never been measured above 144. So the peak the first version
+    of this study derived was a torque x speed product, not an
+    operating point, and it is WITHDRAWN.
+    the curve's own worst input is 561 W per motor - at 22.8 N.m
+    and 10.2 RPM, which is the END of the test, not a stall,
+    1122 W for two. That is the honest envelope - and the
+    DRIVER's own limit is FILED after all: 15 A per channel
+    continuous, 30 A for 3.0 s. But that is MOTOR-SIDE current
+    and this row is PACK-SIDE watts, so it does not cap it here.
+  everything else:
+    mini PC, SER5 Pro               65.0 W   in  its 19 V 3.42 A supply is 65 W
+    7 in display                     5.0 W   out assumed; on the head
+    LiDAR A1M8                       2.5 W   out assumed; on its pedestal above the skirt
+    D435 depth camera                2.0 W   out assumed; on the mast
+    ToF ring, cliff pair, ESP32      5.0 W   in  assumed
+    driver logic and fans           10.0 W   in  assumed
+    total                           89.5 W
+
+                         at 25.6 V at 20.0 V   at the knee, the worst case
+  continuous               15.4 A   19.7 A
+  peak                     47.3 A   60.6 A
+
+  ! that peak row is NOT a verified ceiling. It is the last row of
+    a 24 V test, at 10.2 RPM rather than a true stall, divided by a
+    20 V pack the test never ran at. Treat it as an order of
+    magnitude, not a rating.
+  -> 61 A. The usual 60 A 8S board no longer has margin over
+     that - the first version of this study said 53 A and called
+     60 A comfortable.
+  !! AND THAT WHOLE SIZING IS AGAINST A DEMAND THE PACK CANNOT
+     MEET. This study said 100 A was the next size up and 40
+     was out, which sized the BMS against what the DRIVE would
+     like. The cell listing caps the pack at 30 to 45 A, so a
+     100 A board is sized for current that cannot physically
+     arrive, and 40 A is only 'out' if the pack is allowed to
+     exceed its own rating. A BMS belongs against what the PACK
+     can deliver, not what the drive can ask for - and if the
+     driver is capped to hold 30 A, 40 A has margin.
+     Sizing it is still the owner's; the BASIS is what changed.
+  !! but this is the most the motor was ever measured drawing, at
+     the end of a torque sweep, and a real peak is brief - and the
+     driver will not hold it. The V4 manual's 2.1 Electrical Index
+     gives 15 A per channel continuous and 30 A for 3.0 s
+     before an Overload fault, so the drive branch is peak-limited
+     AND time-limited. Turning that into a PACK-side amp needs the
+     motor's Kt - which the drawing DOES carry; see below.
+     Regen is still not modelled at all - though 2.1's 75 V
+     overvoltage trip against a 29.2 V full pack is a great deal
+     of headroom - and the BMS has to survive it either way.
+
+  !! AND THE WORST CASE SITS ON THE DRIVER'S MINIMUM INPUT.
+     Every 'at 20.0 V' figure above is the LiFePO4 knee. 2.1 puts
+     the driver's minimum input at 20 V - the same number - with
+     its undervoltage trip 4 V lower. So the worst case this
+     study computes is the last volt the driver is rated for, and
+     nothing in this repo says the pack may not go below it.
+
+  !! AND THE CELLS' OWN RESISTANCE STRADDLES THAT MINIMUM.
+     The 32140 listing gives 1.8-3.0 mohm a cell, so 14.4-24.0
+     mohm for the string. THE REPO NEVER SAYS WHETHER ITS 20.0 V
+     IS OPEN-CIRCUIT OR UNDER LOAD, and that gap is now:
+       at  19.7 A   sag 0.28 to 0.47 V
+       at  50.1 A   sag 0.72 to 1.20 V
+       at  60.6 A   sag 0.87 to 1.45 V
+     Read as open-circuit, the terminal under load is BELOW the
+     driver's 20 V minimum in every one of those rows. Read as
+     loaded, the cells are still above 2.5 V and the pack has
+     usable charge left. Those are different robots, and the
+     difference is which number the BMS cuts off on.
+
+  !! AND THE PACK CANNOT GIVE THE PEAK. 8S1P, so one string
+     carries all of it: 2C to 3C is 30 to 45 A
+     continuous, against 50.1 A at the motor's rated peak and
+     60.6 A at the curve's end. Both are over even the optimistic
+     45 A, and the listing states NO pulse rating at all.
+     The pack is the tightest thing in this chain - tighter than
+     the driver, tighter than the motor. branch-protection.py
+     says what that does to the fuse; the fix is not a fuse, and
+     pack-architecture.py prices the ones that are.
+
+  !! AND THE MOTOR BINDS BEFORE THE DRIVER DOES.
+     The drawing's back-EMF constant is 0.133 V/RPM, so Kt is
+     1.270 N.m/A. The driver's 15 A rated is then 19.05 N.m per
+     wheel - MORE than the motor's own 18 N.m peak, which needs
+     only 14.17 A. Neither driver current is the binding limit.
+     THAT Kt IS A WORKING FIGURE: the motor's torque per amp of
+     driver current is UNMEASURED (vendor_specs.py). At the
+     drawing's own 18 A for 18 N.m, 1.0 N.m/A, the driver's 15 A
+     is 15.00 N.m, under the motor's peak, and the driver binds
+     first; caster-stability.py carries the range.
+     AND THE ROW THE ENVELOPE COMES FROM IS OFF THE MOTOR'S
+     RATING. 22.76 N.m is 26% above the drawing's 18 N.m peak,
+     needing 17.92 A. The nearest row that is ON the rating is
+     18.71 N.m, and two motors plus hotel there draw 39.1 A at
+     25.6 V and 50.1 A at 20.0 V - against the 60.6 A above.
+     THIS IS NOT A NEW RECOMMENDATION. Sizing the BMS is the
+     owner's, and Kt carries the vendor's own +/-10%, which
+     nothing here propagates. It is reported because the number
+     the 60.6 A rests on is a test point the motor is not rated
+     for, and until today nothing said so.
+
+DOES A BLOCK LIKE THAT FIT THE RESERVED BOX?
+------------------------------------------------------------------------
+  reserved  X 105..228  Y 95..200  Z 160..230  = 123 x 105 x 70 mm
+
+  part                               L x W x H               kg
+  BMS, 8S common port                100 x  60 x  15   0.150
+  active balancer, 8S                 85 x  55 x  15   0.080
+  main contactor                      45 x  40 x  45   0.120
+  precharge R + relay                 50 x  25 x  25   0.050
+  DC-DC 24 to 19 V                    65 x  50 x  25   0.120
+  DC-DC 24 to 5 V                     50 x  30 x  15   0.050
+  busbars + terminals                 80 x  30 x  20   0.100
+  mounting plate, standoffs, wiring  no footprint         0.150
+  total                                                   0.820   reserved 0.900, -0.080
+
+  plan area wanted 20875 mm2 against 12915 mm2 of box floor - 1.62x.
+  one layer, laid out in rows across the 123 mm width:
+    BMS, 8S common port                                         60 deep
+    active balancer, 8S                                         55 deep
+    main contactor, precharge R + relay                         40 deep
+    DC-DC 24 to 19 V, DC-DC 24 to 5 V                           50 deep
+    busbars + terminals                                         30 deep
+  needs 251 mm of depth against 105. It does NOT fit flat.
+
+  two layers, splitting on height - the box is 70 mm tall:
+    lower  BMS, 8S common port, DC-DC 24 to 19 V, DC-DC 2 158 deep, 45 tall
+    upper  active balancer, 8S, busbars + terminals, prec 118 deep, 25 tall
+  stacked height 70 mm against 70 available.
+  -> even two layers do not fit, in the RESERVED box
+     (rows only, no rotation - a proper search follows below)
+
+  WHAT SQUARE TRAY DOES TAKE IT, IN TWO LAYERS
+    105 x 105 x 70  this search found none - not a proof of none
+    123 x 123 x 70  70 mm stacked, 3 + 4 parts
+    125 x 125 x 70  60 mm stacked, 2 + 5 parts
+    145 x 145 x 70  60 mm stacked, 1 + 6 parts
+  ! an earlier version of this study projected a 55% area
+    utilisation and concluded the deck corner was 25% short. That
+    was the utilisation figure doing all the work, and the
+    projection is withdrawn either way.
+    the eight bare rectangles DO fit the corner box, 175 x 115,
+    in two layers.
+
+  BUT A TRAY IS A RECTANGLE, AND AREA IS THE WRONG THING TO MAXIMISE
+    at the corner's 175 mm width the shallowest tray this
+    search finds, from the reserved depth up, is 105 mm deep:
+    60 mm stacked, 2 + 5 parts.
+    the largest-AREA box is 115 deep, 10 mm more than that.
+    AND THE DECK HAS A PLACE FOR IT, at X 60..235 Y 103..208,
+    keeping 3 mm to the deck edge AND 3 mm to every neighbour,
+    which the corner search above does not ask for at all.
+    reserved today is 123 x 105 at X 105..228: the tray
+    wants 52 mm more width and no more depth, shifted 45 mm in X.
+
+    10 X stations take it, so it has room to move. The first
+       lands 0 mm from the column base plug's front face
+       at X 60, the searches' west bound; the wheel wells
+       are behind the drive axle, their front end at X -98,
+       so the deck runs on at full width west of it.
+       Ask for the same 3 mm in X too and 7 station(s) still do.
+
+  !! but a packing is not a wiring layout: no bend radius, no
+     connector overhang, no service access, and no separation
+     between the pack's 29 V and the 5 V side. The stacked height
+     is also exactly the 70 mm the box gives it over its tray.
+     This is a geometry result, not a feasible build.
+
+SO WHERE DOES IT GO?
+------------------------------------------------------------------------
+  two layers in a 175 x 105 x 70 tray at X 60..235
+  Y 103..208. The reserved 123 x 105 wants 52 mm more width and
+  no more depth, and the deck has somewhere to put that.
+  10 stations take it with 3 mm to everything: a margin, but
+  it does NOT say the block has been placed. Nothing here is
+  decided.
+
+  the largest clash-free box on that corner of the deck, keeping
+  3 mm to the edge, is X 60..235 Y 100..215 = 175 x 115.
+    20125 mm2, and two layers in it: 60 mm stacked, 1 + 6 parts
+    reserved today is 123 x 105 = 12915 mm2, 7210 mm2 less
+
+  what bounds it on three sides:
+    west   the searches' bound, the column base plug's front face at X 60;
+           the wheel wells are behind the drive axle, from X -98,
+           so this side is not boxed in by the deck any more
+    east   the deck edge, where the front arc turns in
+    south  the column's cables' reserved room, out to Y 100 at X 34..102, Z 227..247
+  -> so the block is NOT one flat tray - that much stands.
+     It is two levels in 175 x 105, and the deck has 10
+     stations for it with 3 mm to the edge and to every
+     neighbour, now its tray stands above the skirt's foot
+     flange. What has to change is the reserved box's shape,
+     not the deck.
+
+WHAT IS STILL NOT ANYWHERE
+------------------------------------------------------------------------
+  - the charge port and its inlet - no position, no mass, no current
+  - the main switch and an e-stop, which belong on the skirt, not here
+  - regen: the pack has to absorb braking energy or the driver has to
+    dump it, and neither a brake resistor nor a limit is modelled
+  - thermal: of 393 W drawn continuously, about 92 W becomes heat INSIDE
+    the skirt - 80 W of hotel load that is actually in there plus 12 W
+    of driver loss at an ASSUMED 96%. The motors hang outside, and the
+    display, LiDAR and depth camera are on the mast; an earlier version
+    of this study counted all of them and said 140 W. ADR-0004 has just
+    put an aluminium deck under it. skirt-thermal.py turns this into a
+    temperature; there is still no vent and no fan.
+  - per-branch fusing, earth bonding to that aluminium deck, and whether
+    a live terminal can reach it

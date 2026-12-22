@@ -22,7 +22,7 @@ The repository root is the colcon workspace. Several docs and the agent's
 `.env.local` lookup assume `~/orbibot_ws`:
 
 ```bash
-git clone https://github.com/jewel-nath/orbibot-v1.git ~/orbibot_ws
+git clone https://github.com/jewel-nath/orbibot.git ~/orbibot_ws
 cd ~/orbibot_ws
 ```
 

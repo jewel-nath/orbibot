@@ -1,0 +1,54 @@
+THE LIDAR'S MOUNT - ADR-0024, computed, not tested
+==========================================================================
+  a push of 515 N across the LiDAR at Z 283.3, its body's middle,
+  30.3 mm over the adapter's underside - the restrained shove,
+  params.SHOVE_N, taken as the worst a hand or a knock puts on it.
+
+THE LIDAR'S OWN SCREWS - its four M2.5 legs, up through the adapter
+--------------------------------------------------------------------------
+  shear 129 N each; the worst pull 182 N, the push at 100 deg
+  an M2.5 class 8.8 is proofed at 1966 N; the thread in the LiDAR's
+  legs is the seller's, and 3 mm of it is ASSUMED.
+
+THE ADAPTER'S BOLTS - four M4, down through BaseLid_F and the
+pedestal's flange to nuts on washers under it
+--------------------------------------------------------------------------
+  shear 129 N each, against its sleeve bearing on 3 mm of PETG,
+  1080 N: 8.4x
+  the worst pull 195 N, the push at 0 deg, against the washer
+  under its nut pulling through the flange, 2937 N: 15.1x; the bolt
+  is proofed at 5092 N
+
+THE PEDESTAL ALONE - the bound where the lid takes none of it
+--------------------------------------------------------------------------
+  a 70 mm tube, 3 mm wall, 111 mm tall from deck 1: 7.5 MPa
+  at its foot, across the layers of a part printed standing, against
+  25 MPa: 3.3x
+  a foot bolt holds 2937 N, and 2289 N applied once its tab pries
+  pushed forward, it tips about its front edge, 79 mm from the
+    foot bolts: 480 N each against 2289 N, prying included: 4.77x
+  pushed rearward, it tips about its tab's rear edge, 12 mm from the
+    foot bolts: 3161 N each against 2289 N, prying included: 0.72x
+  -> the pedestal alone does not hold a push rearward; the lid does,
+     since the adapter clamps the flange to BaseLid_F, and the lid
+     carries a push in its own plane to the skirt.
+
+THE LID MOVING OVER DECK 1 - what the pedestal takes
+--------------------------------------------------------------------------
+  the tube, its foot held: 1558 N/mm at the flange (E 2000 MPa)
+    the tube                             2285 N, the lid 1.47 mm
+    the foot, the lid moving forward     3258 N, the lid 2.09 mm
+    the foot, the lid moving rearward     495 N, the lid 0.32 mm
+  -> the pedestal holds the lid's movement over deck 1 at the LiDAR
+     up to 1.47 mm forward, as a wall straight back moves it, and
+     0.32 mm rearward. The skirt FEA does not model the pedestal,
+     and is to report that movement.
+
+WHAT THIS DOES NOT SETTLE
+--------------------------------------------------------------------------
+  - the LiDAR's own strength and its legs' thread: the seller's.
+  - where its cable leaves its board, ASSUMED under the pod.
+  - the lid's movement at the LiDAR under a wall, which the skirt
+    FEA is to report; the pedestal's foot is held only partly, so
+    a held foot is the stiff bound.
+  - PETG at 45 and 25 MPa is ASSUMED, and nothing here is tested.

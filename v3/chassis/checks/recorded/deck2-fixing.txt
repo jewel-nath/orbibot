@@ -1,0 +1,62 @@
+
+========================================================================
+  DECK 2 AND THE MAST SHROUD UNDER A HAND PRESSING DOWN
+========================================================================
+  515 N on a 100 mm hand, anywhere on deck 2: 465 placements a
+  quadrant, 5 mm apart, what hangs past its edge on the lid.
+  deck 2 199.6 square x 8 mm, printed 5 layers of skin and 30 %
+  infill, on the shroud's 68 mm square top; 4 x M3 x 10 button
+  heads at +-27 into inserts, each filling 5.5 mm of one;
+  4 x M4 feet at X +-25, Y +-41 into the plug's flange.
+
+------------------------------------------------------------------------
+  1. DECK 2 BENT OVER THE SHROUD'S EDGE
+------------------------------------------------------------------------
+  worst with the hand's centre at X 55, Y 55: 14.8 MPa at the
+  shroud's edge, on the strip under the hand, against 45 MPa
+  along the layers it prints flat in: 3.0x.
+
+------------------------------------------------------------------------
+  2. DECK 2 ROCKED ON THE SHROUD'S EDGE, HELD BY ITS SCREWS
+------------------------------------------------------------------------
+  the most any screw takes: 90 N. Against it:
+    the insert, 5.7 mm in the shroud       697 N    7.7x
+    the washer through deck 2's 2.6 mm    1485 N   16.5x
+    (4.0 mm under the counterbore, 2.0 solid and the rest 30 %)
+
+------------------------------------------------------------------------
+  3. THE SHROUD'S WALLS, WHERE EVERY FACE HAS ITS WINDOW
+------------------------------------------------------------------------
+  four corners, 372 mm2, I 315140 mm4: at worst 6.90 MPa, the hand
+  down and its levers about both axes, against 25 MPa across
+  the layers it prints standing in: 3.6x.
+
+------------------------------------------------------------------------
+  4. THE SHROUD ROCKED ON ITS FOOT, HELD BY ITS FEET
+------------------------------------------------------------------------
+  the most any foot takes: 92 N. Against it:
+    the washer through its 3 mm tab      2937 N   31.8x
+    its thread in the plug's 6061         6004 N     65x
+
+------------------------------------------------------------------------
+  AGAINST ADR-0027's 1.0x
+------------------------------------------------------------------------
+  deck 2 in bending               3.0x  ok
+  an insert pulled out            7.7x  ok
+  a head through deck 2          16.5x  ok
+  the shroud's walls              3.6x  ok
+  a foot's tab                   31.8x  ok
+  a foot's thread                65.0x  ok
+  the least is deck 2 in bending, at 3.0x.
+
+------------------------------------------------------------------------
+  WHAT THIS DOES NOT DO
+------------------------------------------------------------------------
+  no FEA: the plate rocks as a rigid body and bends as a strip the
+  hand's width, both conservative. A pull up on deck 2 is not a
+  case, and the lid plates round it take nothing. PETG at 45 MPa
+  and 25 across its layers, the insert and its length, are
+  ASSUMED. The shroud's top plate is a ceiling 11 mm deep round the
+  column; standing, it prints on support, and the insert blocks
+  under it fall at 45 degrees so they need none.
+========================================================================

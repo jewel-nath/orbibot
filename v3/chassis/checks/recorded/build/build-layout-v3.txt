@@ -1,0 +1,624 @@
+# build/build-layout-v3.py recorded 2026-10-13 by checks/record-build.py
+# inputs build/build-layout-v3.py=d73f3045e510 build/v3/__init__.py=aad9b60ab72a build/v3/base_shell.py=f0bd9d5bc182 build/v3/bumper.py=b935014b8794 build/v3/casters.py=96ffaa768902 build/v3/decks.py=2bda97f0134e build/v3/drive.py=f69b63c216f4 build/v3/dxf.py=54d9ac22f526 build/v3/fixings.py=4a35a94fcefb build/v3/flat.py=726ba88f84c4 build/v3/head.py=9949d8141331 build/v3/hold_downs.py=8969d8033f98 build/v3/mast.py=fa7023dae530 build/v3/mast_foot.py=25a41a74eb91 build/v3/palette.py=94d0e38beeb9 build/v3/payload.py=590f982c370e build/v3/rear_guard.py=eb487bc8728c build/v3/sensors.py=8e4b85ebfdc9 build/v3/shapes.py=8dd5b2524264 build/v3/tilt_fork.py=3177531cddfe build/v3/tool_paths.py=5a427012e610 decisions.py=681545ec6c03 fcstd_gui.py=dfdebe2ac17c params.py=8c0b89e566fd part_mass.py=fefda98de6b5 studies/mast-foot-fixing.py=244b4a79c1a5
+  lid plate          2363.86 cm2, 709.157 cm3, 0.900629 kg; Z 250.0..253.0
+  column plug        0.309 kg; CG Z 1058.2 mm
+  plug cross joint   8 M4 x 8, Z 1063.50 / 1019.50, thread 6.00 mm, each filling 5.80
+  base plug          0.644 kg; 120 mm square x 10 mm flange, spigot to Z 225
+  base cross joint   16 M6 x 12, front and rear Z 164 / 215, sides Z 156 / 207,
+                     thread 10.00 mm, each filling 9.80
+
+==============================================================
+  chassis-layout-v3
+==============================================================
+  objects            251 parts, 27 reserved volumes
+  column             fixed 926 mm, head tilts -20/+10 deg
+  total mass         28.6 kg   (all of it modelled geometry)
+  CG height          248 mm
+
+  where the mass is                    kg   %mass  %moment    its Z
+  drive + running gear              10.43   36.4%    13.5%     92 mm
+      hub motor + tyre    x2         7.50   26.2%     9.1%     86 mm
+      caster + swivel     x2         1.30    4.5%     1.6%     88 mm
+      dropout + axle spacer x2       0.28    1.0%     0.4%     91 mm
+      T-spine                        1.09    3.8%     2.0%    127 mm
+      dropout tie bracket x2         0.26    0.9%     0.4%    113 mm
+  structure                          7.61   26.6%    17.3%    161 mm
+      deck 1                         3.93   13.7%     7.4%    133 mm
+      base skirt, 8 panels + sleeves   1.57    5.5%     4.3%    195 mm
+      base lid, 8 plates + sleeves   0.92    3.2%     3.3%    251 mm
+      rear guards x2 + inserts       0.17    0.6%     0.3%    123 mm
+      front bumper                   0.30    1.0%     0.4%     95 mm
+      column base plug, 6061         0.64    2.2%     1.4%    159 mm
+      shroud + sleeves + inserts     0.08    0.3%     0.2%    208 mm
+  column + mast cover                1.26    4.4%    11.5%    645 mm
+      column tube + rivnuts          0.76    2.7%     6.6%    612 mm
+      mast cover, 3 segments         0.46    1.6%     4.5%    695 mm
+      rear cable channel, 3 pieces   0.04    0.1%     0.4%    696 mm
+  power + compute                    5.73   20.0%    14.9%    184 mm
+      8S LiFePO4 + tray and bars     2.81    9.8%     6.8%    172 mm
+      mini PC + tray and frame       0.63    2.2%     1.5%    173 mm
+      control shelf + plate          0.70    2.4%     2.2%    218 mm
+      power block + tray             0.90    3.1%     2.4%    190 mm
+      deck 2, waist plate            0.20    0.7%     0.7%    254 mm
+      ZLAC8015D + upright            0.50    1.7%     1.3%    182 mm
+  sensors + head                     2.84    9.9%    40.4%   1009 mm
+      ToF x2 + cliff pair x2         0.05    0.2%     0.1%    155 mm
+      cliff blocks x2 + sleeves      0.01    0.0%     0.0%    126 mm
+      head shell                     0.31    1.1%     5.2%   1198 mm
+      7in display panel              0.30    1.0%     5.1%   1215 mm
+      speaker                        0.35    1.2%     5.5%   1125 mm
+      camera + mics                  0.15    0.5%     2.7%   1292 mm
+      tilt servo                     0.30    1.0%     5.1%   1200 mm
+      tilt fork + 6061 plug + sleeves x4   0.90    3.1%    13.8%   1084 mm
+      RPLIDAR A1M8 + adapter + pedestal   0.37    1.3%     1.3%    256 mm
+      RealSense D435 + bracket       0.10    0.3%     1.5%   1046 mm
+  fasteners                          0.77    2.7%     2.5%    229 mm
+      under deck 1, the spine's      0.23    0.8%     0.4%    124 mm
+      skirt and pedestal feet        0.07    0.2%     0.1%    139 mm
+      the rear guards'               0.01    0.0%     0.0%    131 mm
+      deck 1's hold-downs            0.10    0.3%     0.2%    171 mm
+      the cliff blocks'              0.01    0.0%     0.0%    123 mm
+      lid and LiDAR adapter          0.19    0.7%     0.7%    250 mm
+      shroud and deck 2              0.02    0.1%     0.0%    175 mm
+      column, fork and D435          0.15    0.5%     1.0%    458 mm
+
+  A part above Z 248 lowers the CG when lightened; below, it raises it.
+
+  CG fore/aft        X +143.3 mm from the drive axle  -  the support below is measured from it
+
+  support            over every caster heading, the CG stands 166.1 mm inside its side
+                     edge, 211.7 inside its front and 143.3 inside its rear, the drive axle
+  tip sideways       33.8 deg   (tips at 6.58 m/s2), over the slanting side edge
+  collision          0.8 m/s stopped dead in 50 mm (ASSUMED): 6.4 m/s2
+  tip forward        40.5 deg   (needs 162mm at 6.4 m/s2, has 212) OK
+                     against the rigid wall, 50.1 mm of front support to spare
+                     at the 0.75 m/s cruise cap, 5.6 m/s2: needs 142mm, 69.7 mm to spare
+                     front caster is at 215, but it TRAILS 40
+  tip rearward       30.0 deg over the drive axle, against the 27 ADR-0030 keeps
+  swept radius       495 mm  (990 dia)  set by Deck1
+  caster reach       521 mm while it swivels to follow  (1043 dia)
+  turning circle     1043 mm about the drive axle's middle, set by the casters' swing; with
+                     the bumper band's reserved room, more: its section below
+  corner radius      150 mm  -  square corners would be 541 (1082 dia)
+  bumper             30 mm travel  ->  4.0 m/s2 not 6.4, so it needs 101mm not 162
+
+  axle Z             86.5     wheel top Z 173.0
+  deck top Z         136.0     arch height 43.0
+  ground clearance   130.0 mm under deck 1; in the belly, X -120..124 inboard of the
+                     dropouts, the lowest is StemBolt_1 at Z 112.6
+  width over tyres   424 mm   base 580 x 500
+
+  drive wheels       moved to the top, middle and bottom of the +-5 mm slot, the least
+                     true gap from what turns, top / middle / bottom:
+    tyre             to deck 1 4.00 / 6.24 / 8.69; to the foot flange 4.44 / 6.80 / 9.32
+    inboard end      to deck 1 8.60 / 8.60 / 8.60; to the foot flange 24.80 / 27.28 / 29.96
+    cover            to deck 1 22.00 / 24.24 / 26.69; to the foot flange 7.40 / 7.47 / 9.53
+                     against 4; moved, the wheels meet nothing
+    the cover        12.6 past the tyre's face: a 68.5 radius flange for 2.0, then a
+                     cone from 55.5 to 48.5; the vendor's drawing and STEP
+    the inboard end  19.0 past the tyre's inboard face: a 68.5 radius flange for 2.0,
+                     a cone from 55.5 to 48.5 out to 14.4, then the bearing boss
+                     from 25.0 to 18.0; the vendor's STEP
+    near the wheels  every fixed part within twice that gap of the left one, at any setting:
+                     RearGuard_L 4.00 off the cover; Deck1 4.00 off the tyre;
+                     BaseSkirt_BL 4.44 off the tyre
+    tie bolts        4 x M6 x 20, each tip 0.60 past its nut and 6.60 short of
+                     the plane of the inboard end's face, 9.82 off the end itself
+                     the usual M6 x 25, two threads past the nut, not drawn: its tip
+                     5.60 past it, 1.60 short of that plane and 6.20 off the end itself
+  tyres in plan      L 11.6 mm  R 11.6 mm inside the outline, against 10
+  skirt foot flange  14 mm inboard, Z 136..139 - fouls nothing on deck 1
+  flange ON deck 1   FL 100%  L 100%  BL 50%  B 100%  BR 50%  R 100%  FR 100%  F 100%
+  skirt foot bolts   22, each on deck 1 out to its washer, at least 2 a panel:
+                     FL 3 L 4 BL 2 B 2 BR 2 R 4 FR 3 F 2
+  casters            128 mm tall on a 2 mm shim, wheel 100 x 32 trailing 40
+  caster stems       boss + 5 mm under deck 1  FL 100%  FR 100%  OK
+  skirt lid seat     14 mm inboard, Z 247..250 - fouls nothing under the lid
+  the lid lands on   330 cm2 - 79 on the wall top, 251 on the seat
+  nearest to the seat LidarPedestal at 16.0 mm off the inner face, so 2.0 mm clear of a 14 mm seat
+  printed parts      35, each square on the 256 mm bed
+  base shell         printed X x Y x Z, mm, each panel and plate:
+    FL  panel 150.0 x 165.0 x 114.0    plate 165.0 x 165.0 x   3.0
+    L   panel 255.0 x  18.0 x 114.0    plate 240.0 x 190.0 x   3.0
+    BL  panel 205.0 x 190.0 x 114.0    plate 205.0 x 205.0 x   3.0
+    B   panel  18.0 x 135.0 x 114.0    plate 180.0 x 120.0 x   3.0
+    BR  panel 190.0 x 205.0 x 114.0    plate 205.0 x 205.0 x   3.0
+    R   panel 255.0 x  18.0 x 114.0    plate 240.0 x 190.0 x   3.0
+    FR  panel 165.0 x 150.0 x 114.0    plate 165.0 x 165.0 x   3.0
+    F   panel  18.0 x 215.0 x 114.0    plate 200.0 x 200.0 x   3.0
+
+  interference       no two parts meet by more than 0.01 mm3, but 5 known:
+      RearGuard_L      RearGuardInserts    92.40 mm3, 4 inserts' melt rings
+      RearGuard_R      RearGuardInserts    92.40 mm3, 4 inserts' melt rings
+      MastShroud       ShroudInserts       92.40 mm3, 4 inserts' melt rings
+      HeadShell        HeadSpeaker         83.61 mm3, placeholder, in the shell's round
+      HeadShell        HeadCamera          82.49 mm3, placeholder, in the shell's round
+                     a fastener and a part: the drawn fasteners' check
+
+  bumper band        RESERVED, not designed: 30 mm travel, a 4 mm band,
+                     5 mm off the skirt at full stroke, its face 39 mm off at rest;
+                     one piece wrapped 90 deg round each front corner, on slides
+                     along X, each end running on along the side as a 55 mm
+                     tail in a guide on the side panel (ADR-0034)
+    its room         its wall and tails at rest swept back through the stroke, exactly:
+                     the front from Z 60, the corners and tails from deck 1's top,
+                     Z 136, to Z 150; each tail at X 95..150 at rest and 65..120
+                     at full stroke, at Y +-285..289
+    each room clears the casters' sweep / the cliff bodies at every aim / their
+                     view / the ToF windows / the side windows, mm; fouls:
+      BandSpace       8.0 / 5.5 / 0.5 / 32.0 / 39.7; nothing
+      BandSlides      6.7 / 4.5 / 0.5 / 52.0 / 180.4; nothing but the placeholder it replaces
+      BandSlides_L    8.0 / 12.1 / 23.7 / 91.8 / 110.9; nothing
+      BandSlides_R    8.0 / 12.1 / 23.7 / 91.8 / 110.9; nothing
+      BandGuide_L     33.7 / 221.2 / 224.2 / 286.4 / 20.0; nothing
+      BandGuide_R     33.7 / 221.2 / 224.2 / 286.4 / 20.0; nothing
+    the view         each front cliff sensor's, from anywhere on its face, is cut
+                     from the band's room, the springs' room and the placeholder at
+                     21 aims across 15..20 deg, the face grown 0.5 mm; at 41 aims,
+                     every one between included, it clears them by 0.47 / 0.47 / 0.47 mm
+    the passage      578 mm, set by the band: twice its room's 289.0 at rest,
+                     against the casters' 261.4 and the skirt's 250; the target 600
+    turning circle   1068 mm about the drive axle's middle with the band, its room
+                     533.8 mm out at each front corner, at rest, 16.9 deg round it: the
+                     wrap past that adds nothing; the parts alone 990, the casters'
+                     swing 1043
+    its corners      from Z 136, 8.0 mm over the casters' sweep, which stops at
+                     their mounting face, Z 128
+    each notch       on each front cliff sensor's line, at the band's back at full
+                     stroke, X 305, the room's bottom stands at Z 109.84, 0.83 over
+                     params.band_notch_z()'s 109.01, the view's forward edge from
+                     its face's front edge at 20 deg; at its bottom edge, Z 60, over
+                     the whole stroke, the view spans Y +-60.2..117.8,
+                     params.band_notch_span(),
+                     and the room is cut from +-59.7 to the front face's end, +-100.0:
+                     40.3 mm
+    each tail        inside the band's room at every stroke
+    each guide       on its side panel, X 95..120, where the tail always is, from
+                     the panel's face at Y +-250 out to the tail at +-285, Z 136..150:
+                     against the tail's inner face over 25.0 mm at every stroke;
+                     touching only BaseSkirt_L and Deck1; nearest fixing SkirtBolt_L1,
+                     5.0 mm; nearest other part but a fixing SkirtSleeves, 7.0 mm
+    sensing          the band one rigid body guided in Y and Z at two stations
+                     along X, the corner slides' bushing at X 276.0 and the end
+                     guides' at X 107.5, 168.5 apart (params.band_trip()); the
+                     push square to its face, as many times a head-on push at its
+                     centre at the guides' Z 143 as it takes to drive it back,
+                     the guides at mu 0.2 / 0.4 and the face at mu 0.0 / 0.5, all
+                     ASSUMED; at the guides' Z 143, then at the face's bottom,
+                     Z 60 across the front and 136 round the corners:
+      guides' mu        0.2   0.2   0.4   0.4 |   0.2   0.2   0.4   0.4
+      face's mu         0.0   0.5   0.0   0.5 |   0.0   0.5   0.0   0.5
+      centre, Y 0      1.00  1.21  1.00  1.54 |  1.25  1.59  1.65  3.90
+      phi 0, Y 100     1.31  1.70  1.90  5.69 |  1.77  2.56  7.62  jams
+      phi 30           1.64  2.33  2.81  8.05 |  1.68  2.39  3.06 11.48
+      phi 45           2.13  7.07  4.32  jams |  2.19  7.38  4.81  jams
+      phi 60           3.38  jams 11.00  jams |  3.48  jams 13.45  jams
+      phi 75          15.24  jams  jams  jams | 16.30  jams  jams  jams
+                     past 78.7 / 52.1 / 68.2 / 41.6 deg round a corner it jams,
+                     at the guides' height, and 78.5 / 51.9 / 67.5 / 41.0 at the corner's
+                     bottom: there it guards and does not sense
+    on the slides    alone, without the end guides, on the 12 mm bushing
+                     their room allows behind its rod's 30 mm stroke:
+      centre, Y 0      1.00  jams  1.00  jams |  jams  jams  jams  jams
+      phi 0, Y 100     jams  jams  jams  jams |  jams  jams  jams  jams
+      phi 30           jams  jams  jams  jams |  jams  jams  jams  jams
+      phi 45           jams  jams  jams  jams |  jams  jams  jams  jams
+      phi 60           jams  jams  jams  jams |  jams  jams  jams  jams
+      phi 75           jams  jams  jams  jams |  jams  jams  jams  jams
+                     it jams from 0.0 / 0.0 / 0.0 / 0.0 deg round a corner: the
+                     end guides are what let it sense
+
+  front cliff pair   placeholders, no sensor selected (ADR-0034): each body 13 x 25 x 10
+                     hung from its pivot at X 290, Y +-89, Z 124, drawn 15 deg forward;
+                     turned 0 to 20, it stays 3.78 mm under deck 1 and 0.46 inside
+                     its outline, 5.46 off the casters' sweep in plan, at 0 deg,
+                     and meets no part but its own block; nearest CliffBolt_L2, 1.00 mm
+    its block        printed PETG, 4.6 g each, Z 121.0..130, up under deck 1 on 2
+                     M4 x 16 on 12 x 1 washers, through 6061 sleeves the block's
+                     height, flush, into the deck's thread, each filling 6.0 mm of it
+                     from below, its tip at the deck's top; each washer 1.90 mm past
+                     its sleeve's pocket, the two 0.50 mm apart; at X 266.5 / 276.5,
+                     Y +-80.5 / 88.0; under each, its washer's diameter clear to the floor
+                     over the body from its inboard face out, its seat the body's top
+                     and rear faces at its aim, 4.32 thick at its front, X 296.28, at 15
+                     deg; reprinted at 20, 4.00 there, stopped at X 295.49 short of the
+                     body's edge at 296.11; a shoulder 2.00 / 2.00 mm thick behind the
+                     body's rear face, its full height and width; printed deck face
+                     down, with no support
+    over the body    in plan, of deck 1's holes and taps, only
+                     panel F's foot taps at X 289, Y +-75.8 stand over it,
+                     0.95 mm over its inboard edge, each bolt's tip
+                     flush with deck 1's underside; the block stands between them,
+                     5.27 mm thick there, relieved 1.0 deep to r 3.5 round the tip,
+                     1.00 mm off it; the nearest other hole, cliff cable L's, is 25.5 mm
+                     off the body in plan
+                     at 15 / 20 deg it clears the casters' sweep by 4.21 / 4.33,
+                     the slide room by 2.40 / 2.40 and the band's room by 8.7 / 9.5;
+                     each sleeve's pocket 3.12 / 3.29 off the body; its screws 17.5 mm
+                     from the front panel's foot bolts; it meets nothing but its body,
+                     sleeves, screws and deck 1
+    its cable        up through a hole in deck 1 behind the block, 8 mm across,
+                     ASSUMED, a grommet in it, at X 254, Y +-78.5: 2.56 mm off
+                     the block and 4.05 off the casters' sweep in plan; it opens
+                     on nothing above or below
+    its view         from anywhere on its face, a cone 15 deg either side of its
+                     axis, at 21 aims from 15 to 20 deg, meets no part; 0.81 mm
+                     off the casters' sweep, nearest Bumper, 0.47 mm
+
+  rear cliff room    RESERVED, no sensor selected: X -276..-256, Y +-44..76,
+                     Z 114..130, round each pivot at X -266, Y +-60, Z 127;
+                     its rear bottom edge cut to the fall plane at r 83.5, 0.00 off it;
+                     fouls nothing
+    the body         the front pair's 13 x 25 x 10, turned 0 to 20 deg backward,
+                     stays 0.47 mm inside the room, 1.16 inside the fall plane,
+                     0.78 under deck 1 and 4.47 inside the outline
+    it clears        the wells by 69.5, the tyres at either end of the slot by 92.0,
+                     the rear ToF by 63.1 and the T-spine by 16.0 mm; deck 1's
+                     nearest hole, skirt foot BL's, is 19.3 mm off it in plan
+    its view         at 15 to 20 deg meets the floor at X -300.0 to -312.2,
+                     120.0 to 132.2 mm behind the drive tyres' contact, against the
+                     front pair's 148.2 to 160.1 ahead of the front contact patch
+  side windows       X -40..135, 175 mm of each side face, Z 170..210: one panel's
+                     plain wall, no seam, lap, spigot, nut block or fixing in it
+    room             RESERVED 20 mm in from the wall, fouls nothing; nearest it
+                     but the skirt, PowerBlock at 26.0 mm, and the lid nuts'
+                     blocks 16.9 mm above it
+
+  rear guards        ADR-0032, one a side round each drive tyre, PETG at 30 % infill:
+                     X -278.0..-80.0, Y 145..245.8, Z 112..134, 0.081 kg each
+    off what turns   top / middle / bottom of the slot, against 4:
+                     the tyre 4.00 / 4.00 / 4.00, the cover 4.00 / 4.00 / 4.00,
+                     the inboard end 22.00 / 23.26 / 24.78
+    traps            the gap at each edge a finger meets, least-most along it,
+                     top / middle / bottom of the slot, every one reached from below,
+                     some past the guard and some up the strip; past the guard:
+      block behind       4.00 / 5.26-6.24 / 6.78-8.69
+      block in front     4.00 / 5.26-6.24 / 6.78-8.69
+      wall, the tyre     4.00 / 4.00 / 4.00
+      wall, the cover    4.00 / 4.00-7.44 / 4.00-10.99
+                     up the strip inboard of the tyre, between the motor's inboard
+                     end and the guard's blocks, open from the floor to the foot
+                     flange's top to a probe 21.0 / 21.0 mm across behind the axle and
+                     21.0 / 21.0 ahead, top / bottom of the slot:
+      deck 1, rear edge  4.00-6.71 / 6.24-9.20 / 8.69-11.88
+      deck 1, front edge 4.00-6.71 / 6.24-9.20 / 8.69-11.88
+      deck 1, inner edge 8.60-22.73 / 8.60-23.85 / 8.60-25.31
+      rear foot's edge   4.44-5.84 / 6.80-8.29 / 9.32-10.90
+                     the tyre turns past each, but the cover past the wall's pocket
+                     and the motor's inboard end past deck 1's inner edge;
+                     each held to 4, and each goes to the guarding-standard check
+                     before the build (docs/validation-plan.md)
+    the ledge        its top 2.0 under the foot flange, out to the skirt's inner face;
+                     across the well, the widest opening between them 2.00, against 4
+    its wall         29.8 thick beside the tyre, 17.2 behind the cover, 22 tall;
+                     a side push at mid-span closes its 4.00 to the cover at 654 N
+                     ends pinned, 2615 N fixed, the section at 27 / 53 MPa, over its
+                     176 mm span, PETG at E 2000 MPa, part_mass's optimistic end:
+                     on the solid 17.2 section behind the cover all along, not the
+                     printed one at 30 % infill, which these figures do not bound;
+                     shell-fixing.py integrates the drawn section, solid and printed,
+                     thicker past the cover's cone, thinner at the back block's foot;
+                     fixed, it passes PETG's assumed 45 MPa, so the band yields
+                     before its gap closes; no design load is filed
+    the fall plane   held at a rolling radius of 83.5, the tyre's 86.5 less an ASSUMED 3.0:
+                     every point 0.20 mm or more inside it, the least on the cut its
+                     back follows below its trim; at the foot, top / middle / bottom
+                     of the slot, 0.20 / 0.61 / 0.97 at 83.5
+                     of the slot, 1.07 / 1.44 / 1.76 at 86.5
+                     fall-case.py takes the floor at 76.0 deg, at 86.5
+    its foot         behind the tyre 5.88 mm thick, against 4.0
+    its slide        out 105.2 mm sideways, the skirt off and the wheel on at either
+                     end of its slot: meets nothing; the skirt goes on after it
+    reserved rooms   it and its fixings stand in none; the nearest, Res_Socket_DeckBolt_1,
+                     44.4 mm off
+    its inserts      8 x M3, 5.7 long in pockets 6.7 deep; each boss 9.2 mm across
+                     inside its block, the least wall round an insert down its pocket
+                     2.79 mm
+    its screws       8 x M3 x 12 countersunk, flush, filling 5.7 mm of thread,
+                     the tip 0.7 mm short of its pocket's floor; deck 1's edge
+                     7.1 mm off at least, 2.4 x d; the nearest foot
+                     bolt, BL's, 26.28 mm off its countersink's edge against 8,
+                     20.28 off its washer and 24.63 off its tap in plan; 4 under the
+                     foot flange, flush under it
+    their position   an insert up to 0.20 mm off its hole's axis leaves the shank
+                     clear in the 3.4 hole; the head centres in its 6.4 countersink,
+                     so off by that much it seats up to as much proud
+    the inlet        its own solid at its foot covers 11.0 cm2 a side, 21.9 both, of
+                     the wells' plan inside the foot flange's inner edge, its pocket
+                     counted empty; skirt-thermal.py cuts the band, the tyre and both
+                     motor ends at the wells' narrowest plane, each slot setting
+    at tolerance     the tyre 175 x 45, its cover out with its face, wherever the
+                     slot lets the axle stand near either end, up to 0.15 across it:
+                     the least gap from the tyre / its cover to deck 1 3.00 / 22.00,
+                     the foot flange 3.32 / 6.90 and the guard 3.00 / 3.50; printed
+                     at the drawing's tolerance, not held
+    slot play alone  the nominal tyre / cover there: deck 1 4.00 / 22.00, the foot
+                     flange 4.44 / 7.40 and the guard 4.00 / 4.00
+
+  deck 1 holes       22, each its bolt's ISO 273 medium clearance, 2 for the leads
+                     and 2 for the front cliff sensors' cables
+    2 x 13.5  caster stem  M12  edge 4.5 x d; bolt stopped by nothing
+    4 x 6.6   mast foot    M6   edge 19.8 x d; bolt stopped by nothing
+    4 x 6.6   spine        M6   edge 5.8 x d; bolt stopped by nothing
+    4 x 6.6   spine stem   M6   edge 10.6 x d; bolt stopped by nothing
+    8 x 3.4   rear guard   M3   edge 2.4 x d; bolt stopped by nothing
+    the caster stem holes are PENDING THE SELLER: the stem is assumed
+    2 x 26.0  motor lead  ASSUMED, edge 160 mm, at X 81.9, Y +-90; each opens on
+                 nothing under the sheet, 8.9 mm forward of the spine's pad and
+                 2.0 off the driver's end, the lead's room 4.5 mm inside its edge
+    2 x 8.0   cliff cable ASSUMED, at X 254, Y +-78.5, behind each front cliff
+                 block; each opens on nothing above or below the sheet
+    54 x 3.3   M4 tapped through, edge 2.7 x d: 22 skirt, 2 pedestal,
+                 26 hold-down, 4 cliff block; each opens on nothing past
+                 its screw's tip, under the sheet or, from below, over it,
+                 the spine cut clear under 18
+                 along the pack's rows, Y +-74.75, the spine's holes take 12.0 % of
+                 its section, 30.0 % of the cross-bar's own 120 mm; across it, every
+                 mm along X, the most, 9.2 %, at X 44
+  DeckBolt           4 x M6 x 30, through 18 mm; a socket from below meets nothing
+  MastBolt           4 x M6 x 35, through 22 mm; a socket from below meets nothing
+  StemBolt           4 x M6 x 25, through 12 mm; a socket from below meets nothing
+  fixing library     test joints built: sleeve, insert, rivnut, nut pocket; holes line up
+  joints             27 recorded, 161 fasteners, each on the solids
+    MastBolt        4 x M6  nut    clamped at mast    lined up through 3 parts
+                   head and nut room clear
+    DeckBolt        4 x M6  nut    clamped at deck    lined up through 3 parts
+                   head and nut room clear
+    StemBolt        4 x M6  nut    clamped at deck    lined up through 2 parts
+                   head and nut room clear
+    RearGuardScrew  8 x M3  tapped locating at guard   lined up through 3 parts
+                   head and nut room clear
+    SkirtBolt      22 x M4  tapped clamped at skirt   lined up through 3 parts
+                   head and nut room clear
+    LidBolt        33 x M4  captive clamped at lid     lined up through 3 parts
+                   head and nut room clear
+    LidarBolt       4 x M4  captive clamped at lidar   lined up through 4 parts
+                   head and nut room clear
+    PedestalBolt    2 x M4  tapped clamped at pedestal lined up through 3 parts
+                   head and nut room clear
+    LidarScrew      4 x M2.5 tapped locating at lidar   lined up through 2 parts
+                   head and nut room clear
+    TieBolt         4 x M6  nut    clamped at drive   lined up through 2 parts
+                   head and nut room clear
+    PlugCrossBolt  16 x M6  tapped clamped at mast    lined up through 2 parts
+                   head and nut room clear
+    ForkCrossBolt   8 x M4  tapped clamped at fork    lined up through 2 parts
+                   head and nut room clear
+    D435Bolt        2 x M4  tapped clamped at camera  lined up through 5 parts
+                   head and nut room clear
+    D435Pivot       2 x M4  tapped clamped at camera  lined up through 2 parts
+                   head and nut room clear
+    D435Screw       1 x 1/4-20 tapped clamped at camera  lined up through 2 parts
+                   head and nut room clear
+    CoverScrew      6 x M3  tapped rivnut  at cover   lined up through 4 parts
+                   head and nut room clear
+    ForkBolt        4 x M4  tapped clamped at fork    lined up through 3 parts
+                   head and nut room clear
+    Axle            2 x M16 axle   clamped at drive   the motor's shaft, a part
+                   head and nut room clear
+    CasterStem      2 x M12 stem   clamped at casters lined up through 2 parts
+                   head and nut room clear
+    DriverFootBolt  2 x M4  tapped clamped at driver  lined up through 2 parts
+                   head and nut room clear
+    DriverBolt      3 x M4  tapped clamped at driver  lined up through 2 parts
+                   head and nut room clear
+    PackBolt        4 x M4  tapped clamped at payload lined up through 4 parts
+                   head and nut room clear
+    PowerTrayBolt   4 x M4  tapped clamped at payload lined up through 3 parts
+                   head and nut room clear
+    ShelfBolt       4 x M4  tapped clamped at payload lined up through 5 parts
+                   head and nut room clear
+    CliffBolt       4 x M4  tapped clamped at cliff   lined up through 3 parts
+                   head and nut room clear
+    ShroudBolt      4 x M4  tapped clamped at shroud  lined up through 3 parts
+                   head and nut room clear
+    Deck2Screw      4 x M3  tapped locating at deck2   lined up through 3 parts
+                   head and nut room clear
+  drawn fasteners    153, each meeting only its joint's parts
+  held by no joint   10 parts:
+                     Bumper, ToF_F, ToF_B, Cliff_L, Cliff_R, HeadShell, Display_7in,
+                     HeadSpeaker, HeadCamera, TiltServo
+                     Cliff_L and Cliff_R, each: its screws to its block wait on the
+                     sensor
+  hold-downs         each of deck 1's 5 items held into its thread:
+    Battery_8S         4 x PackBolt
+    Driver_ZLAC8015D   3 x DriverBolt, 2 x DriverFootBolt
+    MiniPC_SER5Pro     4 x ShelfBolt
+    ControlShelf       4 x ShelfBolt
+    PowerBlock         4 x PowerTrayBolt
+  cover segments     each clears the column and its rivnuts by 0.20 mm as it slides
+                     slid down 62 to 64 mm onto deck 2, the stack's top 8.2 mm
+                     under the top plug's cross-bolt heads; lowered, it meets nothing
+  D435 pitch         0 to 40 deg down, set up and locked; camera and tongue
+                     meet nothing; the camera comes nearest D435Bracket, 0.50 mm,
+                     at 0 deg
+  tool paths         161 fasteners, each going in along its axis, and a tool
+                     reaching it through nothing on at its step (tools ASSUMED):
+                     a driver 100 or 200 mm, its handle 30 across; an L-key swung 60 deg;
+                     a ball end to 25 deg off; a spanner swung 30 deg; the driver's screws
+                     on ledges 8.5 mm wide past its housing
+    TieBolt        drive    head a driver on its axis x 4
+                            nut  an open spanner x 4
+    Axle           drive    nut  a socket on its axis x 2
+    DeckBolt       deck     head a driver on its axis x 4
+                            nut  a socket on its axis x 4
+    StemBolt       deck     head a driver on its axis x 4
+                            nut  a socket on its axis x 4
+    RearGuardScrew guard    head a driver on its axis x 8
+    CasterStem     casters  nut  a socket on its axis x 2
+    CliffBolt      cliff    head a driver on its axis x 4
+    MastBolt       mast     head a driver on its axis x 4
+                            nut  a socket on its axis x 4
+    PlugCrossBolt  mast     head a driver on its axis x 16
+    ShroudBolt     shroud   head a driver on its axis x 4
+    SkirtBolt      skirt    head an L-key x 22
+    PedestalBolt   pedestal head an L-key x 2
+    DriverFootBolt driver   head a driver on its axis x 2
+    DriverBolt     driver   head a driver on its axis x 3
+    PackBolt       payload  head a driver on its axis x 4
+    PowerTrayBolt  payload  head a driver on its axis x 4
+    ShelfBolt      payload  head a driver on its axis x 4
+    LidBolt        lid      head a driver on its axis x 33
+                            nut  carried in at skirt x 33
+    LidarBolt      lidar    head a driver on its axis x 4
+                            nut  carried in at pedestal x 4
+    LidarScrew     lidar    head a driver on its axis x 4
+    Deck2Screw     deck2    head an L-key x 4
+    ForkCrossBolt  fork     head a driver on its axis x 8
+    ForkBolt       fork     head a driver on its axis x 4
+    CoverScrew     cover    head a driver on its axis x 6
+    D435Bolt       camera   head a driver on its axis x 2
+    D435Pivot      camera   head a driver on its axis x 2
+    D435Screw      camera   head a driver on its axis x 1
+    head totals      a driver on its axis 129; an L-key 28
+    nut  totals      carried in 37; a socket on its axis 16; an open spanner 4
+                     a driver straight down onto SkirtBolt_FL1 meets BaseSkirt_FL
+  after the skirt    every part fitted later comes down past its seat
+
+  driver ZLAC8015D   across the robot, ADR-0033: X 67..98, Y -75..75,
+                     its base facing the base plug; the left channel's end at Y +75
+                     faces the left motor, and the right's, at Y -75, the right: its
+                     drawn RES connector is at that end
+    its upright      2.0 mm off the base plug's flange, its web 4 past each end, a
+                     foot 10 thick back from each beside the flange, each on 1 M4 x 16;
+                     its threads 6.25 mm from its ends and 3.00 under its top, holed 11
+                     on the base plug's upper front cross bolts' axes
+    its top plugs    J3, J4 and J5, 110.3 of the 114 from deck 1 to deck 2, which
+                     stands 3.70 mm over them and 17.0 over its body; right-angle plugs,
+                     ASSUMED, their wires back over the upright into the column's cables'
+                     room
+    the air round it 4.0 mm to MiniPCFrame in front, 23.6 to PowerBlock past its left
+                     end and 61.7 to StemBolt_4 past its right; its back on its upright's
+                     windowed web; no air path is checked
+  motor leads        RESERVED, not drawn: a 10 mm room round each route, ASSUMED,
+                     the jacket's corners bent at 30, ASSUMED: out of the shaft at
+                     X -180, Y +-106, Z 86.5, inboard to Y +-70, climbing at 30 deg
+                     to Z 118, 1 mm under the spine, on 3 clips a side at X -110, -55, 0;
+                     forward to X 11.2, out at 15 deg and up the middle of its hole
+                     beside the driver's end to the split, Z 184.3; its slack in a loop
+                     room 70 across and 14 deep under deck 1, one turn at the bend
+                     188.5 mm; each fouls nothing;
+                     each leg of the jacket holds its bends, the least with 6.0 mm
+                     to spare; the route to the terminal block's U, V and W and to the
+                     encoder header's mouth, corners square, what the jacket's bends
+                     take off it, what stands nearest but the shaft, deck 1 and the
+                     driver's body, the nearest reserved room, and the casters' sweep:
+    the left's      394.8 / 418.5 mm, 26.2; Spine 0.77, Res_DriverSupply 1.0, sweep 18.6
+    the right's     394.8 / 418.5 mm, 26.2; ShelfBolt_1 1.00, Res_DriverRES 1.0, sweep 18.6
+  the driver's ends  RESERVED: the supply's DC and GND at the left end, ASSUMED, forward
+                     to the power block's rear face, and RES's at the right, forward to
+                     the driver's front, the resistor not placed; each fouls nothing:
+    Supply           nearest room Res_MotorLead_L 1.0 mm, part PowerBlock 3.0
+    RES              nearest room Res_MotorLead_R 1.0 mm, part MiniPCFrame 0.0
+  column's cables    RESERVED, not drawn: from the shroud's front window, Z 227..247,
+                     across behind the upright, X 34..62, Y +-100, round each end
+                     3 off it to X 102, and over the upright to the top plugs; fouls
+                     nothing; the upright 2.25 mm under it; nearest but the shroud and the
+                     driver, BaseLid_L, 3.0 mm
+    the base plug's  front cross bolts, for service, deck 2 on and the cables in
+                     their rooms:
+                     at Z 164, with the driver off, an L-key, its long leg in x 2
+                     at Z 215, with the driver off, an L-key, its long leg in x 2
+    taking it out    the mini PC's stack out and its plugs and screws out, it slides
+                     34 mm forward off its upright, clear of deck 2's front edge, and
+                     lifts 118 with the front lid plates and the LiDAR off: it meets nothing
+  pack rows          16 taps, 8 a side at Y +-74.75, X -193..-123, 10 mm apart; its bars
+                     55 and 85 in from its rear end; 2.84 kg moves, and at each
+                     station it meets nothing:
+    X -248           the CG 140.3 mm ahead of the axle; nearest BaseSkirt_B 10.5 mm
+    X -238           the CG 141.3 mm ahead of the axle; nearest StemBolt_1 9.9 mm
+    X -228           the CG 142.3 mm ahead of the axle; nearest StemBolt_1 9.2 mm
+    X -218           the CG 143.3 mm ahead of the axle; nearest StemBolt_1 9.2 mm, drawn
+    X -208           the CG 144.3 mm ahead of the axle; nearest ColumnBasePlug 4.5 mm
+  deck1-v3.dxf       R2000, mm: 18 pieces on CUT, 0 cut-outs besides the
+                     outline, each at the face's area; every hole at the
+                     model's centre: 2 x 26.0 on CUT,
+                     2 x 13.5 on PENDING, 2 x 8.0 on PENDING,
+                     12 x 6.6 on CUT, 8 x 6.4 on COUNTERSINK,
+                     8 x 3.4 on DRILL, 50 x 3.3 on TAP,
+                     4 x 3.3 on PENDING_TAP
+  spine-v3.dxf       R2000, mm: 26 pieces on CUT, 0 cut-outs besides the
+                     outline, each at the face's area; every hole at the
+                     model's centre: 12 x 6.6 on CUT, 18 x 4.5 on DRILL,
+                     6 x 2.5 on TAP
+  dropout-v3.dxf     R2000, mm: 16 pieces on CUT, 1 cut-out besides the
+                     outline, each at the face's area; every hole at the
+                     model's centre: 2 x 6.6 on CUT
+                     - PREVIEWS, not to be cut
+
+  cliff sensors      turned 15 deg forward, each meets the floor at X 323.2:
+                     the warning, ahead of the front casters' contact patches,
+                     148.2 / 108.2 / 68.2 mm with the casters trailing / sideways / leading,
+                     the patches at X 175 / 215 / 255
+    a stop           at params.SIM_STOP_A, 2.85 m/s2, the drawn model's hardest in the sim
+                     at an ASSUMED tyre grip of 0.8, after 20 ms of ASSUMED latency,
+                     ends inside those from 0.86 / 0.73 / 0.57 m/s: arithmetic,
+                     NOT a safe speed; the 0.75 m/s cruise cap stands (decisions.
+                     CRUISE_CAP_MS)
+    the tyres        the rear pair alone, at that grip, stop the modelled robot at
+                     no more than 3.00 m/s2, the CG 211.7 mm behind the front patches
+                     and 247.7 up, 355 from them to the axle
+
+  lidar A1M8         X 245, scan plane Z 296, waist slot Z 258-320
+  clear arc          349 deg of 360, longest run 349 deg  OK
+  blocked by         Column                 11 deg
+
+  column             Z 146 - 1072  (926 long, 40 sq x 2 wall)
+                     free above the base plug's cross bolts: 856.5 mm
+  column material    6061-T6 aluminium, 0.75 kg
+  head               Z 1200, tilt -20 to +10 deg - the only joint
+  column stiffness   24.2 N/mm, 0.6 mm head sway at 6.4 m/s2, 15.7 Hz first mode
+  depth cam Z        1050  (on the column, fixed)
+  head swept radius  101 mm  (base 495)
+  head sweep         clears TiltFork by 3.00 mm at -20.0 deg
+  head sweep         clears the fork plate by 3.90 mm at -10.5 deg
+
+  head height sweep
+  column + head are 12% of the mass and 49% of the moment.
+  'needs' is the support that head height demands, for a 27 deg tip
+  and the rigid-wall stop; the CG has 166 to the side edge, 143 to
+  the rear and 212 in front (after 40mm of caster trail, from the
+  CG's X -36.7; a taller head shifts that a little).
+  head mm   CG mm   side   rear   needs tip   needs front
+  at 1800 the front support spare is 5.7 mm of 211
+  1200      248     33.8   30.0   126 mm      162 mm      ok
+  1300      258     32.7   29.0   132 mm      169 mm      ok
+  1400      269     31.7   28.1   137 mm      176 mm      ok
+  1500      280     30.7   27.1   143 mm      183 mm      ok
+  1600      292     29.7   26.2   149 mm      190 mm      tips under 27 deg
+  1700      303     28.7   25.4   154 mm      198 mm      tips under 27 deg
+  1800      315     27.8   24.6   160 mm      205 mm      tips under 27 deg
+==============================================================
+  data files       out/v3/print-geometry.json, model-volumes.json and robot-frames.json
+                   rewritten
+  robot frames       16, from base_footprint, the floor under the drive axle's middle,
+                     the slot at its middle setting; mm and deg, nose down positive:
+    base_link         X    0.0 Y    0.0 Z   86.5, pitch  0.0 yaw   0.0; selected
+    lidar             X  425.0 Y    0.0 Z  296.0, pitch  0.0 yaw   0.0; owned
+    d435              X  215.5 Y    0.0 Z 1031.5, pitch  0.0 yaw   0.0, range pitch 0.0..40.0; owned
+    d435_bottom_screw X  222.5 Y    0.0 Z 1037.5, pitch  0.0 yaw   0.0, range pitch 0.0..40.0; owned
+    tof_front         X  473.5 Y    0.0 Z  190.0, pitch  6.0 yaw   0.0; selected
+    tof_rear          X  -93.5 Y    0.0 Z  190.0, pitch  6.0 yaw 180.0; selected
+    cliff_front_l     X  472.6 Y   89.0 Z  114.3, pitch 75.0 yaw   0.0, range pitch 70.0..75.0; placeholder
+    cliff_front_r     X  472.6 Y  -89.0 Z  114.3, pitch 75.0 yaw   0.0, range pitch 70.0..75.0; placeholder
+    cliff_rear_l      X  -88.6 Y   60.0 Z  117.3, pitch 75.0 yaw 180.0, range pitch 70.0..75.0; reserved
+    cliff_rear_r      X  -88.6 Y  -60.0 Z  117.3, pitch 75.0 yaw 180.0, range pitch 70.0..75.0; reserved
+    caster_l          X  395.0 Y  170.0 Z  128.0, pitch  0.0 yaw   0.0, range yaw -180.0..180.0; placeholder
+    caster_r          X  395.0 Y -170.0 Z  128.0, pitch  0.0 yaw   0.0, range yaw -180.0..180.0; placeholder
+    wheel_l           X    0.0 Y  190.0 Z   86.5, pitch  0.0 yaw   0.0; selected
+    wheel_r           X    0.0 Y -190.0 Z   86.5, pitch  0.0 yaw   0.0; selected
+    head_tilt         X  180.0 Y    0.0 Z 1200.0, pitch  0.0 yaw   0.0, range pitch -20.0..10.0; placeholder
+    imu               X  348.0 Y -111.5 Z  222.1, pitch  0.0 yaw   0.0; not placed
+    slot settings  top / middle / bottom: base_link Z 81.50 / 86.50 / 91.50 mm, pitch -0.81 / +0.00 / +0.81 deg,
+                   the casters trailing; trailing / sideways / leading, the ends pitch it 0.81 / 0.72 / 0.66 deg
+    footprint      at rest: 118 points, X -100.0..519.0, Y +-289.0 mm, the plan of every
+                   part and the band's rooms, 0.05 mm outside every arc; every
+                   part, every room and the casters' swing stand inside it
+    nav            20 points, X -101.0..520.0, Y +-290.0 mm, params.nav_footprint(), 1.0 mm
+                   outside it, round it
+    turning radius deck 494.8, casters 521.4, band 533.8 mm
+  CG marker          Ref_CGBall at X -36.7 Z 248, Ref_CGPlane r 260
+
+saved chassis/cad/chassis-layout-v3.FCStd
+  model bbox         X -280..340  Y -289..289  Z 0..1305
+  GuiDocument.xml    written - 280 objects visible, isometric camera framed to 1566 mm

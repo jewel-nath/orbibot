@@ -1,0 +1,100 @@
+DECK 1 OCCUPANCY
+--------------------------------------------------------------------------
+  item                                X              Y            Z     kg  to skirt
+  column base plug          -60..60      -60.0..60.0     136..146     0.64   172.0 mm
+  mast shroud               -34..34      -34.0..34.0     146..250     0.08   212.0 mm
+  driver ZLAC8015D           67..98      -75.0..75.0     136..246     0.40   157.0 mm
+  LiDAR pedestal            189..280     -51.0..51.0     136..250     0.11    71.9 mm
+  battery pack, 8S         -218..-78     -66.2..66.2     136..205     2.82    78.8 mm
+  mini PC, SER5 Pro         106..230    -166.5..-56.5    157..200     0.46    55.3 mm
+  control shelf             106..230    -166.5..-56.5    204..240     0.77    55.3 mm
+  power block               105..228      95.0..200.0    160..230     0.90    23.4 mm
+  ToF_F                     282..294     -12.5..12.5     185..196     0.01   111.3 mm
+  ToF_B                    -274..-262    -12.5..12.5     185..196     0.01   200.7 mm
+  Cliff_L                   284..299      76.5..101.5    113..126     0.01  -102.5 mm
+  Cliff_R                   284..299    -101.5..-76.5    113..126     0.01  -102.5 mm
+
+FIT CHECKS
+--------------------------------------------------------------------------
+  0 problems, 12 items, tallest Z 250 (skirt 250, LiDAR scan 296)
+  driver needs 110.30 mm of the 114 from the deck top to deck 2's underside, leaving 3.70
+  tightest gap to the deck edge 23.4 mm (power block); inside a wheel well that is the deck edge, not the skirt
+
+WHAT THIS DOES TO THE CENTRE OF GRAVITY
+--------------------------------------------------------------------------
+
+  nothing: the model carries every item above, so the CG is
+  the model's own - 28.65 kg at CG Z 247.7, CG X -36.7.
+
+MARGINS, ALL-HEADING, WITH THE CG WHERE IT ACTUALLY LANDS
+--------------------------------------------------------------------------
+  today                CG X  -36.7  Z  247.7   margin  143.30 mm   tip 30.05 deg
+                       rear 143.30   front 211.70   side 190.00  (mm)
+
+  for reference, the balance point:
+    CG X -2.5 would give rear = front = 177.5 mm, capped by the half-track at 190
+    worst margin there 160.95 mm, tip 33.01 deg at Z 247.7
+    NOT adopted here: moving the CG off the drive axle also moves
+    load off the drive tyres, and traction is unmeasured.
+
+WHERE THE PACK STANDS (ADR-0033) - computed, nothing moved
+--------------------------------------------------------------------------
+  the CG leads the drive axle, X -180, by 143.3 mm at CG X -36.7;
+  at 28.65 kg it must lead by (caster-stability.py: ADR-0031's nose
+  rule m g d >= 2 x I_peak x Kt x 1.1 in each named pose, at its
+  worse caster trail, and the cap's rule):
+     128.2 mm  on the level, the tyres wedged at the protector's foot
+     137.5 mm  the casters on the 20 mm protector's top, the tyres on the floor
+     120.9 mm  the tyres on the protector's top, the casters on the floor
+     137.1 mm  a tyre and the opposite caster on its top, crossing it obliquely
+     142.1 mm  facing up the 1:12 ramp
+     141.5 mm  the 2.71 m/s2 acceleration cap
+  so facing up the 1:12 ramp binds: 1.2 mm to spare.
+  the cells, the tray, its bars, pads, posts and screws move
+  together, 2.844 kg in the model: the CG moves 9.93 mm per 100 mm,
+  and each mm of lead takes 10.1 mm of pack travel.
+  the drawn tray is 147 mm long, its lips 3.5 mm past each end of
+  the cells; terminals and busbars add e an end (ASSUMED:
+  battery-packing.md's 5-8 mm for real hardware), the tray growing
+  with them. Where the cells' rear face can stand, its Y and Z as
+  they are and nothing else moved:
+    e 0 mm: X -258.5 .. -203.5, lead 139.3 .. 144.7 mm
+      behind, the foot flange stops the tray; ahead, the column base plug stops the tray
+    e 5 mm: X -253.5 .. -208.5, lead 139.8 .. 144.2 mm
+      behind, the foot flange stops the tray; ahead, the column base plug stops the tray
+    e 8 mm: X -250.5 .. -211.5, lead 140.1 .. 143.9 mm
+      behind, the foot flange stops the tray; ahead, the column base plug stops the tray
+    the bare cells, without the tray's lips: X -262.4 .. -200.0
+      behind, ToF_B stops the cells; ahead, the column base plug stops the cells
+  the main terminal post, with the MRBF fuse decisions.py puts on
+  it, the main lead and the nine balance leads leave one end. From
+  X -218, the room the busbars leave past each end:
+    e 0 mm: 40.5 mm behind, 14.5 ahead to the plug's flange
+    e 5 mm: 35.5 mm behind, 9.5 ahead to the plug's flange
+    e 8 mm: 32.5 mm behind, 6.5 ahead to the plug's flange
+  so the post goes at the REAR end. It takes 25-40 mm more
+  there (ASSUMED: a stud, a terminal fuse and a lug, up to the main
+  lead bent away; no post, fuse or lead is selected), over the
+  tray's and the cells' whole height.
+  deck 1's tapped rows for the bars' posts, 8 a side, 10 mm apart, at X
+    -193, -183, -173, -163, -153, -143, -133, -123;
+  the pack's stations on them, as the cells' rear face, and whether
+  it fits at e = 0 / 5 / 8 mm, without the post and with it:
+          X  lead, mm  vs binding   no post           post 25 mm        post 40 mm
+       -248     140.3        -1.8   yes / yes / yes   no / no / no      no / no / no
+       -238     141.3        -0.8   yes / yes / yes   no / no / no      no / no / no
+       -228     142.3        +0.2   yes / yes / yes   yes / yes / no    no / no / no
+       -218     143.3        +1.2   yes / yes / yes   yes / yes / yes   yes / no / no
+       -208     144.3        +2.2   yes / no / no     yes / no / no     yes / no / no
+    today its rear face is at X -218.
+  post 25 mm, e 0: X -218 keeps 15.5 mm behind it
+  post 25 mm, e 5: X -218 keeps 10.5 mm behind it
+  post 25 mm, e 8: X -218 keeps 7.5 mm behind it
+  post 40 mm, e 0: X -218 keeps 0.5 mm behind it
+  post 40 mm, e 5: X -218 does NOT fit; X -213.5 .. -208.5, which holds no row's station
+  post 40 mm, e 8: X -218 does NOT fit; nowhere on deck 1 does
+  the binding lead holds with the cells' rear face at X -230.2 or
+  forward of it. ADR-0033 keeps the pack at X -218; its rows move
+  it back, giving lead away, if the built CG leads by more than the
+  rule needs, and the peak current set from the weighed CG makes up
+  a shortfall.

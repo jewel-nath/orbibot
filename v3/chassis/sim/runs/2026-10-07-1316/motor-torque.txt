@@ -1,0 +1,24 @@
+Torque per drive wheel on carpet, N.m: the motor is rated 6, peak 18
+                                    as drawn            with the arm allowance
+  case                          28.6 kg: paper  sim   33.6 kg: paper  sim
+  speeding up at 0.5 m/s²              2.80  3.02           3.29  3.51
+  cruising at 0.8 m/s                  2.18  2.21           2.57  2.58
+  5° ramp, cruising                    3.23  3.26           3.80  3.82
+  wheel speed cruising: 87 RPM, 55 % of the rated 160
+  tyres: slip at most 0.001 m/s while cruising (slipping above 0.05)
+  carpet check: towing the robot at 0.8 m/s, motors off, takes 50.96 N against mu 0.18 x its weight, 50.48 N
+
+Into a square step on carpet: how far it gets
+                             5 mm             10 mm            15 mm            20 mm            
+  as built, 0.2 m/s          held: front      held: front      held: front      held: front      
+  as built, 0.8 m/s          held: front      held: front      held: front      held: front      
+  springs 3 mm, 0.2 m/s      all wheels up    held: front      held: front      held: front      
+  springs 6 mm, 0.2 m/s      all wheels up    all wheels up    held: front      held: front      
+  springs 12 mm, 0.2 m/s     all wheels up    all wheels up    all wheels up    all wheels up    
+  springs: each drive wheel on one with this much travel; the model as built has none
+  a rigid chassis lifts the drive axle 56 % of the step's height as the front casters climb: 2.8 mm at 5, 5.6 mm at 10, 8.4 mm at 15, 11.1 mm at 20
+  a lone drive wheel pressed slowly on a square edge climbs it on grip alone at a grip of 0.36 at 5 mm, 0.53 at 10 mm, 0.68 at 15 mm, 0.83 at 20 mm; the tyre's here is 0.8
+  drive-check.py's torque to lift a drive wheel over 20 mm: 3.10-7.76 N.m as drawn, inside the motor's 18
+
+  ASSUMED: carpet rolling mu 0.18, tyre grip 0.8, the driver's speed loop (sim_model.py),
+  a rigid robot on stiff contacts, a square step, the drive wheels' springs

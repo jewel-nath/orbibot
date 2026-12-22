@@ -1,0 +1,100 @@
+
+========================================================================
+  THE ALUMINIUM DECK IS A CONDUCTOR UNDER EVERYTHING LIVE
+========================================================================
+  deck 1            6 mm 6061-T6 sheet, 3.93 kg in the model
+  pack              8S LiFePO4, 29.2 V full, 15.5 Ah, 397 Wh
+
+  WHAT SITS ON IT, underside flush with the deck's top face
+    LiDAR pedestal             X    189..280    Y    -51..51    
+    battery pack, 8S           X   -218..-78    Y    -66..66    
+    column base plug           X    -60..60     Y    -60..60    
+    driver ZLAC8015D           X     67..98     Y    -75..75    
+
+  WHAT IS MODELLED BETWEEN ANY OF THEM AND THE DECK: only the
+    pack's printed PETG tray, a 3 mm floor under its cells, which
+    insulates them from it. Its bars, over the cells on printed
+    pads, are 6061 screwed into the deck (ADR-0026). The PC and the
+    power block stand on 6061 trays screwed into it too, so under
+    each the tray IS the deck, electrically, and nothing is drawn
+    between the power block's unselected parts and its tray.
+  AND UNDER IT, the rear guards (ADR-0032): printed PETG, hung
+    on 8 steel M3 screws through the deck into brass inserts
+    in the guard. The screws and inserts touch the deck and the
+    guard, and the guard is plastic, so they join the deck to
+    nothing it was not already joined to.
+
+------------------------------------------------------------------------
+  IT IS NOT A SHOCK HAZARD, AND THAT IS THE POINT
+------------------------------------------------------------------------
+  29.2 V full charge against the 60 V below which a DC system
+  is not a shock hazard to a person. So insulation for SAFETY is
+  not what ADR-0004's question is about. What it is about:
+
+  A DEAD SHORT ACROSS THE PACK PASSES 859 TO 1197 A
+    cell 1.8-3.0 mohm each, from the 32140 listing the owner
+    supplied 2026-09-21 - a LISTING, and AC 1 kHz rather than DC
+    plus 10 mohm of busbar, cable and contact (ASSUMED)
+    against the 19.7 A this robot actually draws continuously at
+    the LiFePO4 knee. The fault is 44 to 61 times the load.
+
+  !! THIS REPLACES 395 TO 695 A, AND IS THE UNSAFE DIRECTION.
+     Until 2026-09-21 this study assumed 4-8 mohm per cell with no
+     datasheet. The listing's 1.8-3.0 halves that, so the fault
+     roughly DOUBLES. Every fuse on this pack must interrupt
+     1197 A, not the 695 this repo carried before it, and an
+     interrupt rating is the one fuse property that cannot be
+     recovered from by trying again.
+
+  AND THE DECK CARRIES IT WITHOUT NOTICING. A 500 mm run across
+    400 mm of the sheet is 9.0 microhm - 1116 times less than the
+    rest of the loop. The deck is not a barrier or a weak link in
+    a fault path; it is the best busbar on the robot.
+
+  THE ENERGY BEHIND IT. The pack holds 1428 kJ. Put all of that
+    into the deck's own 3.93 kg and it would rise 405 K from 20 C
+    - short of 6061's 582 C solidus. !! That is the ENERGY AVAILABLE,
+    not a prediction: a BMS, a fuse or the fault itself would
+    intervene long first, and none of those three is designed. The
+    number is here to size the question, not to answer it.
+
+------------------------------------------------------------------------
+  THE TWO TOPOLOGIES, AND WHAT EACH ONE COSTS
+------------------------------------------------------------------------
+  BONDED - the deck tied to pack negative.
+    + a positive-to-deck touch is a dead short, so it blows a fuse
+      and announces itself on the FIRST fault
+    + one defined reference for shields, the driver case and the PC
+    - every negative-side fault is now a current path through the
+      structure, including through the caster and mast bolts
+    - the fuse must be at the PACK, not downstream: a short from
+      the pack's own positive terminal to the deck bypasses
+      anything further along
+
+  FLOATING - the deck tied to nothing.
+    + the first fault, either polarity, does nothing at all
+    - and is undetected, so the SECOND fault is the dead short,
+      with both faults live at once and no warning that the first
+      ever happened
+    - detecting it needs insulation monitoring, which is a circuit
+      nobody has drawn and is outside this repo's scope today
+
+------------------------------------------------------------------------
+  WHAT THIS DOES NOT DO
+------------------------------------------------------------------------
+  this decides nothing: no bonding scheme, no fuse rating, no
+  insulator under any part, no standoff height.
+  The pack's main fuse is placed by ADR-0006, not here: an MRBF terminal
+  fuse on the battery post, where a bonded deck needs it.
+  The ZLAC8015D's terminals are measured from its vendor STEP, and
+  the model stands it terminal face up, 97 mm over the deck.
+  Where its cables run is not decided, so whether a live conductor
+  can reach the deck is unknown. Its case sits ON it either way.
+  Per-branch fusing is branch-protection.py's and
+  fuse-families.py's; the charge port is still in no document.
+  The cells' internal resistance is a retailer LISTING's band, AC
+  1 kHz rather than DC, not a datasheet's figure.
+  The bonding conclusion does not turn on it: at 859 A or
+  1197 A the deck is still the best conductor in the loop.
+  The fuse's interrupt rating does turn on it.
+========================================================================

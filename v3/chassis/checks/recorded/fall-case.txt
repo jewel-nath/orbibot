@@ -1,0 +1,180 @@
+THE ROBOT THIS FALL IS COMPUTED ON
+------------------------------------------------------------------------
+  rebuilt from 242 bodies: 28.651 kg, CG X -36.69, CG Z 247.73
+  params.py PACKED_* say    28.650 kg, CG X -36.69, CG Z 247.73.
+  the 1 g difference is rounding on both sides - this rebuild
+  sums the JSON's per-part figures and params stores two decimals.
+  It is not a missing part.
+
+HOW HARD IS IT TO PUSH IT OVER?
+------------------------------------------------------------------------
+  the drive axle is at X -180, Z 86.5, its tyre rolling as the body
+  pitches. The CG is 143.31 mm ahead of it, so it swings about the axle
+  on a 215.7 mm radius, 41.63 deg from vertical: the body has to pitch
+  that far before the CG passes over the axle. On a tilt table the
+  floor tilts instead, and it tips at 30.05 deg.
+  to go over, the CG rises 54.5 mm: a 15.31 J barrier, which is a
+  2 kg object dropped 781 mm.
+
+OVER EVERY EDGE OF THE SUPPORT
+------------------------------------------------------------------------
+  the support's edges, its casters' contacts at their worst. Sideways
+  the edge slants from a tyre's contact, X -180, Y +190, to a front
+  caster's, X +208.9, Y +130.5, that caster having last rolled at 81.3
+  deg; the CG stands 166.13 mm inside it in plan. Each side mirrors the
+  other.
+
+                                                                                   CG  energy   tilt
+                                                                             rises mm       J    deg
+  backward, over the drive axle         about the axle, the tyres rolling       54.49   15.31  30.05
+  sideways, over a tyre-to-caster edge  about the support's own points          50.55   14.21  33.85
+  sideways, over a tyre-to-caster edge  the caster's wheel rolling across it    54.39   15.29      -
+  sideways, over a tyre-to-caster edge  on the tread's outboard edge            57.35   16.12      -
+  sideways, over a tyre-to-caster edge  both                                    61.94   17.41      -
+  forward, over the casters             about the support's own points          78.13   21.96  40.52
+  forward, over the casters             the casters' wheels rolling             91.94   25.84      -
+
+  the tilt is the tilt table's, the floor tilting instead. A wheel at
+  its centreline is the support's own point, which the build's tip
+  angles take. As the body rolls sideways the tyre's contact moves out
+  across its 44 mm tread, and at its worst heading the caster's wheel
+  rolls straight across the edge, its axle 50 mm up the pivot at that
+  end: each raises the barrier, and the tyre's section, which no filed
+  drawing gives, decides how far.
+  -> the least is sideways, about the support's own points:
+     14.21 J, the CG rising 50.55 mm, against 15.31 J backward. With the
+     caster's wheel rolling across the edge, as it does at that
+     heading, sideways still costs less than backward, 15.29 J; on the
+     tread's outboard edge it costs 16.12 J, and with both 17.41 J.
+     Which way costs least turns on the tyre's section; at the
+     support's own points it is sideways.
+  the least sideways is the least over every way the caster last
+  rolled, at params.CASTER_TRAIL's 40 mm, ASSUMED. Scaled off the
+  caster's side view the trail is 45 to 55 mm, where it is 13.18 to
+  13.87 J; with the CG 5 mm off the centreline toward the edge, 13.44
+  J, and with both 12.44 J. So tipping sideways costs 12.44 to 14.21 J.
+
+AND THEN IT FALLS - IN THREE STAGES, NOT ONE
+------------------------------------------------------------------------
+  the base's rear bottom edge, deck 1's underside at (-280, 130),
+  reaches the floor first, after 76.0 deg, and the pivot moves to it.
+  At 90.0 deg the rear face lies flat on the floor, and the pivot
+  moves to its top, the lid's rear edge at (-280, 253), until the
+  crown lands at 104.9 deg. Each pivot after the first is on the
+  floor, and no energy is lost at a landing.
+
+                                               ends at  CG falls   energy
+  stage 1, about the drive axle               76.0 deg   37.6 mm  10.58 J
+  stage 2, about the base's rear bottom edge  90.0 deg   21.3 mm   5.97 J
+  stage 3, about the lid's rear edge         104.9 deg    6.8 mm   1.92 J
+  at crown impact                                                 18.47 J
+
+  the crown is not what lands first. About the lid's rear edge:
+    the fork's plate, its rear top edge                   103.58 deg   860.5 mm  18.12 J
+    the head's rear top edge, tilted 10 deg top back      102.82 deg  1066.3 mm  17.93 J
+    the head's rear top edge, tilted 20 deg top back      102.10 deg  1055.9 mm  17.76 J
+    the crown                                             104.90 deg  1088.6 mm  18.47 J
+  so the stage ends at 102.10 deg, 1055.9 mm from the edge, with 17.76 J:
+  the head's rear top edge, tilted 20 deg top back. With the head level
+  the fork's plate lands first, at 103.58 deg, with 18.12 J. This study
+  keeps the crown, which lands last and so brings the most energy;
+  the mast foot below says which loads the foot harder.
+
+  ! as the rear face lands the CG stands 5.3 mm inside the lid's
+    edge, so a landing that took the fall's energy would leave the
+    robot on its back; keeping it all is the conservative end.
+  ! about ONE fixed axis on the floor under the axle, all the way
+    down - a body the floor never meets - it would be 50.05 J, 2.71x
+    the three stages, even with NO energy lost at a landing.
+
+  inertia about the lid's rear edge   4849622 kg.mm2
+  crown radius from it                 1088.6 mm
+  angular velocity at impact             2.76 rad/s
+  the crown arrives at                   3.00 m/s
+
+SIDEWAYS, TO THE CROWN
+------------------------------------------------------------------------
+  over a slanting edge the landings on the way are three-dimensional
+  and are not computed. The body comes to rest on its side face and
+  turns on over the lid's side edge, Y 250, Z 253, until the head's
+  end lands 8.23 deg past the side face lying flat, 974.0 mm from that
+  edge: the fork's arm, the head's corners being rounded
+  R10.
+  The CG then stands 248.18 mm off the floor, so with no energy lost at
+  a landing the head's end arrives with 14.08 J from the crest over the
+  support's own points, and up to 17.28 J from the highest crest
+  above; backward it is 18.47 J.
+  ! its speed and what it does to the mast foot are NOT computed: they
+    need the inertia about the lid's side edge, and the model's data
+    gives each part's X and Z but not its Y.
+
+WHAT THAT DOES TO THE MAST FOOT
+------------------------------------------------------------------------
+  the backward fall, the one followed to the crown. The foot is a
+  SECTION of a body that is all decelerating together,
+  so what it carries is the floor's force on everything above it
+  LESS that mass's own inertia. 3.92 kg stands above the cut.
+
+  at 100 mm of stopping distance, to show the two terms:
+    force on the crown                       184.7 N
+    angular deceleration                      41.5 rad/s2
+    net internal moment at the foot          105.1 N.m
+    the same force x the 1.169 m lever         216.0 N.m  <- held still
+  force x lever treats the mast as if it were held still; its own
+  inertia relieves the foot.
+
+  stopping          force  at the foot    vs design
+  distance              N          N.m    171.3 N.m
+  1 mm              18475        10512        61.4x
+  5 mm               3695         2102        12.3x
+  10 mm              1847         1051         6.1x
+  25 mm               739          420         2.5x
+  50 mm               369          210         1.2x
+  100 mm              185          105         0.6x
+  landing on what lands first instead, the fork's plate or the head
+  tilted back, the foot sees 0.80 to 0.97 times these at the same
+  stopping distance: the crown's figures are the larger, so they are kept.
+
+WHAT THIS MEANS
+------------------------------------------------------------------------
+  1. Tipping costs only 14.2 J, sideways at the support's own points, and
+     12.4 J at the caster's scaled trail with the CG 5 mm off the
+     centreline; the CG only has to rise 50.5 mm. Backward over the
+     drive axle it costs 15.3 J, the CG rising 54.5 mm. That is the
+     real problem: this robot goes over easily, and in more than one
+     direction.
+  2. The mast foot's load spans 0.6x to 61x the design case
+     across the stopping distances above, and at the generous end
+     it is INSIDE it. It is not proven either way, because the
+     stopping distance is unmeasured and the answer turns entirely
+     on it.
+  3. A fall is not a section-sizing question - a factor of 100
+     between the ends of that table is not something a thicker
+     spine addresses. It is a don't-fall-over problem, or an
+     absorb-it-elsewhere problem.
+
+WHAT THIS IS NOT
+------------------------------------------------------------------------
+  - a stress. It is a moment against a moment. The section checks are
+    deck-load.md's strips, spine-loads.md's hand model and the chassis
+    plan's v3.9 base FEA.
+  - an impact analysis. Force = energy / distance is the crudest model
+    there is. No contact stiffness, no wave, no plastic hinge, no idea
+    which part yields first.
+  - a prediction of the stopping distance, which is the whole answer and
+    is unmeasured. The table is a range.
+  - an energy balance at the landings. Taking ZERO loss at each is
+    conservative; a real corner strike, or a face landing flat, absorbs
+    some.
+  - a fall followed sideways or forward to the mast foot. The energy to
+    tip is computed over every edge, and sideways the energy at the
+    crown's impact; the landings about a slanting edge, the inertia
+    about a side edge and the foot's load sideways are not, since the
+    model's data carries no part's Y. A forward fall's landing on the
+    bumper is the forward rigid-wall stop's question.
+  - the tyre's section. Sideways the tyre's contact moves out across its
+    tread; its profile is on no filed drawing, so the barrier there is
+    given at the centreline, a floor, and at the tread's outboard edge.
+  - the tyres slipping. Stage 1 takes the drive tyres rolling or turning
+    freely about the axle; a tyre that skids moves the pivot.
+  - a drop test. Nothing here has been built, dropped or measured.

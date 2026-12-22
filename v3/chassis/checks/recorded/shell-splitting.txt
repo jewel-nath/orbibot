@@ -1,0 +1,209 @@
+SHELL SPLITTING - the printed parts bigger than the bed
+Bed 256 x 256 x 256. Geometry from params.py, masses from print-geometry.json.
+
+BASESKIRT - 580 mm across a 256 mm bed, built in 8 panels
+--------------------------------------------------------------------------
+  a wall only, 114 mm tall, 4.0 mm thick, 1.561 kg over 1229 cm3
+  outline 580 x 500 at R150 front, R50 rear, centre-line perimeter 1976 mm
+  height is not the problem: 114 mm stands up in a 256 mm machine.
+
+  HOW FEW PIECES? Equal arcs, each piece measured in plan: the wall
+  alone, and with the foot's 18 mm land and a seam's 15 mm lap
+  added to its box, which a panel carries. Each row names the piece
+  that fits the bed worst.
+    pieces  arc each  worst footprint     the wall             with land and lap
+    2       988       580 x 352           NO                   NO
+    3       659       571 x 152           NO                   NO
+    4       494       413 x 152           NO                   NO
+    5       395       399 x 9             NO                   NO
+    6       329       325 x 39            NO                   NO
+    7       282       261 x 74            fits, 19 mm spare    fits, 3 mm spare
+    8       247       206 x 106           fits, 50 mm spare    fits, 48 mm spare
+
+  -> 7 equal pieces is the fewest the wall allows, and 7 once
+     it carries its land and lap.
+
+  AND THE SPLITS THE SHAPE ITSELF SUGGESTS. A seam is easier to
+  forgive where the outline already turns.
+    where                    pieces  worst wall   the wall             with land and lap
+    at the 4 corner centres  4       522 x 47     NO                   NO
+    at 4 alternate tangents  4       532 x 152    NO                   NO
+    at the 8 tangent points  8       4 x 404      NO                   NO
+    as drawn, SKIRT_SEAMS    8       192 x 192    fits, 64 mm spare    fits, 52 mm spare
+  the front corners are cut at their tangent points, each its
+    R150 arc alone.
+  the rear corners' seams stand 140 mm along the flats from
+    their tangent points, so each rear corner panel is an L:
+    its R50 arc and 140 mm of each face beside it.
+
+  WHERE A JOINT MAY NOT GO. 2 ToF windows, 28 mm wide, and a
+  joint keeps 20 mm clear of one.
+    ToF F   blocks arc length     66 ..    134 of 1976
+    ToF B   blocks arc length   1054 ..   1122 of 1976
+    at 7 equal pieces every joint is already clear.
+    at the 4 corner centres, every joint is clear too.
+    at 4 alternate tangents, every joint is clear too.
+    at the 8 tangent points, every joint is clear too.
+    as drawn, SKIRT_SEAMS, every joint is clear too.
+
+  WHERE THE DRAWN JOINTS LAND. Each panel is a corner or a flat
+  face, and every seam stands on a flat, square to it, at or beside
+  a tangent point.
+    joint 0 at arc 200    X  +298.0 Y  +100.0   cut plane Y   +100  ok
+    joint 1 at arc 432    X  +150.0 Y  +248.0   cut plane X   +150  ok
+    joint 2 at arc 672    X   -90.1 Y  +248.0   cut plane X    -90  ok
+    joint 3 at arc 1028   X  -278.0 Y   +60.0   cut plane Y    +60  ok
+    joint 4 at arc 1148   X  -278.0 Y   -60.0   cut plane Y    -60  ok
+    joint 5 at arc 1503   X   -90.1 Y  -248.0   cut plane X    -90  ok
+    joint 6 at arc 1743   X  +150.0 Y  -248.0   cut plane X   +150  ok
+    joint 7 at arc 0      X  +298.0 Y  -100.0   cut plane Y   -100  ok
+    the walk and params.SKIRT_SEAMS agree on all 8.
+
+  THE REVIEW'S RULES FOR THE DRAWN SEAMS. A joint is its seam and
+  the 15 mm of spigot either side of it, behind the wall.
+    ToF F: its face's joints stand 100 and 100 mm from the window's
+      centre, their laps from 85; the rule asks 34, half the
+      window and 20 clear: ok
+    ToF B: its face's joints stand 60 and 60 mm from the window's
+      centre, their laps from 45; the rule asks 34, half the
+      window and 20 clear: ok
+    the left face: its flat X -230..150, 380 mm, its front half
+      X -40..150; seams at X -90, 150. No seam inside the half.
+      ! laps take 15 mm of it, so X -40..135, 175 mm, is
+        clear of seams and laps: the seam at its front end,
+        the tangent point, laps back into it.
+    the right face: its flat X -230..150, 380 mm, its front half
+      X -40..150; seams at X -90, 150. No seam inside the half.
+      ! laps take 15 mm of it, so X -40..135, 175 mm, is
+        clear of seams and laps: the seam at its front end,
+        the tangent point, laps back into it.
+    params.SIDE_WIN_X keeps X -40..135, 175 mm of each side face,
+      for a side window (ADR-0031): inside the clear band on both faces.
+      The build asserts the wall there is one panel's plain wall,
+      no seam, lap, spigot, nut block or fixing, and reserves the
+      room behind it, Res_SideWindow_L and _R.
+
+  THE 8 PANELS, as modelled. Each is a corner or a flat face, and
+  each carries its spigot at the seam it STARTS at, its nose
+  reaching 15 mm into the panel before it.
+    part           box                      kg  on the bed               carries
+    BaseSkirt_FL   150 x 165 x 114       0.184  fits, 91 mm spare        no sensor
+    BaseSkirt_L    255 x 18 x 114        0.194  fits, 63 mm spare        no sensor
+    BaseSkirt_BL   205 x 190 x 114       0.272  fits, 51 mm spare        no sensor
+    BaseSkirt_B    18 x 135 x 114        0.104  fits, 148 mm spare       ToF B
+    BaseSkirt_BR   190 x 205 x 114       0.272  fits, 51 mm spare        no sensor
+    BaseSkirt_R    255 x 18 x 114        0.194  fits, 63 mm spare        no sensor
+    BaseSkirt_FR   165 x 150 x 114       0.184  fits, 91 mm spare        no sensor
+    BaseSkirt_F    18 x 215 x 114        0.157  fits, 91 mm spare        ToF F
+    each built panel's plan is the one its seams, land and nose
+    make, within 2 mm.
+    every panel fits the bed, and each is ONE solid: FL 1, L 1, BL 1, B 1, BR 1, R 1, FR 1, F 1.
+    A spigot offset clear of its own panel would float, which is
+    what the old tower's did until it was given a root that springs
+    from the wall's own inner face.
+
+  HOW A PANEL IS HELD DOWN, which the mast cover never has to
+  answer: it hangs off the COLUMN. Nothing reaches the skirt - it
+  stands on deck 1 and on nothing else, and
+  a 4 mm wall on a deck edge is a line, not a land. So each
+  panel turns a 14 mm flange inboard at its foot, Z 136..139,
+  and is screwed down through that. A panel prints STANDING, so
+  the flange lies flat in the first layers - no overhang - and an
+  18 mm foot under a 114 mm wall is the bed adhesion that wall
+  wants anyway. The spigots start above it so two flanges can butt.
+  it is bolted down by M4 through 6061 sleeves in the flange, into
+  deck 1's own thread (skirt-fixing.py).
+  ! the flange takes 14 mm off deck 1's usable floor all the way
+    round. The layout build reports what that fouls, and the two
+    packing studies clear it now instead of clearing the wall.
+
+  AND HOW MUCH OF THAT FOOT HAS DECK UNDER IT. Deck 1 is cut back
+  to Y 145 at the wheel wells, X -262..-98 either side of the
+  drive axle, while the skirt stays out at the outline, so the ring
+  the flange stands on is NOT closed. The layout build measures each
+  panel's foot against the deck:
+    BaseSkirt_FL  100.0% of its foot is on deck 1
+    BaseSkirt_L   100.0% of its foot is on deck 1
+    BaseSkirt_BL   50.1% of its foot is on deck 1   <-- over a wheel well
+    BaseSkirt_B   100.0% of its foot is on deck 1
+    BaseSkirt_BR   50.1% of its foot is on deck 1   <-- over a wheel well
+    BaseSkirt_R   100.0% of its foot is on deck 1
+    BaseSkirt_FR  100.0% of its foot is on deck 1
+    BaseSkirt_F   100.0% of its foot is on deck 1
+  ! BaseSkirt_BL, BaseSkirt_BR cross a wheel well: where a foot runs over one,
+    there is nothing under it to screw into. BaseSkirt_BL is the
+    worst at 50.1%, so 50% of its foot has air under it.
+    The one-piece skirt had the same gap. ADR-0020 answers it:
+    the lid ties every panel's top edge, and the run hangs from
+    it. ADR-0032 keeps it so: the rear guard fills under the
+    foot over each well, 2.0 mm below the flange, so in
+    normal use the foot still stands on the keyed lid, not on
+    the guard. v3.9's skirt FEA checks the run, and the guard
+    grows a rail under the foot if it fails. Each of these
+    panels stands on its foot bolts behind the well
+    (skirt-loads.py).
+
+  WHAT IT COST, measured rather than estimated:
+    one piece 1.131 kg -> 8 panels 1.561 kg, +0.430 kg, 38%.
+    of that the foot flange is 0.102 kg, the lid seat 0.102, the 33
+    lid nuts' blocks under it 0.104, the wall 4 fewer ToF windows
+    leave 0.009, and the 8 spigots, less the lid bolts' holes, 0.112.
+    it sits at Z 196, BELOW the CG, so it lowers it. By how much
+    is in the baseline; this study does not compute it.
+
+  SO: 8 panels on params.SKIRT_SEAMS, and that is what is built.
+  No way of cutting four fits this bed, and nor does the cut at
+  the 8 tangent points alone.
+  7 equal pieces is the fewest that carry their land and lap, but
+  their seams fall wherever the division puts them. The drawn seams
+  stand at or beside the tangent points, on lines the shape already
+  has, and their panels, land and lap included, leave 52 mm of
+  bed on the walk, against 7 equal pieces' 3; as built, 51 at the
+  least, BaseSkirt_BL.
+
+MAST COVER - 751.5 mm of cover in a 256 mm machine, built as 3
+--------------------------------------------------------------------------
+  a 52 mm square tube, 2.5 mm wall, round the 40 mm column from
+  Z 320, the top of the LiDAR band, to the column top at Z 1071.5.
+  standing it is taller than the machine, and lying down it is
+  longer than the bed's 362 mm diagonal, so 3 pieces is the least.
+  04B draws 3 - three short removable segments - and each carries
+  its own length of the rear cable channel, cut at the same seams:
+
+    part           box                      kg on the bed
+    MastCover_1    52 x 52 x 250         0.153 fits, 204 mm spare
+    MastCover_2    52 x 52 x 250         0.153 fits, 204 mm spare
+    MastCover_3    52 x 52 x 250         0.152 fits, 204 mm spare
+    MastChannel_1  6 x 16 x 250          0.014 fits, 240 mm spare
+    MastChannel_2  6 x 16 x 250          0.014 fits, 240 mm spare
+    MastChannel_3  6 x 16 x 250          0.014 fits, 240 mm spare
+    6 pieces, 0.501 kg in all.
+
+  WHERE THE SEAMS FALL: Z 569.8 and 820.7, 1 mm gaps.
+    the D435 stands on the top segment's face at Z 1037.5..1062.5,
+    217 mm above the upper seam, so no seam reaches it.
+    the column plug's 8 cross bolts, at Z 1019.5 and 1063.5, are
+    under the top segment: it and the two below it slide down
+    onto deck 2 to reach them (ADR-0025).
+
+  WHAT A SEAM CARRIES: nothing. Each segment is a sleeve 3.5 mm
+  clear of the tube all round, with a gap to the next, so each is
+  fixed to the column by itself: two M3 through its piece of the
+  channel into rivnuts in the column (ADR-0025, shell-fixing.py).
+
+PRINT ORIENTATION, AND WHY THE SEAMS STAY GAPS
+--------------------------------------------------------------------------
+  PETG is 45 MPa in plane and about 25 across the layers.
+  A segment printed standing puts its layer lines AROUND the wall,
+  so a hoop load is in plane and a load along the height crosses
+  them. The cover's seams are horizontal, so a seam is a layer
+  plane - the weakest direction of both parts. That is the case
+  for hanging each segment on the column rather than on the one
+  below it, and it is the only structural statement here that is
+  not arithmetic. No load case has been run on the cover's fixing.
+
+BOTH SPLITS ARE DRAWN, and the masses above are measured off
+them rather than estimated. The skirt's feet are bolted to deck 1;
+the skirt FEA priced v2's tangent split under the shove and has
+not run on this one (v3.9). The cover's segments have no load case.
+The 15 mm lap and the 20 mm sensor clearance remain assumptions.
