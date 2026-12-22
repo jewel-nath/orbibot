@@ -1,8 +1,8 @@
 # Contributing
 
-At Orbitax, I build OrbiBot in my free time; V1 is its first robot. Issues
-and pull requests are welcome. This page is how the code and its
-documentation are kept in step.
+At Orbitax, I built OrbiBot in my free time. It is earlier R&D and no longer
+being developed, but issues and pull requests are welcome. This page is how
+the code and its documentation are kept in step.
 
 ## The code decides
 

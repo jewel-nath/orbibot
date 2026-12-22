@@ -1,17 +1,20 @@
 # OrbiBot
 
+> **Earlier R&D, 2025 to 2026.** OrbiBot is no longer being developed. V1 was built and
+> driven; V2 and V3 are designs that were never built.
+
 **OrbiBot V1** is a mecanum-wheeled indoor robot: a welded stainless-steel
 frame, a Raspberry Pi 5 running ROS 2 Jazzy, and an STM32 motor board running
 firmware I wrote. It maps a room with its LiDAR, localises on the map, runs
 Nav2, is driven from a web dashboard, and has an AI agent with 58 robot tools.
 
-At Orbitax, I build OrbiBot in my free time, on the way to a telepresence
-robot for the office. V1 is the first step: the mobile base, which I built
+At Orbitax, I built OrbiBot in my free time, on the way to a telepresence
+robot for the office. V1 was the first step: the mobile base, which I built
 and programmed.
 
 This repository is V1's: its code, documents and media. The two designs that came
-after it are kept here too, in [v2/](v2/README.md) and [v3/](v3/README.md);
-[neither was built](#after-v1-v2-and-v3).
+after it are kept here too, in [v2/](v2/README.md) and [v3/](v3/README.md)
+([what they are](#after-v1-v2-and-v3)).
 
 <img src="docs/media/orbibot-v1-2025-09-24-pi5-build-front.jpg" width="720" alt="OrbiBot V1 from the front: a welded stainless-steel frame on four mecanum wheels, an RPLIDAR A1 on top, and a Raspberry Pi 5 above the STM32 motor board">
 
