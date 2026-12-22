@@ -1,8 +1,8 @@
 # OrbiBot V2: a smaller robot with its own controller board
 
-**A design. It was never built.** I drew V2 in August and September 2026, after V1's motor board
-failed: a smaller mecanum robot with a controller board of its own. Work stopped on 10 September 2026,
-when the goal changed to a telepresence robot, [V3](../v3/README.md). The robot that was built is
+**A design. It was never built.** I drew V2 in August and September 2026: a smaller mecanum robot with
+a controller board of my own, in place of V1's bought one. Work stopped on 10 September 2026, when the
+goal changed to a telepresence robot, [V3](../v3/README.md). The robot that was built is
 [V1](../README.md).
 
 | | |
