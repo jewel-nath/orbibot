@@ -1,0 +1,4 @@
+# A plain clone, the robot's own included, leaves the full-size photos and videos out.
+# To fetch them: git lfs pull --include="docs/media/full-size/**" --exclude=""
+[lfs]
+	fetchexclude = docs/media/full-size/**

@@ -1,0 +1,2 @@
+# V1's full-size photos and videos are stored with Git LFS; see docs/media/README.md
+docs/media/full-size/** filter=lfs diff=lfs merge=lfs -text

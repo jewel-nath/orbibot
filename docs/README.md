@@ -38,6 +38,11 @@ belongs to the robot as a whole.
 the hardware bridge, the robot model, localisation and sensors), built on
 this robot's code.
 
+## Photos and videos
+
+[All of them, in full size](media/README.md): 17 photos and 15 videos, from the first
+weld to the last build.
+
 ## Other robots
 
 Robots whose designs were compared with OrbiBot's:

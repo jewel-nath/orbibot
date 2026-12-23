@@ -60,6 +60,8 @@ What was tested and how, and what is known to be wrong, is in
 | <img src="docs/media/orbibot-v1-2025-06-30-motor-test.jpg" width="250" alt="The robot on a box with its wheels off the desk"><br>**2025-06-30:** wheels off the desk for a motor test | <img src="docs/media/orbibot-v1-2025-11-06-stripped-frame.jpg" width="250" alt="The bare frame with four motors and their encoders"><br>**2025-11-06:** stripped back to the frame for a rebuild: four JGB37-520 motors with Hall encoders | <img src="docs/media/orbibot-v1-2025-11-25-realsense-front.jpg" width="250" alt="The rebuilt robot on carpet, with a RealSense camera at the front"><br>**2025-11-25:** rebuilt, with a RealSense D435 at the front |
 | <img src="docs/media/orbibot-v1-2026-01-08-driving-at-home.jpg" width="250" alt="The robot on a tiled floor at home"><br>**2026-01-08:** driving at home, with the LiFePO4 cells on the deck | <img src="docs/media/orbibot-v1-2026-01-12-lidar-scan-rviz.jpg" width="250" alt="RViz showing the LiDAR scan, with the robot's electronics in front"><br>**2026-01-12:** checking the LiDAR scan in RViz | <img src="docs/media/orbibot-v1-web-dashboard.png" width="250" alt="The web dashboard: motors, system, map, odometry and IMU panels"><br>**The web dashboard:** motors, odometry, IMU and the SLAM map |
 
+**[All of V1's photos and videos](docs/media/README.md)**, 32 in full size, from the first weld to the last build.
+
 ## How it works
 
 ```
@@ -99,7 +101,7 @@ The repository root is the colcon workspace.
 | Path | What it holds |
 |---|---|
 | `src/` | The 12 ROS 2 packages and the STM32 firmware, one folder each; the list is in [docs/packages.md](docs/packages.md) |
-| `docs/` | Getting started, status, architecture, hardware, operations, testing, 70 lessons, and `media/` for this page |
+| `docs/` | Getting started, status, architecture, hardware, operations, testing, 70 lessons, and [`media/`](docs/media/README.md), V1's photos and videos |
 | `v2/`, `v3/` | The designs of V2 and V3, as they stood. Nothing in them runs on V1, and colcon skips them |
 | `.claude/` | The rules, hooks and robot scripts for working on it with Claude Code |
 | `CLAUDE.md` | The guide for AI coding agents |
